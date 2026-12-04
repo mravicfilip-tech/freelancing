@@ -76,3 +76,13 @@ Plan, one pass
 18. Phone highlights. "I see no comments done here about the bevels", then "where is this comment
     done?". Every card outside the phone is flat in 887874f. The top edges left are inside the
     phone's app screen, kept under "keep the phone as is". Asked whether to strip them too.
+19. Hero button intro. "this button has a weird intro animation", "https://remittixpresale.io/
+    check this", the hero's Download the RTX Wallet boxed. Recorded frame by frame on the new
+    production (remittix-gamma) and on remittixpresale.io, the same on both. The button fades in
+    at 94% scale and 16px low, holds there about 1.5s, then jumps to full size. Cause, the
+    entrance tween (scale and y, back.out) fights the button's own CSS transition on transform,
+    so the transform only lands when the timeline clears its props. Queued.
+20. About facts. "add icons here and more spacing", the top of the facts lattice on /wallet
+    boxed. Queued.
+Also found. remittix-site.vercel.app is pinned to an older build of project remittix (its hero
+opens on RTX Earn Is LIVE!), not the production deployed on the ship line.

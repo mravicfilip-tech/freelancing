@@ -53,3 +53,7 @@ Plan, one pass
 12. Download card. "less of a shadow here", under the download card on the dark page. Its two deep
     layers (55% and 60% black, 44px down) are one short layer now, dark theme only. Done in
     remittix-website 19ae12e, previewed at remittix-mui0nb934.
+13. Orbit coins. "remove bevels", the ETH coin on the ring boxed. The four orbit coins are flat discs
+    in their own colours with only a soft drop shadow, and ETH and USDT moved round the ring so all
+    four stand clear of the cards at rest. Done in remittix-website 7dbb952, previewed at
+    remittix-90euagi17.

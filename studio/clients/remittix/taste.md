@@ -11,6 +11,7 @@ Entry format.
 - **YYYY-MM-DD HH:MM, <thing>, <what happened>.** ACCEPTED | REJECTED. Said: "<Filip's words, under 20 words>". Why: <the reason>. Carry forward: <the rule a builder follows next time>.
 ```
 
+- **2026-12-04 19:45, RTX Wallet orbit coins, bevels.** REJECTED. Said: "remove bevels". Why: the lit top edge and inner shade on the coins read dated. Carry forward: coins riding an orbit are flat discs in their own colour, with at most a soft drop shadow.
 - **2026-12-04 19:20, RTX Wallet app screen, the reference's polish asked for.** ACCEPTED. Said: "doesnt have that level of polish with gradients and backgrounds like Doma has". Why: the flat RTX version read plainer than the reference. Carry forward: the wallet app screen keeps colour pools and grain on its ground, a top highlight and soft gradient on each surface, and a lit indigo primary.
 - **2026-12-04 19:10, RTX Wallet notification coin, lime.** ACCEPTED. Said: "use the lime green here". Why: Filip's call on the Remittix coin in the phone's heads up. Carry forward: lime may fill the Remittix coin in the wallet's notification, beside its corner marks and live dot, and nowhere else without a new word.
 - **2026-12-04 19:25, RTX Wallet orbits, back on /wallet and behind the phone.** ACCEPTED. Said: "add back these lines but behind the phone and better execute them somehow". Why: rings crossing the phone's screen read messy. Carry forward: orbit rings and their coins never cross a phone or a card's content, they sit behind it and fade to their far side.

@@ -50,3 +50,6 @@ Plan, one pass
 11. Orbits. "add back these lines but behind the phone and better execute them somehow". Back on
     /wallet, and on both stages the rings and coins sit wholly behind the phone, fading to their far
     side, the inner ring in the 8 on 8 dash. Done in 9e37d24.
+12. Download card. "less of a shadow here", under the download card on the dark page. Its two deep
+    layers (55% and 60% black, 44px down) are one short layer now, dark theme only. Done in
+    remittix-website 19ae12e, previewed at remittix-mui0nb934.

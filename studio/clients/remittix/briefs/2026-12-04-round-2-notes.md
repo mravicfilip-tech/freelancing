@@ -57,3 +57,16 @@ Plan, one pass
     in their own colours with only a soft drop shadow, and ETH and USDT moved round the ring so all
     four stand clear of the cards at rest. Done in remittix-website 7dbb952, previewed at
     remittix-90euagi17.
+14. Bevels and nav on /wallet. "you hallucinated and added bevels on top whole cards and ui for
+    this page", "neither does the navigation look like that". The homepage bar moved into SiteNav,
+    which the hero and /wallet both render, and the /wallet cards are the homepage's flat cards
+    (a fill at 12px, no ring, shadow or lit edge). Done in remittix-website 887874f.
+15. Hero cards. "do cards like i told you here... keep the phone as is though", the homepage
+    slide's three small cards boxed. They are full colour with white type on both stages now, with
+    no bevel on any card of the slide, and the phone is unchanged. Done in 887874f.
+16. Android icon. "add android circle icon", the Download for Android button's end boxed. Both
+    download buttons end in a disc with the Android head. Done in 887874f, previewed at
+    remittix-cx3t5zsbj.
+17. Lower sections. "execute the 2nd screenshot content better idk what is this AI slop garbage",
+    the steps, about with facts and the safety line. A redraw, so proposed in words first, on the
+    homepage's How to buy and Audits sections. Waiting on Filip's yes.

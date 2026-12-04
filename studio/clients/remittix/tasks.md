@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 7dbb952 on claude/rtx-wallet-download, preview https://remittix-90euagi17-filip-mravic-s-projects.vercel.app/wallet
+- remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 887874f on claude/rtx-wallet-download, preview https://remittix-cx3t5zsbj-filip-mravic-s-projects.vercel.app/wallet
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip
   - [x] Banner on the front screen, bold like the hero sliders

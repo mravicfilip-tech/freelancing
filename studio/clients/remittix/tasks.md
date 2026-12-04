@@ -38,6 +38,7 @@ Task format
   - [x] Orbits back on /wallet, behind the phone on both stages
   - [x] Preview deployed once Filip lifted the hold
   - [x] Hero button intro fixed, icons and Audits spacing on the About facts
+  - [ ] Client repo website branch, waiting on Filip, merge onto the Token Launch line or replace it
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review
@@ -46,6 +47,7 @@ Task format
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
   - [x] Interactive hero in the slider's card, earnings card on the real pool rates
+  - [x] Pushed to the client repo mravicfilip-tech/remittix, branch dashboard at 169ab2f
   - [ ] Leo's answer on 22% against the pool's 21.4% top
   - [ ] Filip's review of the interactive hero
 

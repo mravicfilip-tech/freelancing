@@ -5,7 +5,6 @@ import { Topbar } from '../Topbar';
 import { theme } from '../theme';
 import { CheckIcon, PayMark, RtxMark } from '../icons';
 import { ProductHero } from '../products/ProductHero';
-import { RequestForm } from '../products/RequestForm';
 import { EarnSim } from './EarnSim';
 import '../../components/FigmaHero/FigmaHero.css';
 import '../dashboard.css';
@@ -35,24 +34,15 @@ const ASSETS = [
   { id: 'SOL', name: 'Solana', flex: true, fixed: false, net: 'Solana' },
 ] as const;
 
-const NOTIFY = {
-  title: 'Get notified at launch',
-  body: 'One email when Earn opens, with the rates and terms.',
-  cta: 'Notify me',
-  success: "You're on the list. We'll email you once when Earn opens, with the rates and terms.",
-  exists: 'This email is already on the Earn launch list.',
-};
+/** Remittix Earn itself, where deposits are made. */
+const EARN_URL = 'https://remittixearn.io';
 
-const focusNotify = () => {
-  const el = document.getElementById('earn-notify');
-  el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  el?.focus({ preventScroll: true });
-};
+const openEarn = () => void window.open(EARN_URL, '_blank', 'noopener');
 
 /**
- * Earn, before launch: the product as it will work, set up like the real
- * thing but with no rate or reward until there is one, and one action:
- * an email when it opens.
+ * Earn, live for all users: the hero says so, with the top rate, and its one
+ * action opens Remittix Earn, where deposits are made. The bands beneath still
+ * describe the plans as they were set up before launch.
  */
 export function EarnPage() {
   const mode = theme.use();
@@ -70,18 +60,20 @@ export function EarnPage() {
         <Topbar title="Earn" />
         <ProductHero
           id="earn-title"
-          status="Coming soon"
-          title="Put your crypto to work"
-          body="Remittix Earn is being built to make earning on supported crypto simple. Choose flexible access or lock assets for a fixed term, then track everything from your dashboard."
+          status="Live now"
+          title="RTX Earn is live for all users"
+          body="Earn up to 22% APY on your crypto. Choose flexible access or lock assets for a fixed term, then track every reward as it accrues."
         >
           <div className="phero__panel phero__panel--slim">
-            <p className="phero__panel-title">{NOTIFY.title}</p>
-            <p className="phero__panel-body">{NOTIFY.body}</p>
-            <RequestForm storageKey="rtx-earn-notify" copy={NOTIFY} inline id="earn-notify" />
+            <p className="phero__panel-title">Earn up to 22% APY</p>
+            <p className="phero__panel-body">Remittix Earn is open to every wallet. Pick a pool and start earning.</p>
+            <a className="fh__btn fh__btn--primary" href={EARN_URL} target="_blank" rel="noopener">
+              Start earning
+            </a>
           </div>
         </ProductHero>
 
-        <EarnSim onNotify={focusNotify} />
+        <EarnSim onNotify={openEarn} />
 
         <section className="card orders" aria-labelledby="ea-title">
           <header className="card__head">

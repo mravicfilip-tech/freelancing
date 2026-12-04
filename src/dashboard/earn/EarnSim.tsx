@@ -107,8 +107,8 @@ export function EarnSim({ onNotify }: { onNotify: () => void }) {
           </dl>
           </div>
           <div className="es__act">
-            <Button onClick={onNotify}>Notify me at launch</Button>
-            <span className="pnote">No deposit is taken now.</span>
+            <Button onClick={onNotify}>Start earning</Button>
+            <span className="pnote">Deposits are made on Remittix Earn.</span>
           </div>
         </div>
       </div>

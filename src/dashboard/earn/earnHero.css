@@ -1,0 +1,570 @@
+/* ---------- Earn's hero (EarnHero.tsx) ----------
+   The campaign slider's card (the Token Launch and Golden Ticket cards in dashboard.css): what it
+   is, three ticked reasons and a stub with the way in on the left; on the right a stage of its own,
+   a dot grid and a halo ring behind an object in the indigo wire. Here the object is an earnings
+   card that works: its columns pick the term, the chip on its corner adds the $RTX boost, and the
+   deposit slider under it sets the amount.
+
+   The card is dark glass in both themes, as the slider's objects are, so on it the pick is the
+   dark dashboard's (light fill, ink text) whatever the page's theme. */
+.ehero {
+  --eh-ring: rgba(143, 145, 255, 0.42);
+  --eh-wash: rgba(75, 75, 247, 0.14);
+  --eh-dot: rgba(200, 202, 255, 0.09);
+  --eh-halo: rgba(143, 145, 255, 0.16);
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(18px, 2.4vw, 32px);
+  align-items: stretch;
+}
+.dash[data-theme='light'] .ehero {
+  --eh-ring: rgba(75, 75, 247, 0.32);
+  --eh-wash: rgba(75, 75, 247, 0.08);
+  --eh-dot: rgba(18, 36, 51, 0.08);
+  --eh-halo: rgba(75, 75, 247, 0.16);
+}
+.ehero__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ehero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--d-pixel);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-indigo);
+}
+/* live, on the dashboard's confirming green */
+.ehero__kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px rgb(31 157 85 / 22%);
+  animation: launch-blink 1.6s ease-in-out infinite;
+}
+
+/* the deposit and the stub sit together at the foot of the column, level with the stage's foot */
+.ehero__info .ehero__dock {
+  margin-top: auto;
+}
+.ehero__info .ehero__stub {
+  margin-top: 12px;
+}
+/* the stub: the top rate in the slider's digits, and the way in */
+.ehero__stub {
+  background: linear-gradient(90deg, var(--eh-wash), transparent 65%), var(--d-field);
+  box-shadow: inset 0 0 0 1px var(--eh-ring);
+}
+.ehero__stubText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ehero__top {
+  font-family: var(--d-digits);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--d-indigo);
+  white-space: nowrap;
+}
+.ehero__top small {
+  font-family: var(--d-pixel);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.ehero__go {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ the stage */
+.ehero__field {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(55% 55% at 50% 40%, rgba(75, 75, 247, 0.22), transparent 70%),
+    var(--d-field);
+  box-shadow: inset 0 0 0 1px var(--eh-ring);
+  container-type: inline-size;
+}
+.ehero__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at center, var(--eh-dot) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(70% 70% at 50% 42%, #000, transparent);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 42%, #000, transparent);
+}
+.ehero__halo {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(84cqw, 520px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--eh-halo);
+  pointer-events: none;
+}
+.ehero__stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 40px 56px 32px;
+}
+.ehero__anchor {
+  position: relative;
+  width: min(100%, 400px);
+}
+/* at rest the card stands at a slight turn; reach for it and it squares up to be used */
+.ecalc__pose {
+  transform: perspective(1200px) rotateY(-7deg) rotateX(4deg) rotate(-1.5deg);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ehero__field:hover .ecalc__pose,
+.ehero__field:focus-within .ecalc__pose {
+  transform: perspective(1200px) rotateY(0deg) rotateX(0deg) rotate(0deg);
+}
+
+/* ------------------------------------------------------------------ the earnings card */
+.ecalc {
+  --c-ink: #eef2f5;
+  --c-soft: rgb(238 242 245 / 68%);
+  --c-faint: rgb(238 242 245 / 12%);
+  position: relative;
+  padding: 20px 20px 16px;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(91 93 255 / 36%), rgb(91 93 255 / 0%) 60%),
+    linear-gradient(165deg, #1b2550 0%, #131a35 55%, #0e1426 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 0 0 1px rgb(144 146 244 / 24%),
+    0 30px 60px -26px rgb(6 8 30 / 75%);
+  color: var(--c-ink);
+  text-align: left;
+}
+.ecalc__fx {
+  position: absolute;
+  pointer-events: none;
+}
+.ecalc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ecalc__pool {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ecalc__mark {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+.ecalc__pool > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ecalc__pool b {
+  font-size: 14px;
+  font-weight: 700;
+}
+.ecalc__pool small {
+  font-size: 11.5px;
+  color: var(--c-soft);
+  white-space: nowrap;
+}
+.ecalc__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.ecalc__apy {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(144 146 244 / 20%);
+  color: #c3c4fa;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ecalc__apy b {
+  font-size: 14px;
+  color: var(--c-ink);
+}
+.ecalc__label {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--c-soft);
+}
+.ecalc__value {
+  margin: 6px 0 0;
+  font-family: var(--d-digits);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ecalc__plus {
+  margin-right: 2px;
+  color: #9092f4;
+}
+.ecalc__back {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--c-soft);
+}
+
+/* the terms as columns, each as tall as what it earns; the one picked is the term shown */
+.ecalc__bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+.ecalc__bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--c-soft);
+  font: inherit;
+  cursor: pointer;
+}
+.ecalc__col {
+  position: relative;
+  display: block;
+  height: 96px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 4%);
+  box-shadow: inset 0 0 0 1px var(--c-faint);
+  transition: box-shadow 160ms ease;
+}
+.ecalc__bar:hover .ecalc__col {
+  box-shadow: inset 0 0 0 1px rgb(238 242 245 / 30%);
+}
+.ecalc__bar[aria-checked='true'] .ecalc__col {
+  box-shadow: inset 0 0 0 1.5px rgb(238 242 245 / 60%);
+}
+.ecalc__grow {
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  top: 24px;
+  bottom: 0;
+}
+.ecalc__fill,
+.ecalc__boostFill {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 6px 0 0;
+  transform-origin: 50% 100%;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* the boost behind, the base rate in front: what shows above the base is the boost */
+.ecalc__boostFill {
+  background: rgb(144 146 244 / 55%);
+  transform: scaleY(max(var(--kb), 0.04));
+}
+.ecalc__fill {
+  background: rgb(238 242 245 / 28%);
+  transform: scaleY(max(var(--k), 0.04));
+}
+.ecalc__bar[aria-checked='true'] .ecalc__boostFill {
+  background: #9092f4;
+}
+.ecalc__bar[aria-checked='true'] .ecalc__fill {
+  background: var(--c-ink);
+}
+/* what it earns, riding the top of its column */
+.ecalc__amt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--c-ink);
+  white-space: nowrap;
+  transform: translateY(calc(-1 * max(var(--kb), 0.04) * 72px - 6px));
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ecalc__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 0 6px;
+  border-radius: 9px;
+}
+.ecalc__term {
+  font-size: 11px;
+}
+.ecalc__rate {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+.ecalc__bar[aria-checked='true'] .ecalc__meta {
+  background: #eef2f5;
+  color: #0c1219;
+}
+.ecalc__bar[aria-checked='true'] .ecalc__rate {
+  color: #0c1219;
+}
+.ecalc__bar:focus-visible {
+  outline: 2px solid #9092f4;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ the boost chip */
+.ehero__chip {
+  position: absolute;
+  z-index: 2;
+  top: -20px;
+  right: -34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--d-card);
+  box-shadow:
+    inset 0 0 0 1px var(--d-pill-ring),
+    0 14px 28px -14px rgb(0 0 0 / 45%);
+  color: var(--d-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ehero__chip:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 3px;
+}
+.ehero__chipMark {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.ehero__chipText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ehero__chipText b {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ehero__chipText small {
+  font-size: 11px;
+  color: var(--d-text-2);
+  white-space: nowrap;
+}
+.ehero__switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--d-track);
+  box-shadow: inset 0 0 0 1px var(--d-field-ring);
+  transition: background-color 200ms ease;
+}
+.ehero__switch::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--d-text-3);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease;
+}
+.ehero__chip[aria-checked='true'] .ehero__switch {
+  background: var(--d-accent);
+  box-shadow: none;
+}
+.ehero__chip[aria-checked='true'] .ehero__switch::after {
+  transform: translateX(14px);
+  background: var(--d-on-accent);
+}
+
+/* ------------------------------------------------------------------ the deposit */
+/* the flash sale's code row, holding the one slider: the amount on the left, the range beside it */
+.ehero__dock {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 18px 10px;
+  border-radius: var(--r-card);
+  background: var(--d-field);
+  box-shadow: inset 0 0 0 1px var(--d-field-ring);
+}
+.ehero__dockHead {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 132px;
+}
+.ehero__dockHead label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--d-text-2);
+}
+.ehero__dockValue {
+  font-family: var(--d-digits);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--d-text);
+  white-space: nowrap;
+}
+.ehero__dockValue small {
+  font-family: var(--d-pixel);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--d-text-2);
+}
+.ehero__dockTrack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ehero__dockEnds {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--d-text-3);
+}
+.ehero__range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ehero__range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--d-accent) calc(var(--p) * 100%), var(--d-field-ring) calc(var(--p) * 100%));
+}
+.ehero__range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--d-field-ring);
+}
+.ehero__range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--d-accent);
+}
+.ehero__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--d-accent),
+    0 4px 10px -2px rgb(0 0 0 / 35%);
+}
+.ehero__range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--d-accent),
+    0 4px 10px -2px rgb(0 0 0 / 35%);
+}
+.ehero__range:focus {
+  outline: none;
+}
+.ehero__range:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* until the entrance takes over, only the card's dark glass shows on the stage */
+.ehero__field[data-phase='charge'] :is(.ecalc__head, .ecalc__row, .ecalc__value, .ecalc__back, .ecalc__bars, .ehero__chip) {
+  opacity: 0;
+}
+
+/* One column: the stage after the copy and the deposit right under it, so the card is in view as
+   the slider moves, then the ticks and the stub. */
+@media (max-width: 1180px) {
+  .ehero { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .ehero__info { display: contents; }
+  .ehero .promo__top { order: 1; }
+  .ehero .flash__title { order: 2; }
+  .ehero .flash__copy { order: 3; }
+  .ehero__field { order: 4; margin-top: 20px; min-height: 0; }
+  .ehero__info .ehero__dock { order: 5; margin-top: 12px; }
+  .ehero .gold__ticks { order: 6; }
+  .ehero__info .ehero__stub { order: 7; margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .ehero__stage { padding: 44px 12px 16px; }
+  .ehero__chip { top: -30px; right: -4px; }
+  .ecalc__pose { transform: none; }
+  .ecalc { padding: 16px 14px 12px; }
+  .ecalc__value { font-size: 32px; }
+  .ecalc__pool small { display: none; }
+  .ecalc__bars { gap: 6px; }
+  .ehero__dock { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ehero__stub { flex-direction: column; align-items: stretch; }
+  .ehero__go { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ehero__kicker i { animation: none; }
+  .ecalc__pose,
+  .ecalc__fill,
+  .ecalc__boostFill,
+  .ecalc__amt,
+  .ehero__switch,
+  .ehero__switch::after { transition: none; }
+}

@@ -4,8 +4,7 @@ import { MobileNav } from '../MobileNav';
 import { Topbar } from '../Topbar';
 import { theme } from '../theme';
 import { CheckIcon, PayMark, RtxMark } from '../icons';
-import { ProductHero } from '../products/ProductHero';
-import { EarnSim } from './EarnSim';
+import { EarnHero } from './EarnHero';
 import '../../components/FigmaHero/FigmaHero.css';
 import '../dashboard.css';
 import '../settings/settings.css';
@@ -34,15 +33,12 @@ const ASSETS = [
   { id: 'SOL', name: 'Solana', flex: true, fixed: false, net: 'Solana' },
 ] as const;
 
-/** Remittix Earn itself, where deposits are made. */
-const EARN_URL = 'https://remittixearn.io';
-
-const openEarn = () => void window.open(EARN_URL, '_blank', 'noopener');
-
 /**
- * Earn, live for all users: the hero says so, with the top rate, and its one
- * action opens Remittix Earn, where deposits are made. The bands beneath still
- * describe the plans as they were set up before launch.
+ * Earn, live for all users: the hero says so in the campaign slider's card,
+ * with an earnings card that works on the real pool rates, and its one action
+ * opens Remittix Earn, where deposits are made. It takes the place of the
+ * pre-launch simulator. The bands beneath still describe the plans as they were
+ * set up before launch.
  */
 export function EarnPage() {
   const mode = theme.use();
@@ -58,22 +54,7 @@ export function EarnPage() {
       <Sidebar active="earn" />
       <main className="dash__main">
         <Topbar title="Earn" />
-        <ProductHero
-          id="earn-title"
-          status="Live now"
-          title="RTX Earn is live for all users"
-          body="Earn up to 22% APY on your crypto. Choose flexible access or lock assets for a fixed term, then track every reward as it accrues."
-        >
-          <div className="phero__panel phero__panel--slim">
-            <p className="phero__panel-title">Earn up to 22% APY</p>
-            <p className="phero__panel-body">Remittix Earn is open to every wallet. Pick a pool and start earning.</p>
-            <a className="fh__btn fh__btn--primary" href={EARN_URL} target="_blank" rel="noopener">
-              Start earning
-            </a>
-          </div>
-        </ProductHero>
-
-        <EarnSim onNotify={openEarn} />
+        <EarnHero />
 
         <section className="card orders" aria-labelledby="ea-title">
           <header className="card__head">

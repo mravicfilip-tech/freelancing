@@ -537,13 +537,3 @@ a.fh__btn { text-decoration: none; }
 .dash[data-theme='light'] .pc__path li,
 .dash[data-theme='light'] .cl-done__facts > div { box-shadow: inset 0 0 0 1px var(--d-rule); }
 .dash[data-theme='light'] .cl-wallet[aria-busy='true'] { box-shadow: inset 0 0 0 1.5px var(--d-accent); }
-
-/* Earn is live: its status pill carries a live dot, the dashboard's confirming green. */
-.pd-earn .phero__copy .pstat::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #1f9d55;
-  box-shadow: 0 0 0 3px rgb(31 157 85 / 20%);
-}

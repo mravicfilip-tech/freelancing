@@ -29,3 +29,10 @@ Plan, one pass
    stroke on icon" on the download check. Done in remittix-website bd01a14. The glare is gone from
    the phone in the slide and the page, the page's phone has no wire, the three small cards are
    green, indigo and orange on the page only, and the ring is lighter in both.
+6. Wallet app screen. "Work on app design more, get inspo from" the AHAI DOMA wallet prototype,
+   "make it with our tokens, make it 1:1 more if needed", and a link to the wallet page. Done in
+   remittix-website 7fb7ab7. The phone's screen takes the reference's portfolio layout in a 375
+   wide phone's pixels (balance card with day change and three actions, tabs, search, holdings and
+   activity in glass lists, floating tab bar) in the RTX dashboard's dark tokens, dark in both site
+   themes. Its gauge hero and teal stay out. The other client's name stays out of the Remittix code.
+   The link waits on the preview hold, so the pushed hash goes instead.

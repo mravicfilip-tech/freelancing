@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website bd01a14 on claude/rtx-wallet-download
+- remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 7fb7ab7 on claude/rtx-wallet-download
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip
   - [x] Banner on the front screen, bold like the hero sliders
@@ -33,7 +33,8 @@ Task format
   - [x] Wallet page with a few lines on the wallet and the download
   - [x] Centre the wallet hero, title on one line, phone between title and download, no paragraph
   - [x] Realistic handset, no shine, colour cards, lighter download ring
-  - [ ] Filip's review of the centred wallet hero
+  - [x] App screen redrawn as a dark glass wallet after the reference wallet, in RTX tokens
+  - [ ] Filip's review of the wallet page and its app screen
 
 ## Review
 

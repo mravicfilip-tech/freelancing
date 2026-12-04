@@ -23,17 +23,19 @@ Task format
 
 ## Backlog
 
-- remittix-1 RTX Wallet download banner and page on the website
-  - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
-  - [ ] Kickoff answers from Filip
-  - [ ] Banner on the front screen, bold like the hero sliders
-  - [ ] Wallet page with a few lines on the wallet and the download
-- remittix-2 RTX Earn is live screen in the dashboard
-  - [ ] Kickoff answers from Filip
-  - [ ] Replace the Earn coming soon screen with Earn is live, up to 22% APY
-
 ## In progress
 
+- remittix-1 RTX Wallet download banner and page on the website. Slide at remittix-website 9b1abe5 on claude/rtx-wallet-download
+  - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
+  - [x] Kickoff answers from Filip
+  - [x] Banner on the front screen, bold like the hero sliders
+  - [ ] Filip's review of the slide
+  - [ ] Wallet page with a few lines on the wallet and the download
+
 ## Review
+
+- remittix-2 RTX Earn is live screen in the dashboard. Dashboard e63212b on claude/rtx-earn-live
+  - [x] Kickoff answers from Filip
+  - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
 
 ## Done

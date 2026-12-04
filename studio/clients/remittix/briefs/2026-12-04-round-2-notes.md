@@ -93,3 +93,11 @@ Ship line for 40dac87. "push this to live", after the b02ah8u99 preview link. Pr
 remittix-r0e41w0am on remittix-gamma, checked live for the button intro and the facts.
 Also found. remittix-site.vercel.app is pinned to an older build of project remittix (its hero
 opens on RTX Earn Is LIVE!), not the production deployed on the ship line.
+21. Client repo. "push this to the proper repos site and dashboard". The proper repo is
+    mravicfilip-tech/remittix, one branch per app. Dashboard pushed at 169ab2f, the same tree as
+    the live e6f110d with the client's HANDOVER.md kept. The website branch there is the Token
+    Launch line (Golden Ticket popup, On Air), which the live wallet line never had, so a copy
+    would have deleted it. Filip picked merging onto it. Merged in remittix-website 48f6e03 on
+    claude/wallet-on-token-launch, slides Wallet, Golden Ticket, RTX Earn, globe, bars, chest, a
+    first visit still opens on the Golden Ticket where its popup lands. Previewed at
+    remittix-9uq955qo4. Push to the client branch waits on the ship line.

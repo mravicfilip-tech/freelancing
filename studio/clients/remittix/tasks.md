@@ -38,7 +38,8 @@ Task format
   - [x] Orbits back on /wallet, behind the phone on both stages
   - [x] Preview deployed once Filip lifted the hold
   - [x] Hero button intro fixed, icons and Audits spacing on the About facts
-  - [ ] Client repo website branch, waiting on Filip, merge onto the Token Launch line or replace it
+  - [x] Merge onto the Token Launch line picked, remittix-website 48f6e03 on claude/wallet-on-token-launch, preview https://remittix-9uq955qo4-filip-mravic-s-projects.vercel.app
+  - [ ] Ship line for 48f6e03, then push it to the client repo website branch
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review

@@ -24,3 +24,8 @@ Plan, one pass
    paragraph and put phone in between, make this idea look good and work more on the design".
    Filip picked the phone between the title and the download. Done in remittix-website 9698e07.
    The slide keeps its orbits, now drawn closed.
+5. Wallet page phone and cards. "Remove this shine", "make mockup look realistic" with the status
+   bar boxed, "make these cards full color with white text", "randomize the colors" and "reduce
+   stroke on icon" on the download check. Done in remittix-website bd01a14. The glare is gone from
+   the phone in the slide and the page, the page's phone has no wire, the three small cards are
+   green, indigo and orange on the page only, and the ring is lighter in both.

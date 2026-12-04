@@ -1,0 +1,20 @@
+# Remittix round 2 notes, 4 Dec 2026
+
+Filip's notes on the wallet slide and the Earn screen, in the order he sent them.
+
+1. Wallet hero slide. "The slider design is good but needs to be more better designed, polished,
+   premium, this looks dull and boring. Like 50% polish, go more." Touches remittix-website 9b1abe5.
+2. Wallet page. "Build the wallet page too." Touches remittix-website, the /wallet route the slide
+   links to.
+3. Dashboard Earn screen. "The dashboard looks boring too, build like slider, do something
+   interactive." Touches the dashboard e63212b, the Earn hero.
+
+Plan, one pass
+- 1 keeps the direction and finishes the object. A real handset (metal frame, glass, thickness),
+  a premium wallet screen (ink balance card with a sparkline, coin rows with change, a heads up
+  notification), the brand's orbit rings behind with real coins riding them, icon chips and a
+  download card with a progress ring.
+- 2 reuses the finished stage beside the download block, then install steps, a short about and a
+  safety line. Copy marked for Leo. The APK path is ready for the full file.
+- 3 turns the Earn hero into an interactive earnings calculator in the slider's card language,
+  using the real pool rates from remittix-earn, with Start earning beside it.

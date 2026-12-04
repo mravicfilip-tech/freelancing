@@ -69,4 +69,10 @@ Plan, one pass
     remittix-cx3t5zsbj.
 17. Lower sections. "execute the 2nd screenshot content better idk what is this AI slop garbage",
     the steps, about with facts and the safety line. A redraw, so proposed in words first, on the
-    homepage's How to buy and Audits sections. Waiting on Filip's yes.
+    homepage's How to buy and Audits sections. Filip said "build". The steps are the How to buy
+    band with a phone scene per step, the about is the Audits band with the five facts on its
+    lattice and the download and safety line under it. Done in remittix-website 966aef6,
+    previewed at remittix-7n51y26fn.
+18. Phone highlights. "I see no comments done here about the bevels", then "where is this comment
+    done?". Every card outside the phone is flat in 887874f. The top edges left are inside the
+    phone's app screen, kept under "keep the phone as is". Asked whether to strip them too.

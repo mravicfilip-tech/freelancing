@@ -18,3 +18,9 @@ Plan, one pass
   safety line. Copy marked for Leo. The APK path is ready for the full file.
 - 3 turns the Earn hero into an interactive earnings calculator in the slider's card language,
   using the real pool rates from remittix-earn, with Start earning beside it.
+
+4. Wallet page hero. "Ew", with the BTC coin and the broken orbit ends boxed, then "this just looks
+   fully messy, I mean the hero page", then "center the content, make it all 1 line, remove
+   paragraph and put phone in between, make this idea look good and work more on the design".
+   Filip picked the phone between the title and the download. Done in remittix-website 9698e07.
+   The slide keeps its orbits, now drawn closed.

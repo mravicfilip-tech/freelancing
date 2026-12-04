@@ -101,3 +101,7 @@ opens on RTX Earn Is LIVE!), not the production deployed on the ship line.
     claude/wallet-on-token-launch, slides Wallet, Golden Ticket, RTX Earn, globe, bars, chest, a
     first visit still opens on the Golden Ticket where its popup lands. Previewed at
     remittix-9uq955qo4. Push to the client branch waits on the ship line.
+22. Other repos. "push them to rtx-dash and rtx-site repos too". Read as the ship line for
+    48f6e03, so the client repo website branch is at ebcdc80. No rtx-dash or rtx-site repo is
+    visible, not in the session's repo list, not on Vercel, and add_repo under mravicfilip-tech
+    finds neither. Asked Filip for the owner and name.

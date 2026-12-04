@@ -36,8 +36,11 @@ Task format
 
 ## Review
 
-- remittix-2 RTX Earn is live screen in the dashboard. Dashboard e63212b on claude/rtx-earn-live
+- remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
+  - [x] Interactive hero in the slider's card, earnings card on the real pool rates
+  - [ ] Leo's answer on 22% against the pool's 21.4% top
+  - [ ] Filip's review of the interactive hero
 
 ## Done

@@ -89,5 +89,7 @@ Plan, one pass
     boxed. Filip said "go". An Audits style glyph above each label (Android head, tag, calendar,
     download tray, gift) and the Audits cell padding, 40px above and 44px below. Done in
     remittix-website 40dac87, previewed at remittix-b02ah8u99.
+Ship line for 40dac87. "push this to live", after the b02ah8u99 preview link. Production is
+remittix-r0e41w0am on remittix-gamma, checked live for the button intro and the facts.
 Also found. remittix-site.vercel.app is pinned to an older build of project remittix (its hero
 opens on RTX Earn Is LIVE!), not the production deployed on the ship line.

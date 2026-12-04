@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 966aef6 on claude/rtx-wallet-download, live https://remittix-gamma.vercel.app/wallet
+- remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, preview https://remittix-b02ah8u99-filip-mravic-s-projects.vercel.app/wallet, live https://remittix-gamma.vercel.app/wallet at 966aef6
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip
   - [x] Banner on the front screen, bold like the hero sliders
@@ -37,6 +37,7 @@ Task format
   - [x] Reference polish on the app, lime notification coin, tabs centred with room
   - [x] Orbits back on /wallet, behind the phone on both stages
   - [x] Preview deployed once Filip lifted the hold
+  - [x] Hero button intro fixed, icons and Audits spacing on the About facts
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review

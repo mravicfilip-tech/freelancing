@@ -81,8 +81,13 @@ Plan, one pass
     production (remittix-gamma) and on remittixpresale.io, the same on both. The button fades in
     at 94% scale and 16px low, holds there about 1.5s, then jumps to full size. Cause, the
     entrance tween (scale and y, back.out) fights the button's own CSS transition on transform,
-    so the transform only lands when the timeline clears its props. Queued.
+    so the transform only lands when the timeline clears its props. Filip said "go". The
+    transition is off for the intro and the slide swap, and the props clear when the pill lands,
+    so it pops in once and settles in about 0.7s. Done in remittix-website 40dac87, previewed at
+    remittix-b02ah8u99. remittixpresale.io keeps the bug until the client takes this code.
 20. About facts. "add icons here and more spacing", the top of the facts lattice on /wallet
-    boxed. Queued.
+    boxed. Filip said "go". An Audits style glyph above each label (Android head, tag, calendar,
+    download tray, gift) and the Audits cell padding, 40px above and 44px below. Done in
+    remittix-website 40dac87, previewed at remittix-b02ah8u99.
 Also found. remittix-site.vercel.app is pinned to an older build of project remittix (its hero
 opens on RTX Earn Is LIVE!), not the production deployed on the ship line.

@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 966aef6 on claude/rtx-wallet-download, preview https://remittix-7n51y26fn-filip-mravic-s-projects.vercel.app/wallet
+- remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 966aef6 on claude/rtx-wallet-download, live https://remittix-gamma.vercel.app/wallet
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip
   - [x] Banner on the front screen, bold like the hero sliders
@@ -41,7 +41,7 @@ Task format
 
 ## Review
 
-- remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live
+- remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
   - [x] Interactive hero in the slider's card, earnings card on the real pool rates

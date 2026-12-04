@@ -38,6 +38,10 @@ so the lesson outlives the context window.
   `readyState` through the API before redeploying. Twice on 4 Dec it was READY.
 - remittix-website has no `.vercel` folder in a fresh clone. It deploys to the project `remittix`,
   linked by writing `.vercel/project.json` from the API's project id and team id.
+- Remittix production hosts. The website is `remittix-gamma.vercel.app` (project `remittix`), the
+  dashboard is `remittix-dashboard-ivory.vercel.app` (project `remittix-dashboard`, deployed from
+  the rtxdash-earn worktree, linked the same way). That host's root is the marketing site, so send
+  `/dashboard` and `/earn`.
 
 ```json
 { "git": { "deploymentEnabled": { "claude/*": false } } }

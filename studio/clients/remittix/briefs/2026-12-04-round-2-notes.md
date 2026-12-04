@@ -36,3 +36,17 @@ Plan, one pass
    activity in glass lists, floating tab bar) in the RTX dashboard's dark tokens, dark in both site
    themes. Its gauge hero and teal stay out. The other client's name stays out of the Remittix code.
    The link waits on the preview hold, so the pushed hash goes instead.
+7. Previews. "previews on, deploy wallet page". Filip lifted the preview hold in his own words. The
+   website deploys to the Vercel project remittix, which has no password or Vercel login on its
+   previews, as before.
+8. Notification coin. "use the lime green here", the Remittix coin in the heads up boxed. Done in
+   remittix-website 9e37d24.
+9. Tabs. "doesnt seem center to me", the Assets, Watchlist, History tabs boxed. Flat they measured
+   1px each side; once the phone turns in 3D the picked tab met the ring. Each tab is now a fixed
+   30px row with its label centred, with 3.5px round it. Done in 9e37d24.
+10. Polish. "doesnt have that level of polish with gradients and backgrounds like Doma has". The
+    ground takes five pools of light and grain, every surface a top highlight and soft gradient,
+    Send a lit indigo, the picked tab a lit white. Done in 9e37d24.
+11. Orbits. "add back these lines but behind the phone and better execute them somehow". Back on
+    /wallet, and on both stages the rings and coins sit wholly behind the phone, fading to their far
+    side, the inner ring in the 8 on 8 dash. Done in 9e37d24.

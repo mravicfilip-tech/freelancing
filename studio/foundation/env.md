@@ -33,6 +33,11 @@ so the lesson outlives the context window.
 - A git deploy of a commit an agent authored is refused. Deploy with
   `node studio/scripts/deploy.mjs --dir <project>`, which uploads a copy with no git history.
 - Turn off git deploys for agent branches in each project's `vercel.json`.
+- The vercel CLI now prints a two factor notice and exits non zero after a good upload, so
+  `deploy.mjs` says "vercel deploy failed" with a Preview URL above it. Check that URL's
+  `readyState` through the API before redeploying. Twice on 4 Dec it was READY.
+- remittix-website has no `.vercel` folder in a fresh clone. It deploys to the project `remittix`,
+  linked by writing `.vercel/project.json` from the API's project id and team id.
 
 ```json
 { "git": { "deploymentEnabled": { "claude/*": false } } }

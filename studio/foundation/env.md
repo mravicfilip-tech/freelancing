@@ -45,7 +45,7 @@ so the lesson outlives the context window.
   merged Token Launch line (Golden Ticket popup, `?launch`), not the older claude/rtx-wallet-download.
 - Remittix production hosts. The website is `remittix-gamma.vercel.app` (project `remittix`), the
   dashboard is `remittix-dashboard-ivory.vercel.app` (project `remittix-dashboard`, deployed from
-  the rtxdash-earn worktree, linked the same way). That host's root is the marketing site, so send
+  the rtxdash-markets-payfi worktree since 7 Dec, linked the same way). That host's root is the marketing site, so send
   `/dashboard` and `/earn`.
 
 ```json

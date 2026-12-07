@@ -45,6 +45,14 @@ Task format
 
 ## Review
 
+- remittix-7 Fix the presale and PayFi prices too. Dashboard 7ecf0b8 on claude/rtx-markets-payfi, preview https://remittix-dashboard-k84u00vpp-filip-mravic-s-projects.vercel.app/dashboard
+  - [x] Presale Buy panel on live BTC, ETH, SOL and BNB prices, USDT and USDC at one dollar
+  - [x] PayFi hero on the same live prices, corridor FX and fees left illustrative
+  - [x] Loading skeletons at the same heights, Unavailable with Retry on failure
+  - [x] Preview link to Filip
+  - [ ] Filip's ship line, then live and the client repo dashboard branch
+  - [ ] Filip decides whether the Mystery box moves off the static prices too
+
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY

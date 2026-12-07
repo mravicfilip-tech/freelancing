@@ -25,12 +25,13 @@ Task format
 
 ## In progress
 
-- remittix-3 RTX Earn open to everyone banner on the website's front screen
+- remittix-3 RTX Earn open to everyone banner on the website's front screen. remittix-website 7ac9dd9 on claude/rtx-earn-open-slide, preview https://remittix-b0rnym4dj-filip-mravic-s-projects.vercel.app
   - [x] Kickoff answers from Filip
-  - [x] Direction approved in words
-  - [ ] First slide of the hero, per Filip
-  - [ ] Build the slide on the client's website line
-  - [ ] Preview link to Filip
+  - [x] Direction approved in words, then dropped for a text change on the existing Earn slide
+  - [x] First slide of the hero, per Filip
+  - [x] Earn slide text says open to everyone, product scene kept
+  - [x] Preview link to Filip
+  - [ ] Filip's ship line, then the client repo website branch and live
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, live https://remittix-gamma.vercel.app/wallet
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open

@@ -36,6 +36,9 @@ so the lesson outlives the context window.
 - The vercel CLI now prints a two factor notice and exits non zero after a good upload, so
   `deploy.mjs` says "vercel deploy failed" with a Preview URL above it. Check that URL's
   `readyState` through the API before redeploying. Twice on 4 Dec it was READY.
+- On 7 Dec `api.vercel.com` answered 403 with an HTML page, a bot check, right after a good upload,
+  with the session's network unrestricted. Do not loop on it. Send the Preview URL from the deploy
+  log and say its state is unconfirmed.
 - remittix-website has no `.vercel` folder in a fresh clone. It deploys to the project `remittix`,
   linked by writing `.vercel/project.json` from the API's project id and team id.
 - Remittix production hosts. The website is `remittix-gamma.vercel.app` (project `remittix`), the

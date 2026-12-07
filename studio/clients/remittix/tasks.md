@@ -25,6 +25,12 @@ Task format
 
 ## In progress
 
+- remittix-3 RTX Earn open to everyone banner on the website's front screen
+  - [ ] Kickoff answers from Filip
+  - [ ] Direction approved in words
+  - [ ] Build the slide on the client's website line
+  - [ ] Preview link to Filip
+
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, live https://remittix-gamma.vercel.app/wallet
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip

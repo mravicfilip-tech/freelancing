@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Sidebar } from '../Sidebar';
 import { MobileNav } from '../MobileNav';
 import { Topbar } from '../Topbar';
-import { Button } from '../Button';
 import { theme } from '../theme';
-import { ProductHero } from '../products/ProductHero';
-import { PayFiCalc } from './PayFiCalc';
+import { PayFiHero } from './PayFiHero';
 import { CORRIDORS } from './corridors';
 import '../../components/FigmaHero/FigmaHero.css';
 import '../dashboard.css';
@@ -29,12 +27,11 @@ const BETA = {
 
 /**
  * PayFi is the product Remittix is built around, and it is in a private
- * beta: the page shows a transfer as it will work, and the one thing to do
+ * beta: the hero sets up a transfer as it will work, and the one thing to do
  * is ask for access, which is where sending leads.
  */
 export function PayFiPage() {
   const mode = theme.use();
-  const [asking, setAsking] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.dashTheme = mode;
     return () => {
@@ -42,27 +39,12 @@ export function PayFiPage() {
     };
   }, [mode]);
 
-  const ask = () => {
-    setAsking(true);
-    document.querySelector('.pc')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div className="dash pd pd-payfi" data-theme={mode}>
       <Sidebar active="payfi" />
       <main className="dash__main">
         <Topbar title="PayFi" />
-        <ProductHero
-          id="payfi-title"
-          status="Beta access"
-          title="Crypto in. Fiat out."
-          body="Convert supported crypto into fiat and send funds directly to bank accounts through Remittix PayFi. Built for faster, simpler cross-border payments from one dashboard."
-        >
-          <Button onClick={ask}>Request beta access</Button>
-          <p className="phero__note">Access is currently limited and requires approval.</p>
-        </ProductHero>
-
-        <PayFiCalc asking={asking} onAsk={setAsking} copy={BETA} />
+        <PayFiHero copy={BETA} />
 
         <section className="card orders" aria-labelledby="cor-title">
           <header className="card__head">

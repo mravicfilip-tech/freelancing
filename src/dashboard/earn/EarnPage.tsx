@@ -23,22 +23,37 @@ const PRODUCTS = [
   },
 ];
 
-/** What will be on the shelf at launch; amounts and rates wait for it. */
-const ASSETS = [
-  { id: 'RTX', name: 'Remittix', flex: true, fixed: true, net: 'Ethereum' },
-  { id: 'USDT', name: 'Tether', flex: true, fixed: true, net: 'Ethereum, Tron' },
-  { id: 'USDC', name: 'USD Coin', flex: true, fixed: true, net: 'Ethereum, Solana' },
-  { id: 'ETH', name: 'Ethereum', flex: true, fixed: true, net: 'Ethereum' },
-  { id: 'BTC', name: 'Bitcoin', flex: true, fixed: false, net: 'Bitcoin' },
-  { id: 'SOL', name: 'Solana', flex: true, fixed: false, net: 'Solana' },
-] as const;
+type Asset = 'USDC' | 'USDT' | 'ETH' | 'USDS' | 'wBTC';
+
+/**
+ * The pools on Remittix Earn's shelf, as remittix-earn lists them (src/earn/pools.ts): each pool's
+ * assets, its networks and the best APY it pays. Remittix is the fixed-term pool with the $RTX
+ * boost; the rest are flexible, at a live APY the protocol sets.
+ */
+const POOLS: { id: string; name: string; fixed: boolean; assets: Asset[]; networks: string[]; best: number }[] = [
+  { id: 'remittix', name: 'Remittix', fixed: true, assets: ['USDC', 'USDT', 'ETH'], networks: ['Ethereum', 'Base', 'Solana', 'Tron', 'Arbitrum', 'Polygon', 'Optimism', 'BSC', 'Avalanche', 'Algorand'], best: 17.4 },
+  { id: 'maple', name: 'Maple', fixed: false, assets: ['USDC', 'USDT'], networks: ['Ethereum', 'Polygon'], best: 5.9 },
+  { id: 'fluid', name: 'Fluid', fixed: false, assets: ['USDC', 'USDT'], networks: ['Ethereum', 'Base', 'Arbitrum'], best: 4.8 },
+  { id: 'morpho', name: 'Morpho', fixed: false, assets: ['USDC', 'USDT', 'ETH'], networks: ['Ethereum', 'Base'], best: 4.5 },
+  { id: 'aave', name: 'Aave v3', fixed: false, assets: ['USDC', 'USDT', 'wBTC'], networks: ['Ethereum', 'Base', 'Arbitrum', 'Polygon'], best: 3.9 },
+  { id: 'spark', name: 'Spark', fixed: false, assets: ['USDC', 'USDT', 'USDS'], networks: ['Ethereum', 'Base'], best: 3.6 },
+];
+const BOOST = 4;
+
+/** an asset's mark: the dashboard's own where it has one, else the Earn app's */
+function AssetMark({ id }: { id: Asset }) {
+  if (id === 'USDS' || id === 'wBTC') return <img className="icon-20" src={`/marks/${id.toLowerCase()}.svg`} alt="" width={20} height={20} />;
+  return <PayMark id={id} className="icon-20" />;
+}
+
+/** a list of networks, the first two named and the rest counted when there are more than three */
+const networks = (n: string[]) => (n.length > 3 ? `${n.slice(0, 2).join(', ')} and ${n.length - 2} more` : n.join(', '));
 
 /**
  * Earn, live for all users: the hero says so in the campaign slider's card,
  * with an earnings card that works on the real pool rates, and its one action
- * opens Remittix Earn, where deposits are made. It takes the place of the
- * pre-launch simulator. The bands beneath still describe the plans as they were
- * set up before launch.
+ * opens Remittix Earn, where deposits are made. Under it, every pool on the
+ * shelf, then the two kinds of plan.
  */
 export function EarnPage() {
   const mode = theme.use();
@@ -59,29 +74,47 @@ export function EarnPage() {
         <section className="card orders" aria-labelledby="ea-title">
           <header className="card__head">
             <div>
-              <h2 className="card__title" id="ea-title">Assets at launch</h2>
-              <p className="orders__sub">Which plans each asset opens with. Minimums and rates are confirmed before launch.</p>
+              <h2 className="card__title" id="ea-title">Pools on Remittix Earn</h2>
+              <p className="orders__sub">Every pool you can deposit into, with the best APY it pays today. Deposits are made on Remittix Earn.</p>
             </div>
           </header>
           <div className="orders__scroll">
             <table className="orders__table ea">
               <thead>
                 <tr>
-                  <th scope="col">Asset</th>
-                  <th scope="col">Flexible</th>
-                  <th scope="col">Fixed term</th>
-                  <th scope="col" className="ea__net">Network</th>
-                  <th scope="col" className="is-right">Minimum</th>
+                  <th scope="col">Pool</th>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Assets</th>
+                  <th scope="col" className="ea__net">Networks</th>
+                  <th scope="col" className="is-right">APY</th>
                 </tr>
               </thead>
               <tbody>
-                {ASSETS.map((a) => (
-                  <tr key={a.id}>
-                    <td><span className="orders__method">{a.id === 'RTX' ? <RtxMark className="icon-22" /> : <PayMark id={a.id} className="icon-22" />}<b>{a.id}</b><span className="ea__name">{a.name}</span></span></td>
-                    <td className="is-a">{a.flex ? <span className="ea__yes"><CheckIcon className="icon-16" />Yes</span> : <span className="ea__no">Not at launch</span>}</td>
-                    <td className="is-b">{a.fixed ? <span className="ea__yes"><CheckIcon className="icon-16" />Yes</span> : <span className="ea__no">Not at launch</span>}</td>
-                    <td className="ea__net">{a.net}</td>
-                    <td className="is-right es__tbc is-key">Confirmed at launch</td>
+                {POOLS.map((p) => (
+                  <tr key={p.id}>
+                    <td>
+                      <span className="orders__method">
+                        {p.id === 'remittix' ? <RtxMark className="icon-22" /> : <img className="icon-22" src={`/marks/${p.id}.svg`} alt="" width={22} height={22} />}
+                        <b>{p.name}</b>
+                      </span>
+                    </td>
+                    <td className="is-a">{p.fixed ? `Fixed term, +${BOOST}% with $RTX` : 'Flexible'}</td>
+                    <td className="is-b">
+                      <span className="ea__assets">
+                        <span className="ea__marks" aria-hidden="true">
+                          {p.assets.map((a) => (
+                            <AssetMark key={a} id={a} />
+                          ))}
+                        </span>
+                        {p.assets.join(', ')}
+                      </span>
+                    </td>
+                    <td className="ea__net is-c">{networks(p.networks)}</td>
+                    <td className="is-right is-key">
+                      <span className="ea__apy">
+                        {p.fixed ? 'Up to' : 'Live, up to'} <b>{p.best.toFixed(1)}%</b>
+                      </span>
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -305,41 +305,11 @@ a.fh__btn { text-decoration: none; }
 
 /* ---------- Markets terminal ---------- */
 .tm { display: grid; gap: 14px; }
-.mtk { display: flex; gap: 6px; overflow-x: auto; padding: 2px; margin: -2px; scrollbar-width: none; }
-.mtk::-webkit-scrollbar { display: none; }
-.mtk__pair {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: 'mark name' 'mark px' 'mark chg';
-  column-gap: 12px;
-  row-gap: 2px;
-  align-items: center;
-  flex: 1 0 168px;
-  padding: 10px 14px;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: var(--d-inset);
-  color: var(--d-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: inset 0 0 0 1px transparent;
-  transition: box-shadow 140ms ease, background-color 140ms ease;
-}
-.mtk__pair:hover { background: var(--d-track); }
-.mtk__pair[aria-selected='true'] { background: var(--d-card); box-shadow: inset 0 0 0 1.5px var(--d-accent); }
-.mtk__mark { grid-area: mark; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--d-card); box-shadow: inset 0 0 0 1px var(--d-rule); }
-.mtk__pair[aria-selected='true'] .mtk__mark { background: var(--d-inset); }
-.mtk__name { grid-area: name; display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; }
-.mtk__quote { color: var(--d-text-3); font-weight: 500; }
+/* a perpetual's tag, on the hero's market picker */
 .mtk__kind { margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--d-accent-tint); color: var(--d-on-tint); font-size: 10px; font-weight: 700; }
-.mtk__px { grid-area: px; font-size: 16px; font-weight: 600; animation: tk-flat 1ms; }
-.mtk__px[data-dir='up'] { animation: tk-up 700ms ease-out; }
-.mtk__px[data-dir='down'] { animation: tk-down 700ms ease-out; }
 @keyframes tk-up { from { color: var(--pv-up); } to { color: inherit; } }
 @keyframes tk-down { from { color: var(--pv-down); } to { color: inherit; } }
 @keyframes tk-flat { from { opacity: 1; } }
-.mtk__chg { grid-area: chg; font-size: 12px; font-weight: 600; }
 .tm__body { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: var(--gap); }
 .tm__main { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 14px 16px 12px; border-radius: var(--r-sm); background: var(--d-inset); }
 .tm__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -434,14 +404,13 @@ a.fh__btn { text-decoration: none; }
 .es__tbc { color: var(--d-text-3); font-weight: 500 !important; }
 .es__act { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 2px; }
 .es__act .fh__btn { width: auto; padding: 0 22px; }
-.ea__name { margin-left: 8px; color: var(--d-text-3); font-weight: 400; }
-.ea__yes { display: inline-flex; align-items: center; gap: 6px; color: var(--pv-up); font-weight: 600; }
-.ea__no { color: var(--d-text-3); }
+/* Earn's pool shelf: the assets' marks before their names, the APY figure bold */
+.ea__assets { display: inline-flex; align-items: center; gap: 8px; }
+.ea__marks { display: inline-flex; gap: 4px; }
+.ea__apy { color: var(--d-text-2); white-space: nowrap; }
+.ea__apy b { color: var(--d-text); font-weight: 600; }
 
-/* ---------- PayFi calculator ---------- */
-.pc { display: grid; gap: 18px; }
-.pc__body { display: grid; grid-template-columns: minmax(300px, 440px) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
-.pc__form { display: grid; gap: 16px; align-content: start; padding: 20px 22px; border-radius: var(--r-sm); background: var(--d-inset); }
+/* ---------- PayFi transfer fields (PayFiHero) ---------- */
 .pc__field { display: grid; gap: 7px; }
 .pc__field .field__label { margin: 0; }
 /* The token in the amount field reads like the destination menu: the mark,
@@ -454,32 +423,8 @@ a.fh__btn { text-decoration: none; }
 .pc__field .field__control { position: relative; }
 .pc__field .tsel { position: static; }
 .pc__field .tsel__menu { left: auto; right: 0; }
-.pc__lines { display: grid; margin: 4px 0 0; }
-.pc__lines > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 13.5px; background: var(--d-dash-h) no-repeat 0 100% / 100% 1px; }
-.pc__lines dt { color: var(--d-text-2); }
-.pc__lines dd { margin: 0; font-weight: 600; }
-.pc__out { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; border-radius: var(--r-sm); background: var(--d-inset); }
-.pc__out > .field__label { margin: 0; }
-.pc__fig { font-size: clamp(32px, 3vw, 44px); }
-.pc__sub { margin: 0; font-size: 14px; color: var(--d-text-2); }
-/* The money's path as three tiles across, on the card's ground. */
-.pc__path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: path; }
-.pc__path li { position: relative; display: grid; gap: 4px; align-content: start; min-height: 92px; padding: 12px 14px 12px 14px; border-radius: var(--r-sm); background: var(--d-card); }
-.pc__path li::after { content: ''; position: absolute; right: -8px; top: 50%; width: 8px; height: 1px; background: var(--d-dash-h); }
-.pc__path li:last-child::after { display: none; }
-.pc__path-k { font-size: 12.5px; color: var(--d-text-2); }
-.pc__path b { font-size: 15px; font-weight: 600; white-space: nowrap; }
-.pc__path span:not(.pc__path-k) { font-size: 12px; color: var(--d-text-3); }
-.pc__act { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
-.pc__act .fh__btn { width: auto; padding: 0 22px; }
-/* The ask fills the panel: lead, title and field at the top, the button,
-   its disclaimer and the way back at the foot. */
-.pc__ask { display: flex; flex-direction: column; flex: 1; gap: 14px; }
-.pc__ask .rq { display: flex; flex-direction: column; flex: 1; gap: 12px; }
-.pc__ask .rq__row { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; align-content: space-between; gap: 12px; }
 .pc__ask-lead { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; }
 .pc__ask-lead .icon-16 { color: var(--d-on-tint); transform: rotate(180deg); }
-.pc__ask .rq__row .fh__btn { justify-self: start; }
 .pc__back { align-self: flex-start; gap: 4px; padding-left: 8px; border: 0; font: inherit; cursor: pointer; }
 .pc__back-chev { transform: rotate(180deg); }
 .cor .orders__table { min-width: 620px; }
@@ -507,12 +452,9 @@ a.fh__btn { text-decoration: none; }
   .es__dot::after { left: 4.5px; right: auto; top: 18px; bottom: -16px; width: 1px; height: auto; background: var(--d-dash-v); }
 }
 @media (max-width: 900px) {
-  .es__body, .pc__body { grid-template-columns: minmax(0, 1fr); }
-  .pc__path { grid-template-columns: minmax(0, 1fr); }
-  .pc__path li::after { display: none; }
+  .es__body { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .mtk__pair { flex-basis: 150px; }
   .tm__chart { height: 180px; }
   .tm__meta { display: none; }
   .rq__row { grid-template-columns: minmax(0, 1fr); }
@@ -528,12 +470,8 @@ a.fh__btn { text-decoration: none; }
 .dash[data-theme='light'] .cl-wallet,
 .dash[data-theme='light'] .es__form,
 .dash[data-theme='light'] .es__plan,
-.dash[data-theme='light'] .pc__form,
-.dash[data-theme='light'] .pc__out,
 .dash[data-theme='light'] .tm__main,
-.dash[data-theme='light'] .tm__book,
-.dash[data-theme='light'] .mtk__pair:not([aria-selected='true']) { box-shadow: inset 0 0 0 1px var(--d-rule); }
+.dash[data-theme='light'] .tm__book { box-shadow: inset 0 0 0 1px var(--d-rule); }
 .dash[data-theme='light'] .es__tiles > div,
-.dash[data-theme='light'] .pc__path li,
 .dash[data-theme='light'] .cl-done__facts > div { box-shadow: inset 0 0 0 1px var(--d-rule); }
 .dash[data-theme='light'] .cl-wallet[aria-busy='true'] { box-shadow: inset 0 0 0 1.5px var(--d-accent); }

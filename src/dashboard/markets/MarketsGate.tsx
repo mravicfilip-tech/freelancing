@@ -1,14 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Sidebar } from '../Sidebar';
 import { MobileNav } from '../MobileNav';
 import { Topbar } from '../Topbar';
 import { theme } from '../theme';
-import { ArrowOut } from '../icons';
-import { ProductHero } from '../products/ProductHero';
 import { PositionsGlyph, SpotGlyph, WalletGlyph } from '../products/art';
+import { MarketsHero } from './MarketsHero';
 import { Terminal } from './Terminal';
 import { PairList } from './PairList';
-import { MARKETS_URL } from './urls';
+import { PAIRS } from './feed';
+import { useFeed } from './useFeed';
 import '../../components/FigmaHero/FigmaHero.css';
 import '../dashboard.css';
 import '../products/products.css';
@@ -21,10 +21,13 @@ const FEATURES = [
 
 /**
  * Markets is a gateway: the trading product lives on its own domain. The
- * page shows it in miniature, ticking, and every pair is a way in.
+ * hero picks a pair and shows it ticking, the terminal under it follows the
+ * pick, and every pair is a way in.
  */
 export function MarketsGate() {
   const mode = theme.use();
+  const books = useFeed();
+  const [sel, setSel] = useState(PAIRS[0].id);
   useEffect(() => {
     document.documentElement.dataset.dashTheme = mode;
     return () => {
@@ -37,20 +40,9 @@ export function MarketsGate() {
       <Sidebar active="markets" />
       <main className="dash__main">
         <Topbar title="Markets" />
-        <ProductHero
-          id="markets-title"
-          status="Dedicated trading platform"
-          title="Trade crypto with Remittix Markets"
-          body="Access spot and perpetual markets through the dedicated Remittix trading platform. Connect your wallet to view live markets, manage positions and place trades."
-        >
-          <a className="fh__btn fh__btn--primary" href={MARKETS_URL} target="_blank" rel="noopener">
-            Launch Remittix Markets
-            <ArrowOut className="icon-16" />
-          </a>
-          <p className="phero__note">You'll be redirected to remittixmarkets.io</p>
-        </ProductHero>
+        <MarketsHero books={books} sel={sel} onSel={setSel} />
 
-        <Terminal />
+        <Terminal books={books} sel={sel} />
         <PairList />
 
         <section className="pfeat" aria-label="What Remittix Markets offers">

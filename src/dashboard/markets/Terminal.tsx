@@ -1,36 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowOut, PayMark, RtxMark } from '../icons';
-import type { TokenId } from '../data';
+import { useMemo } from 'react';
+import { ArrowOut } from '../icons';
 import { MARKETS_URL } from './urls';
-import { PAIRS, fmt, history, pct, rng, tick, type Candle, type Pair } from './feed';
+import { PAIRS, fmt, rng, type Candle, type Pair } from './feed';
+import type { Books } from './useFeed';
 
 /**
- * The trading product, in miniature: the pairs as a ticker, the selected
- * pair's candles, and its book. Prices are indicative and tick on their
- * own; every pair is a way into the platform.
+ * The trading product, in miniature: the picked pair's candles and its book.
+ * The pair is picked in the page's hero, which holds the feed. Prices are
+ * indicative and tick on their own; the footer is the way into the platform.
  */
 
 const W = 800, H = 240, PAD = 8;
-
-function useFeed() {
-  const [books, setBooks] = useState<Record<string, Candle[]>>(() => Object.fromEntries(PAIRS.map((p) => [p.id, history(p)])));
-  const n = useRef(0);
-  const r = useRef(rng(1234));
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => {
-      n.current += 1;
-      setBooks((b) => Object.fromEntries(PAIRS.map((p) => [p.id, tick(b[p.id], n.current, r.current)])));
-    }, 2600);
-    return () => window.clearInterval(id);
-  }, []);
-  return books;
-}
-
-/** The changed price, flashing in its direction: remounted on every change. */
-function Price({ value, decimals, dir }: { value: number; decimals: number; dir: 'up' | 'down' | 'flat' }) {
-  return <span className="num mtk__px" data-dir={dir} key={value}>{fmt(value, decimals)}</span>;
-}
 
 function Chart({ candles, p }: { candles: Candle[]; p: Pair }) {
   const lo = Math.min(...candles.map((c) => c.l)), hi = Math.max(...candles.map((c) => c.h));
@@ -94,39 +74,14 @@ function Book({ last, p, seed }: { last: number; p: Pair; seed: number }) {
   );
 }
 
-export function Terminal() {
-  const books = useFeed();
-  const [sel, setSel] = useState(PAIRS[0].id);
-  const prev = useRef<Record<string, number>>({});
+export function Terminal({ books, sel }: { books: Books; sel: string }) {
   const p = PAIRS.find((x) => x.id === sel)!;
   const candles = books[sel];
   const last = candles[candles.length - 1].c;
-  const dirs: Record<string, 'up' | 'down' | 'flat'> = {};
-  for (const x of PAIRS) {
-    const c = books[x.id][books[x.id].length - 1].c;
-    const was = prev.current[x.id];
-    dirs[x.id] = was === undefined || was === c ? 'flat' : c > was ? 'up' : 'down';
-    prev.current[x.id] = c;
-  }
 
   return (
     <section className="card tm" aria-labelledby="tm-title">
-      <h2 className="sr-only" id="tm-title">Markets preview</h2>
-      <div className="mtk" role="tablist" aria-label="Markets">
-        {PAIRS.map((x) => {
-          const cs = books[x.id];
-          const c = cs[cs.length - 1].c, ch = pct(c, cs[0].o);
-          return (
-            <button type="button" role="tab" key={x.id} className="mtk__pair" aria-selected={x.id === sel} onClick={() => setSel(x.id)}>
-              <span className="mtk__mark">{x.base === 'RTX' ? <RtxMark className="icon-22" /> : <PayMark id={x.base as TokenId} className="icon-22" />}</span>
-              <span className="mtk__name">{x.base}<span className="mtk__quote">/{x.quote}</span>{x.kind === 'Perp' && <span className="mtk__kind">Perp</span>}</span>
-              <Price value={c} decimals={x.decimals} dir={dirs[x.id]} />
-              <span className={`num mtk__chg${ch >= 0 ? ' is-up' : ' is-down'}`}>{ch >= 0 ? '+' : ''}{ch.toFixed(2)}%</span>
-            </button>
-          );
-        })}
-      </div>
-
+      <h2 className="sr-only" id="tm-title">{p.base}/{p.quote} chart and order book</h2>
       <div className="tm__body">
         <div className="tm__main">
           <header className="tm__head">

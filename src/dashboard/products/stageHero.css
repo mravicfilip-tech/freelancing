@@ -1,0 +1,307 @@
+/* ---------- The stage hero's own parts (MarketsHero.tsx, PayFiHero.tsx) ----------
+   Markets and PayFi open on Earn's hero (earnHero.css): the slider card's copy, ticks, a dock and
+   a stub on the left, a glass card in the indigo wire on a stage of its own on the right. What is
+   here is only what those two add: the market picker and the transfer fields in the dock, the
+   ticking price, and the card's chart, stats and legs. Neither product is live, so their kickers
+   carry no live dot.
+
+   The card is dark glass in both themes, as Earn's is, so its up and down colours are the dark
+   dashboard's whatever the page's theme. */
+
+/* ------------------------------------------------------------------ the dock */
+/* doubled up so it wins over the row Earn's dock is, whatever order the sheets load in */
+.ehero__dock.shx__dock {
+  display: grid;
+  align-items: stretch;
+  gap: 12px;
+  padding: 16px;
+}
+.shx__dockLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--d-text-2);
+}
+
+/* Markets: the six pairs, the picked one as the terminal's ticker marked it */
+.shx__pairs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.shx__pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--d-field-ring);
+  color: var(--d-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+.shx__pair:hover {
+  background: var(--d-track);
+}
+.shx__pair[aria-checked='true'] {
+  background: var(--d-card);
+  box-shadow: inset 0 0 0 1.5px var(--d-accent);
+}
+.shx__pair:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 2px;
+}
+.shx__pairMark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.shx__pairName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shx__pair .mtk__kind {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+}
+
+/* PayFi: what you send over where it goes, the calculator's own fields */
+.ehero__dock.shx__dock--send {
+  gap: 12px;
+}
+
+/* the live price flashes the way it moved; it never counts */
+.shx__px,
+.shc__px {
+  animation: tk-flat 1ms;
+}
+.shx__px[data-dir='up'],
+.shc__px[data-dir='up'] {
+  animation: tk-up 700ms ease-out;
+}
+.shx__px[data-dir='down'],
+.shc__px[data-dir='down'] {
+  animation: tk-down 700ms ease-out;
+}
+
+/* the beta request takes the dock's and the stub's place */
+.shx__ask {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding: 16px;
+  border-radius: var(--r-card);
+  background: var(--d-field);
+  box-shadow: inset 0 0 0 1px var(--d-field-ring);
+}
+
+/* ------------------------------------------------------------------ the card */
+.shc {
+  --pv-up: #3fbf77;
+  --pv-down: #ff8f8f;
+}
+.shc__tag {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(238 242 245 / 9%);
+  color: var(--c-soft);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.shc__chg {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.shc__chg[data-dir='up'] {
+  background: rgb(63 191 119 / 14%);
+  color: var(--pv-up);
+}
+.shc__chg[data-dir='down'] {
+  background: rgb(255 143 143 / 14%);
+  color: var(--pv-down);
+}
+.shc__unit {
+  margin-left: 8px;
+  font-family: var(--d-pixel);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--c-soft);
+}
+
+/* Markets: the closes as a line over a flat wash, the last price dashed across */
+.shc__chart {
+  position: relative;
+  height: 88px;
+  margin-top: 16px;
+}
+.shc__chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.shc__area {
+  fill: rgb(144 146 244 / 14%);
+}
+.shc__line {
+  fill: none;
+  stroke: #9092f4;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.shc__last {
+  stroke: rgb(238 242 245 / 24%);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+.shc__dot {
+  position: absolute;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-ink);
+  box-shadow: 0 0 0 2px #131a35;
+  transform: translateY(-50%);
+}
+.shc__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+}
+.shc__stats > div {
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 4%);
+  box-shadow: inset 0 0 0 1px var(--c-faint);
+}
+.shc__stats dt {
+  font-size: 12px;
+  color: var(--c-soft);
+  white-space: nowrap;
+}
+.shc__stats dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* PayFi: the three legs as a short route, the last one where the money lands */
+.shc__legs {
+  display: grid;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.shc__leg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 8px 24px;
+}
+.shc__leg::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #9092f4;
+  transform: translateY(-50%);
+}
+.shc__leg:last-child::before {
+  background: var(--c-ink);
+  box-shadow: none;
+}
+.shc__leg:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: calc(50% + 9px);
+  bottom: calc(-50% + 9px);
+  width: 2px;
+  background: rgb(144 146 244 / 35%);
+}
+.shc__legText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.shc__legK {
+  font-size: 14px;
+  font-weight: 600;
+}
+.shc__legSub {
+  font-size: 12px;
+  color: var(--c-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shc__leg b {
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* until the entrance takes over, only the card's dark glass shows on the stage */
+.ehero__field[data-phase='charge'] :is(.shc__chart, .shc__stats, .shc__legs) {
+  opacity: 0;
+}
+
+@media (max-width: 1180px) {
+  .ehero__info .shx__ask {
+    order: 5;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .shx__pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shc__stats > div {
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shx__px,
+  .shc__px {
+    animation: none;
+  }
+  .shx__pair {
+    transition: none;
+  }
+}

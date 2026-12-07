@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { TokenSelect } from '../TokenSelect';
-import { TOKENS, type TokenId } from '../data';
+import type { TokenId } from '../data';
+import { refreshRates, useRates } from '../prices';
 import { ArrowUp, ChevronRight, PayMark } from '../icons';
 import { RequestForm, type Copy } from '../products/RequestForm';
 import { Tick, useCount, useStageHero } from '../products/useStageHero';
@@ -27,12 +28,18 @@ export function PayFiHero({ copy }: { copy: Copy }) {
   const [asking, setAsking] = useState(false);
 
   const c = CORRIDORS.find((x) => x.iso === iso)!;
-  const usd = TOKENS.find((t) => t.id === token)!.usd;
+  const rates = useRates();
+  /* The coin's live dollar price, as on Markets; until it lands the figures it drives are
+     skeletons, and if it never does the card says so. The corridors' FX and fees stay illustrative. */
+  const usd = rates.usd[token];
+  const known = usd !== undefined;
+  const failed = !known && rates.status === 'error';
   const n = Number.parseFloat(amount) || 0;
-  const gross = n * usd;
+  const gross = known ? n * usd : 0;
   const net = Math.max(0, gross - c.fee);
   const gets = net * c.perUsd;
-  const shown = useCount(live ? gets : 0);
+  const shown = useCount(live && known ? gets : 0);
+  const wait = (text: string) => (failed ? null : <span className="skel is-text">{text}</span>);
   const eta = c.eta.toLowerCase();
 
   return (
@@ -126,7 +133,7 @@ export function PayFiHero({ copy }: { copy: Copy }) {
               <span className="ehero__stubText">
                 <span className="flash__code-label">Recipient gets</span>
                 <span className="ehero__top shx__fig">
-                  {money(gets)} <small>{c.ccy}</small>
+                  {known ? money(gets) : failed ? <span className="shx__na">Unavailable</span> : wait('0,000.00')} {!failed && <small>{c.ccy}</small>}
                 </span>
               </span>
               <button type="button" className="copy ehero__go" onClick={() => setAsking(true)}>
@@ -163,10 +170,19 @@ export function PayFiHero({ copy }: { copy: Copy }) {
                   <p className="ecalc__label">Recipient gets</p>
                   <span className="ecalc__apy">{c.eta}</span>
                 </div>
-                <p className="ecalc__value" aria-live="polite">
-                  {money(shown)}
-                  <small className="shc__unit">{c.ccy}</small>
-                </p>
+                {failed ? (
+                  <p className="shc__off" role="status">
+                    The live {token} price didn&rsquo;t load.{' '}
+                    <button type="button" className="link-quiet" onClick={() => void refreshRates()}>
+                      Retry
+                    </button>
+                  </p>
+                ) : (
+                  <p className="ecalc__value" aria-live="polite">
+                    {known ? money(shown) : wait('0,000.00')}
+                    <small className="shc__unit">{c.ccy}</small>
+                  </p>
+                )}
                 <p className="ecalc__back">
                   to {/^[AEIO]/.test(c.country) ? 'an' : 'a'} {c.country} bank account
                 </p>
@@ -175,7 +191,7 @@ export function PayFiHero({ copy }: { copy: Copy }) {
                   <li className="shc__leg">
                     <span className="shc__legText">
                       <span className="shc__legK">Leaves your wallet</span>
-                      <span className="shc__legSub">≈ ${money(gross)}</span>
+                      <span className="shc__legSub">{known ? `≈ $${money(gross)}` : wait('≈ $0,000.00')}</span>
                     </span>
                     <b>
                       {n ? money(n, 4) : '0'} {token}
@@ -186,7 +202,7 @@ export function PayFiHero({ copy }: { copy: Copy }) {
                       <span className="shc__legK">After the flat fee</span>
                       <span className="shc__legSub">{money(c.fee)} USDT, nothing on FX</span>
                     </span>
-                    <b>${money(net)}</b>
+                    <b>{known ? `$${money(net)}` : wait('$0,000.00')}</b>
                   </li>
                   <li className="shc__leg">
                     <span className="shc__legText">

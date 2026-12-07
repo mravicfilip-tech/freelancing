@@ -483,8 +483,6 @@ a.fh__btn { text-decoration: none; }
 .pl .skel,
 .shc__stats dd .skel,
 .tm__book .skel { display: inline-block; vertical-align: middle; }
-/* a skeleton holding the figure's own text, hidden, takes the figure's size at every width */
-.skel.is-text { display: inline-block; vertical-align: top; color: transparent; }
 .shc__chg.skel { border-radius: 999px; }
 .shc__chartSkel { height: 100%; border-radius: 8px; }
 /* the spread's price keeps its own size while it is a skeleton, so the row keeps its height */
@@ -492,6 +490,8 @@ a.fh__btn { text-decoration: none; }
 /* the stub's line is exactly its 24px figure, so its skeleton sits on the top of the line */
 .ehero__top .skel { vertical-align: top; }
 .shc__off { margin: 16px 0 4px; font-size: 14px; color: var(--d-text-2); }
+/* PayFi's stub when the coin's live price did not load */
+.shx__na { font-family: inherit; font-size: 16px; font-weight: 600; color: var(--d-text-3); }
 .tm-off { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .tm-off .pnote { margin-top: 4px; }
 .tm-off .fh__btn { width: auto; padding: 0 24px; }

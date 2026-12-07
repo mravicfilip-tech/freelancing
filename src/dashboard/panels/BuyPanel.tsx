@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react';
-import { TOKENS, money, type TokenId } from '../data';
+import { money, type TokenId } from '../data';
+import { refreshRates, useRates } from '../prices';
 import type { DashboardData } from '../useDashboardData';
 import { CheckIcon, CopyIcon, MastercardMark, PayMark, RocketIcon, VisaMark } from '../icons';
 import { Button } from '../Button';
@@ -26,13 +27,21 @@ export function BuyPanel({
   const promoId = useId();
   const tabId = useId();
 
-  const rate = method === 'card' ? 1 : (TOKENS.find((t) => t.id === token)?.usd ?? 1);
+  const rates = useRates();
+  /* The coin's live dollar price; undefined until it lands, and the figures it drives are
+     skeletons meanwhile. Card and the stablecoins are dollars already. */
+  const rate = method === 'card' ? 1 : rates.usd[token];
+  const known = rate !== undefined;
+  const typed = Number.parseFloat(pay) > 0;
+  /* A figure that needs the price: a skeleton while it loads, Unavailable if it did not. */
+  const needs = (value: string) =>
+    !known && typed ? (rates.status === 'error' ? 'Unavailable' : <span className="skel is-text">0,000.00 RTX</span>) : value;
   const sale = flashSale.active ? flashSale : null;
   const bonus = applied && sale ? sale.bonus : 0;
 
   const { base, extra, total, spend } = useMemo(() => {
     const amount = Number.parseFloat(pay);
-    const usd = Number.isFinite(amount) && amount > 0 ? amount * rate : 0;
+    const usd = rate !== undefined && Number.isFinite(amount) && amount > 0 ? amount * rate : 0;
     const b = usd / PRESALE.price;
     return { base: b, extra: b * bonus, total: b * (1 + bonus), spend: usd };
   }, [pay, rate, bonus]);
@@ -43,6 +52,7 @@ export function BuyPanel({
   const selected = QUICK_USD.find((u) => Math.abs(spend - u) < 0.05);
 
   const setQuick = (usd: number) => {
+    if (rate === undefined) return;
     const amount = usd / rate;
     setPay(rate === 1 ? String(usd) : String(Number(amount.toFixed(6))));
   };
@@ -133,11 +143,24 @@ export function BuyPanel({
             so without this the only dollar figure on screen is the RTX price —
             and a buyer cannot tell what they are about to send. Stablecoins are
             already dollars, so the line would just repeat the field. */}
-        {rate !== 1 && spend > 0 && (
+        {known && rate !== 1 && spend > 0 && (
           <p className="buy__usd num">
             <span className="buy__usd-approx" aria-hidden="true">&asymp;</span>
             ${money(spend)}
             <span className="buy__usd-rate">at ${money(rate)} / {token}</span>
+          </p>
+        )}
+        {!known && rates.status === 'error' && (
+          <p className="buy__usd buy__usd--off" role="status">
+            The live {token} price didn&rsquo;t load.
+            <button type="button" className="link-quiet" onClick={() => void refreshRates()}>
+              Retry
+            </button>
+          </p>
+        )}
+        {!known && rates.status !== 'error' && typed && (
+          <p className="buy__usd num" aria-busy="true">
+            <span className="skel is-text">&asymp; $0,000.00 at $0,000.00 / {token}</span>
           </p>
         )}
 
@@ -148,6 +171,7 @@ export function BuyPanel({
               type="button"
               className="chip"
               aria-pressed={selected === usd}
+              disabled={!known}
               onClick={() => setQuick(usd)}
             >
               ${usd}
@@ -159,7 +183,7 @@ export function BuyPanel({
       <dl className="buy__summary" aria-label="Order summary">
         <div>
           <dt>Stage {PRESALE.stage}</dt>
-          <dd className="num">{money(base)} RTX</dd>
+          <dd className="num">{needs(`${money(base)} RTX`)}</dd>
         </div>
         <div data-bonus>
           <dt>
@@ -198,7 +222,7 @@ export function BuyPanel({
         </div>
         <div data-total>
           <dt>You receive</dt>
-          <dd className="num buy__total">{money(total)} RTX</dd>
+          <dd className="num buy__total">{needs(`${money(total)} RTX`)}</dd>
         </div>
       </dl>
 
@@ -238,7 +262,7 @@ export function BuyPanel({
         )}
       </div>
 
-      <Button block>
+      <Button block disabled={!known && typed}>
         {spend > 0 ? `Buy ${money(total)} $RTX` : 'Buy $RTX'}
       </Button>
 

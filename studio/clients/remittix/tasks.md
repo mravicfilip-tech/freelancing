@@ -52,7 +52,8 @@ Task format
   - [x] Build the redraw, the dashboard Earn card and its deposit slider in the popup, remittix-website 29c6e3d
   - [x] Review the rebuilt popup
   - [x] Preview link to Filip
-  - [ ] Filip's ship line, then live and the client repo website
+  - [x] Filip's ship line on the review card
+  - [ ] Live on remittix-gamma and the client repo website branch
 
 - remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn. Dashboard a9aaad1 on claude/rtx-markets-payfi, preview https://remittix-dashboard-8htsz57u1-filip-mravic-s-projects.vercel.app/markets
   - [x] Kickoff answers from Filip, wider layout, Earn tab fixed in the same pass

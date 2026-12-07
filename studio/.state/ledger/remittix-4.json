@@ -148,6 +148,15 @@
       "round": 1
     }
   ],
-  "cards": [],
-  "cardAt": "2026-12-07T16:06:39.300Z"
+  "cards": [
+    {
+      "after": 2,
+      "kind": "ship",
+      "choice": "ship remittix-4",
+      "at": "2026-12-07T16:17:42.817Z",
+      "proof": "5d99b75b-5175-44f6-9f5f-5ffda07e9c4e"
+    }
+  ],
+  "cardAt": "2026-12-07T16:08:08.489Z",
+  "closed": "shipped"
 }

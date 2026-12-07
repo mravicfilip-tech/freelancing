@@ -45,12 +45,6 @@ Task format
 
 ## Review
 
-- remittix-8 Fix the mystery box too. Dashboard 5809da7 on claude/rtx-markets-payfi, preview https://remittix-dashboard-8esjuahap-filip-mravic-s-projects.vercel.app/mystery
-  - [x] Open button's ETH and BTC cost from the live prices, box still priced in dollars
-  - [x] Skeleton of the same width while loading, price unavailable on failure
-  - [x] Preview link to Filip
-  - [ ] Filip opens the link and gives the ship line, then live and the client repo dashboard branch
-
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
@@ -60,6 +54,12 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-8 Fix the mystery box too. Dashboard 5809da7 on claude/rtx-markets-payfi, live https://remittix-dashboard-ivory.vercel.app/mystery, client repo dashboard 0aadebe
+  - [x] Open button's ETH and BTC cost from the live prices, box still priced in dollars
+  - [x] Skeleton of the same width while loading, price unavailable on failure
+  - [x] Preview link to Filip
+  - [x] Filip opens the link and gives the ship line, then live and the client repo dashboard branch
 
 - remittix-7 Fix the presale and PayFi prices too. Dashboard 7ecf0b8 on claude/rtx-markets-payfi, live https://remittix-dashboard-ivory.vercel.app/dashboard, client repo dashboard 7c4259f
   - [x] Presale Buy panel on live BTC, ETH, SOL and BNB prices, USDT and USDC at one dollar

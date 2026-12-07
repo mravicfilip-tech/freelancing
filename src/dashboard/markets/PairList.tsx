@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
 import { ArrowOut } from '../icons';
 import { MARKETS_URL } from './urls';
-import { PAIRS, fmt, history, pct, vol } from './feed';
+import { PAIRS, fmt, pct, vol } from './feed';
+import type { Books } from './useFeed';
 
 function Spark({ closes }: { closes: number[] }) {
   const lo = Math.min(...closes), hi = Math.max(...closes), span = hi - lo || 1;
@@ -12,10 +12,12 @@ function Spark({ closes }: { closes: number[] }) {
   );
 }
 
-/** Every market on the platform, as it opens: last, change, volume, a day's shape, and the way in. */
-export function PairList() {
-  // The opening histories are fixed for the session; drawn once, not per render.
-  const rows = useMemo(() => PAIRS.map((p) => ({ p, cs: history(p) })), []);
+/**
+ * Every market on the platform: last, change, volume, a day's shape, and the way in. It reads the
+ * page's own ticking prices, so a pair shows one price wherever it appears.
+ */
+export function PairList({ books }: { books: Books }) {
+  const rows = PAIRS.map((p) => ({ p, cs: books[p.id] }));
   return (
     <section className="card orders pl" aria-labelledby="pl-title">
       <header className="card__head">

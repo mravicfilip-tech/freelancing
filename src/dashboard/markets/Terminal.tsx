@@ -99,7 +99,8 @@ export function Terminal({ books, sel }: { books: Books; sel: string }) {
 
       <footer className="tm__foot">
         <p className="pnote">Indicative prices. Live markets, orders and your balances are on the trading platform.</p>
-        <a className="fh__btn fh__btn--primary" href={`${MARKETS_URL}trade/${p.id}`} target="_blank" rel="noopener">
+        {/* the hero holds the one filled way in; this is the pair-specific one, outlined */}
+        <a className="fh__btn fh__btn--ghost" href={`${MARKETS_URL}trade/${p.id}`} target="_blank" rel="noopener">
           Trade {p.base}/{p.quote} on Remittix Markets
           <ArrowOut className="icon-16" />
         </a>

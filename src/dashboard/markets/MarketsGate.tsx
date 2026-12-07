@@ -43,7 +43,7 @@ export function MarketsGate() {
         <MarketsHero books={books} sel={sel} onSel={setSel} />
 
         <Terminal books={books} sel={sel} />
-        <PairList />
+        <PairList books={books} />
 
         <section className="pfeat" aria-label="What Remittix Markets offers">
           {FEATURES.map(({ Glyph, title, body }) => (

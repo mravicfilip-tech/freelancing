@@ -25,14 +25,6 @@ Task format
 
 ## In progress
 
-- remittix-4 RTX Earn popup to open the site, the way the Golden Ticket did
-  - [x] Kickoff answers from Filip
-  - [x] Build the popup and its landing into the Earn slide, remittix-website c06de55 on claude/rtx-earn-opener
-  - [x] Redraw the popup's object, the full app window was rejected as too big
-  - [x] Build the redraw, the dashboard Earn card and its deposit slider in the popup, remittix-website 29c6e3d
-  - [ ] Review the rebuilt popup
-  - [ ] Preview link to Filip
-
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip
@@ -52,6 +44,15 @@ Task format
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review
+
+- remittix-4 RTX Earn popup to open the site, the way the Golden Ticket did. Website 9e22153 on claude/rtx-earn-opener, preview https://remittix-ktbzacqr6-filip-mravic-s-projects.vercel.app/?intro
+  - [x] Kickoff answers from Filip
+  - [x] Build the popup and its landing into the Earn slide, remittix-website c06de55 on claude/rtx-earn-opener
+  - [x] Redraw the popup's object, the full app window was rejected as too big
+  - [x] Build the redraw, the dashboard Earn card and its deposit slider in the popup, remittix-website 29c6e3d
+  - [x] Review the rebuilt popup
+  - [x] Preview link to Filip
+  - [ ] Filip's ship line, then live and the client repo website
 
 - remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn. Dashboard a9aaad1 on claude/rtx-markets-payfi, preview https://remittix-dashboard-8htsz57u1-filip-mravic-s-projects.vercel.app/markets
   - [x] Kickoff answers from Filip, wider layout, Earn tab fixed in the same pass

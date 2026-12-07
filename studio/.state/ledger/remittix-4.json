@@ -4,7 +4,150 @@
   "client": "remittix",
   "trigger": "auto",
   "openedAt": "2026-12-07T14:46:15.755Z",
-  "rounds": [],
-  "findings": [],
-  "cards": []
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "fc17d9ad49ebb9257c62fbe44bb0f137d7a0d0a6",
+      "at": "2026-12-07T16:05:18.154Z",
+      "score": 3.8
+    },
+    {
+      "n": 2,
+      "tree": "e891a063c14b89ad654a13304560b3d1e5162bb2",
+      "at": "2026-12-07T16:06:59.705Z",
+      "score": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 2,
+      "where": "EarnIntro.css 183,209,303,385,573,801",
+      "what": "font sizes off the 12 14 16 18 20 24 scale, .ecalc__label and .ecalc__back 12.5px, .ecalc__rate 13.5px, chip b 13px, load count 20.3px, phone .eti__sub 12.5px",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 2,
+      "where": "EarnIntro.css 619-625,785-788 .eti__cta",
+      "what": "Start Earning is 58px tall on desktop and 52px on a phone, off the 32 36 40 44 control scale, copied from the Golden Ticket button",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 2,
+      "where": "EarnIntro.tsx 684-691 .eti__cta",
+      "what": "Start Earning carries an arrow in a disc, README rule says no arrow glyph in buttons, the Golden Ticket CTA breaks it the same way",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F4",
+      "sev": 3,
+      "where": "EarnIntro.css 628,637,34,101",
+      "what": "CTA fill #4547d6 and hover #5254e6 are not README palette tokens, indigo is #4B4BF7",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F5",
+      "sev": 3,
+      "where": "EarnIntro.tsx 552,556 .ecalc__value",
+      "what": "aria-live polite on a figure useCount rewrites every frame for 650ms, a screen reader hears a stream of numbers",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F6",
+      "sev": 3,
+      "where": "EarnIntro.tsx 39-48,648-662 .eti__range",
+      "what": "slider has 1000 log steps but the amount rounds, so several arrow presses in a row show no change",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F7",
+      "sev": 3,
+      "where": "EarnIntro.tsx 692",
+      "what": "small print says up to 22% APY while the card tops out at 17.4% plus 4% boost, 21.4%",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F8",
+      "sev": 3,
+      "where": "EarnIntro.css 347-373,485-537 .eti__chip .eti__range",
+      "what": "no hover state on the boost switch or the slider, while the terms and the CTA have one",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F9",
+      "sev": 3,
+      "where": "EarnIntro.css 716",
+      "what": "unverified, the interact pass counts 2 filled primaries in the popup, a second filled control competes with Start Earning",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F10",
+      "sev": 3,
+      "where": "EarnIntro.css 731-809 at 390x664",
+      "what": "unverified, the 390 by 664 fit was not shot at that height, the stack sums to about 657px with no room for a wrapped line",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F11",
+      "sev": 3,
+      "where": "EarnIntro.css padding, margin, gap, 28 lines",
+      "what": "spacing off the 4 8 12 16 24 32 scale, 20 18 10 5 6 7 14 22px and 1px gaps",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F12",
+      "sev": 3,
+      "where": "EarnIntro.css 113,236,258,297,536",
+      "what": "radius 22 10 9 6px off the 4 8 12 16 24 full set",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F13",
+      "sev": 3,
+      "where": "EarnIntro.css 21,59,89,328,342,349,430,542,679",
+      "what": "z-index 1000 2 3 4 off the 0 to 60 by tens scale",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F14",
+      "sev": 3,
+      "where": "EarnIntro.css 101,634,692,790",
+      "what": "coloured glow shadows outside the four shadow levels",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F15",
+      "sev": 3,
+      "where": "EarnIntro.css 665,711",
+      "what": "icon stroke 2 on the CTA arrow and 1.8 on the close, expected 1.5",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F16",
+      "sev": 3,
+      "where": "pack kit and golden",
+      "what": "kit match and golden compare failed, puppeteer-core not found, possible kit duplicate of the dashboard Earn card as .ecalc",
+      "status": "open",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-07T16:06:39.300Z"
 }

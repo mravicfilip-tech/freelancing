@@ -85,13 +85,29 @@ export function MarketsHero({ books, sel, onSel }: { books: Books; sel: string; 
           <span className="shx__dockLabel" id="mh-market">
             Market
           </span>
-          <div className="shx__pairs" role="radiogroup" aria-labelledby="mh-market">
+          {/* one Tab stop; the arrows move the pick, as a radio group does */}
+          <div
+            className="shx__pairs"
+            role="radiogroup"
+            aria-labelledby="mh-market"
+            onKeyDown={(e) => {
+              const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+              const i = PAIRS.findIndex((x) => x.id === sel);
+              const to = e.key === 'Home' ? 0 : e.key === 'End' ? PAIRS.length - 1 : step ? (i + step + PAIRS.length) % PAIRS.length : -1;
+              if (to < 0) return;
+              e.preventDefault();
+              onSel(PAIRS[to].id);
+              surge(1.4);
+              e.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]')[to]?.focus();
+            }}
+          >
             {PAIRS.map((x) => (
               <button
                 key={x.id}
                 type="button"
                 role="radio"
                 aria-checked={x.id === sel}
+                tabIndex={x.id === sel ? 0 : -1}
                 className="shx__pair"
                 onClick={() => {
                   if (x.id === sel) return;

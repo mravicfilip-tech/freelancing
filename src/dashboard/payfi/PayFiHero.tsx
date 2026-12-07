@@ -195,8 +195,9 @@ export function PayFiHero({ copy }: { copy: Copy }) {
                         {c.rail}, {eta}
                       </span>
                     </span>
+                    {/* the amount is the card's figure already, so this leg gives the rate it lands at */}
                     <b>
-                      {money(gets)} {c.ccy}
+                      1 USD = {money(c.perUsd, c.perUsd >= 10 ? 1 : 3)} {c.ccy}
                     </b>
                   </li>
                 </ol>

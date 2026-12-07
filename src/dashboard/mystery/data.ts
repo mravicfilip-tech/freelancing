@@ -1,4 +1,4 @@
-import { TOKENS, type TokenId } from '../data';
+import type { TokenId } from '../data';
 
 /**
  * The mystery box: what a box can hold, the odds, and the colours each
@@ -33,7 +33,6 @@ export const PRIZES: Prize[] = [
 
 export const BOX = { price: 100, left: 1_000 };
 export const PAY: TokenId[] = ['ETH', 'BTC'];
-export const rate = (id: TokenId) => TOKENS.find((t) => t.id === id)?.usd ?? 1;
 
 /** What a prize reads as in the claimed list. */
 export const reward = (p: Prize) => (p.kind === 'payfi' ? 'PayFi early access' : p.kind === 'bonus' ? `${p.value} bonus` : `${p.value} in $RTX`);

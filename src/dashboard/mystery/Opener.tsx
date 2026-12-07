@@ -2,12 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import type { TokenId } from '../data';
 import { Button } from '../Button';
+import { useRates } from '../prices';
 import { CheckIcon, PayMark } from '../icons';
 import { PrizeCard } from './PrizeCard';
 import { MysteryChest } from './MysteryChest';
 import { FxRow } from './FxRow';
 import { burst, redraw } from './arc';
-import { BOX, PAY, PRIZES, RARITY, draw, rate, reward, type Prize } from './data';
+import { BOX, PAY, PRIZES, RARITY, draw, reward, type Prize } from './data';
 
 /**
  * The opener: a reel of prize cards behind a centre marker, the box sitting
@@ -111,7 +112,12 @@ export function Opener({ onWin }: { onWin: (p: Prize, spent: number) => void }) 
   }, [phase]);
 
   const cost = BOX.price * count;
-  const inPay = (cost / rate(pay)).toFixed(pay === 'BTC' ? 5 : 4);
+  /* The box costs dollars; what that is in the coin comes from its live price, as on the presale.
+     A skeleton of the same text until it lands, and the button says so if it never does. */
+  const rates = useRates();
+  const usd = rates.usd[pay];
+  const places = pay === 'BTC' ? 5 : 4;
+  const inPay = usd !== undefined ? (cost / usd).toFixed(places) : (0).toFixed(places);
 
   const spin = (demo: boolean) => {
     if (phase === 'spin' || !track.current || !box.current) return;
@@ -263,7 +269,14 @@ export function Opener({ onWin }: { onWin: (p: Prize, spent: number) => void }) 
           <Button variant="ghost" onClick={() => spin(true)} disabled={phase === 'spin'}>Demo spin</Button>
           <Button onClick={() => spin(false)} disabled={phase === 'spin'}>
             Open for ${cost}
-            <span className="opener__rate num">≈ {inPay} {pay} <PayMark id={pay} className="icon-16 opener__rate-mark" /></span>
+            {usd === undefined && rates.status === 'error' ? (
+              <span className="opener__rate">{pay} price unavailable</span>
+            ) : (
+              <span className="opener__rate num">
+                {usd === undefined ? <span className="skel is-text">≈ {inPay} {pay}</span> : <>≈ {inPay} {pay}</>}{' '}
+                <PayMark id={pay} className="icon-16 opener__rate-mark" />
+              </span>
+            )}
           </Button>
         </div>
         <div className="opener__count" role="group" aria-label="Boxes to open">

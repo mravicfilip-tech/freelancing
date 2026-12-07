@@ -11,8 +11,9 @@ export const PAIRS: Pair[] = [
   { id: 'ETH-USDT', base: 'ETH', quote: 'USDT', kind: 'Spot', start: 3_140, decimals: 2, volume: 188_000_000 },
   { id: 'SOL-USDT', base: 'SOL', quote: 'USDT', kind: 'Spot', start: 182, decimals: 2, volume: 64_000_000 },
   { id: 'BNB-USDT', base: 'BNB', quote: 'USDT', kind: 'Spot', start: 634, decimals: 2, volume: 41_000_000 },
-  { id: 'RTX-USDT-PERP', base: 'RTX', quote: 'USDT', kind: 'Perp', start: 0.312, decimals: 4, volume: 9_800_000 },
-  { id: 'ETH-USDT-PERP', base: 'ETH', quote: 'USDT', kind: 'Perp', start: 3_141.5, decimals: 2, volume: 236_000_000 },
+  // TRX and XRP start at CoinGecko's price on 7 Dec 2026, their volume about 1% of its 24h figure
+  { id: 'TRX-USDT', base: 'TRX', quote: 'USDT', kind: 'Spot', start: 0.2656, decimals: 4, volume: 3_400_000 },
+  { id: 'XRP-USDT', base: 'XRP', quote: 'USDT', kind: 'Spot', start: 0.7897, decimals: 4, volume: 20_400_000 },
 ];
 
 export const N = 48;

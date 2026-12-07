@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const SRC = 'node_modules/cryptocurrency-icons/svg/color';
-const IDS = ['btc', 'eth', 'usdt', 'usdc', 'sol', 'bnb'];
+const IDS = ['btc', 'eth', 'usdt', 'usdc', 'sol', 'bnb', 'trx', 'xrp'];
 
 /**
  * Marks the package has not kept current. cryptocurrency-icons still ships

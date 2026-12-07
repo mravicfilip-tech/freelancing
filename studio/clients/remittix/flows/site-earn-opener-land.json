@@ -1,0 +1,12 @@
+{
+  "name": "Read the RTX Earn opener and land on the Earn slide",
+  "job": "A first visitor sees RTX Earn is open and what a deposit earns, then closes the popup onto the Earn slide",
+  "start": "/?intro",
+  "maxClicks": 2,
+  "steps": [
+    { "expect": "open to everyone." },
+    { "expect": "You earn in" },
+    { "click": "Close and see RTX Earn" },
+    { "expect": "RTX Earn" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Try a term and the RTX boost in the opener",
+  "job": "A visitor picks a longer term and turns the RTX boost on to see the figure change, then starts earning",
+  "start": "/?intro",
+  "maxClicks": 4,
+  "steps": [
+    { "click": "365 days" },
+    { "expect": "You earn in 365 days" },
+    { "click": "$RTX boost" },
+    { "expect": "Start Earning" }
+  ]
+}

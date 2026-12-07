@@ -45,16 +45,6 @@ Task format
 
 ## Review
 
-- remittix-4 RTX Earn popup to open the site, the way the Golden Ticket did. Website 9e22153 on claude/rtx-earn-opener, preview https://remittix-ktbzacqr6-filip-mravic-s-projects.vercel.app/?intro
-  - [x] Kickoff answers from Filip
-  - [x] Build the popup and its landing into the Earn slide, remittix-website c06de55 on claude/rtx-earn-opener
-  - [x] Redraw the popup's object, the full app window was rejected as too big
-  - [x] Build the redraw, the dashboard Earn card and its deposit slider in the popup, remittix-website 29c6e3d
-  - [x] Review the rebuilt popup
-  - [x] Preview link to Filip
-  - [x] Filip's ship line on the review card
-  - [ ] Live on remittix-gamma and the client repo website branch
-
 - remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn. Dashboard a9aaad1 on claude/rtx-markets-payfi, preview https://remittix-dashboard-8htsz57u1-filip-mravic-s-projects.vercel.app/markets
   - [x] Kickoff answers from Filip, wider layout, Earn tab fixed in the same pass
   - [x] Markets hero, its pair picker drives the terminal
@@ -75,6 +65,16 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-4 RTX Earn popup to open the site, the way the Golden Ticket did. Website 9e22153 on claude/rtx-earn-opener, live https://remittix-gamma.vercel.app, client repo website 97524a5
+  - [x] Kickoff answers from Filip
+  - [x] Build the popup and its landing into the Earn slide, remittix-website c06de55 on claude/rtx-earn-opener
+  - [x] Redraw the popup's object, the full app window was rejected as too big
+  - [x] Build the redraw, the dashboard Earn card and its deposit slider in the popup, remittix-website 29c6e3d
+  - [x] Review the rebuilt popup
+  - [x] Preview link to Filip
+  - [x] Filip's ship line on the review card
+  - [x] Live on remittix-gamma and the client repo website branch
 
 - remittix-3 RTX Earn open to everyone banner on the website's front screen. remittix-website 7ac9dd9 on claude/rtx-earn-open-slide, live https://remittix-gamma.vercel.app, client repo website 83ff795
   - [x] Kickoff answers from Filip

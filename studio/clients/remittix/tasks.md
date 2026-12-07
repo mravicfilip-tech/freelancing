@@ -59,6 +59,7 @@ Task format
   - [x] Earn tab bands, no pre-launch wording
   - [x] Preview link to Filip
   - [x] /uireview, no open sev 1, three sev 2 left for Filip
+  - [x] Filip keeps PayFi as built, golden dashboard-payfi
   - [ ] Filip's ship line, then live and the client repo dashboard branch
 
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn

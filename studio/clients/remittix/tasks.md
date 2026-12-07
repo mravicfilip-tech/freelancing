@@ -26,8 +26,9 @@ Task format
 ## In progress
 
 - remittix-3 RTX Earn open to everyone banner on the website's front screen
-  - [ ] Kickoff answers from Filip
-  - [ ] Direction approved in words
+  - [x] Kickoff answers from Filip
+  - [x] Direction approved in words
+  - [ ] First slide of the hero, per Filip
   - [ ] Build the slide on the client's website line
   - [ ] Preview link to Filip
 

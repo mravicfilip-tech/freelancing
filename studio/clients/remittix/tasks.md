@@ -45,13 +45,6 @@ Task format
 
 ## Review
 
-- remittix-6 Markets pairs to BTC, ETH, SOL, BNB, TRX and XRP, with live prices. Dashboard 3b6fc2d on claude/rtx-markets-payfi, preview https://remittix-dashboard-a9rxz26un-filip-mravic-s-projects.vercel.app/markets
-  - [x] Swap the RTX and ETH perpetuals for TRX and XRP, with their marks
-  - [x] Filip decides live prices or reseeded indicative ones, live
-  - [x] Live prices, candles and book from Binance public market data, with loading and error states
-  - [x] Preview link to Filip
-  - [ ] Filip's ship line, then live and the client repo dashboard branch
-
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
@@ -61,6 +54,13 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-6 Markets pairs to BTC, ETH, SOL, BNB, TRX and XRP, with live prices. Dashboard 3b6fc2d on claude/rtx-markets-payfi, live https://remittix-dashboard-ivory.vercel.app/markets, client repo dashboard 67de977
+  - [x] Swap the RTX and ETH perpetuals for TRX and XRP, with their marks
+  - [x] Filip decides live prices or reseeded indicative ones, live
+  - [x] Live prices, candles and book from Binance public market data, with loading and error states
+  - [x] Preview link to Filip
+  - [x] Filip's ship line, then live and the client repo dashboard branch
 
 - remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn. Dashboard a9aaad1 on claude/rtx-markets-payfi, live https://remittix-dashboard-ivory.vercel.app/markets, client repo dashboard 6f6e446
   - [x] Kickoff answers from Filip, wider layout, Earn tab fixed in the same pass

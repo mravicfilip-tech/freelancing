@@ -29,6 +29,7 @@ Task format
   - [x] Kickoff answers from Filip
   - [x] Build the popup and its landing into the Earn slide, remittix-website c06de55 on claude/rtx-earn-opener
   - [ ] Redraw the popup's object, the full app window was rejected as too big
+  - [ ] Build the redraw, the dashboard Earn card and its deposit slider in the popup
   - [ ] Preview link to Filip
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9

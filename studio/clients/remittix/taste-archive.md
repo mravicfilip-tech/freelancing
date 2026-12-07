@@ -1,0 +1,5 @@
+# Taste archive, remittix
+
+Superseded entries moved out of `taste.md` unchanged. Not read unless Filip asks.
+
+- **2026-12-07 10:11, RTX Earn open to everyone hero slide, direction approved in words and moved first.** ACCEPTED (not yet built), SUPERSEDED by 2026-12-07 10:24 RTX Earn slide, text only. The first slide part stands. Said: "yes", then "Make it first slide now". Why: Earn is open to every wallet, and the old Earn slide's "Limited spaces available" line and testers row said the opposite. Carry forward: the hero opens on this slide and it replaces the old Earn slide (EarnSlide, the testers scene). Headline "RTX Earn" in grey over "Is Open to Everyone!" in ink, button "Start Earning" to remittixearn.io. One bold object, the Remittix pool deposit card from the real Earn app, flat, status "Open to everyone", with coin discs from every chain joining it on the orbits, and three flat full colour cards with white type (green, indigo, orange as on the wallet slide). No testers row, no limited spaces copy, no big-number stat, no gradients or glows.

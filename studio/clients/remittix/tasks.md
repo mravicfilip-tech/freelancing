@@ -23,12 +23,14 @@ Task format
 
 ## Backlog
 
-- remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn
-  - [ ] Kickoff answers from Filip
-  - [ ] Build both heroes on the live dashboard line
-  - [ ] Preview link to Filip
-
 ## In progress
+
+- remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn
+  - [x] Kickoff answers from Filip, wider layout, Earn tab fixed in the same pass
+  - [ ] Markets hero, its pair picker drives the terminal
+  - [ ] PayFi hero, the calculator moves into it
+  - [ ] Earn tab bands, no pre-launch wording
+  - [ ] Preview link to Filip
 
 - remittix-4 RTX Earn popup to open the site, the way the Golden Ticket did
   - [x] Kickoff answers from Filip

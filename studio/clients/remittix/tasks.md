@@ -25,6 +25,11 @@ Task format
 
 ## In progress
 
+- remittix-6 Markets pairs to BTC, ETH, SOL, BNB, TRX and XRP, and whether the prices are live. Dashboard b2ca7a1 on claude/rtx-markets-payfi, preview https://remittix-dashboard-1mq9f5m66-filip-mravic-s-projects.vercel.app/markets
+  - [x] Swap the RTX and ETH perpetuals for TRX and XRP, with their marks
+  - [ ] Filip decides live prices or reseeded indicative ones
+  - [ ] Filip's ship line, then live and the client repo dashboard branch
+
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip

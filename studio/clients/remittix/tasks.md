@@ -40,7 +40,8 @@ Task format
   - [x] Hero button intro fixed, icons and Audits spacing on the About facts
   - [x] Merge onto the Token Launch line picked, remittix-website 48f6e03 on claude/wallet-on-token-launch, preview https://remittix-9uq955qo4-filip-mravic-s-projects.vercel.app
   - [x] Pushed to the client repo mravicfilip-tech/remittix, branch website at ebcdc80
-  - [ ] Push to the rtx-dash and rtx-site repos, waiting on their owner and name, not visible to the session
+  - [x] rtx-site is mravicfilip-tech/remittix-website, main brought up to 9e22153
+  - [ ] rtx-dash, Filip creates mravicfilip-tech/rtx-dash on GitHub (the session's GitHub access can't create repos), then push the client dashboard branch 0aadebe as its main
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review

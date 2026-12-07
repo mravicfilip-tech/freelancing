@@ -105,3 +105,8 @@ opens on RTX Earn Is LIVE!), not the production deployed on the ship line.
     48f6e03, so the client repo website branch is at ebcdc80. No rtx-dash or rtx-site repo is
     visible, not in the session's repo list, not on Vercel, and add_repo under mravicfilip-tech
     finds neither. Asked Filip for the owner and name.
+23. Dashboard Markets and PayFi. The client, forwarded by Filip at 15:21, "Also can you now look
+    at sorting out the markets and payfi tabs in the dashboard just make them look a lot better
+    same as how you have done earn". Live baseline is remittix-dashboard-ivory at e6f110d. Both
+    tabs open on the plain ProductHero band (pill, title, body, button), where Earn has the
+    interactive hero in the slider's card. Task remittix-5, kickoff sent.

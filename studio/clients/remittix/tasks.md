@@ -45,13 +45,11 @@ Task format
 
 ## Review
 
-- remittix-7 Fix the presale and PayFi prices too. Dashboard 7ecf0b8 on claude/rtx-markets-payfi, preview https://remittix-dashboard-k84u00vpp-filip-mravic-s-projects.vercel.app/dashboard
-  - [x] Presale Buy panel on live BTC, ETH, SOL and BNB prices, USDT and USDC at one dollar
-  - [x] PayFi hero on the same live prices, corridor FX and fees left illustrative
-  - [x] Loading skeletons at the same heights, Unavailable with Retry on failure
+- remittix-8 Fix the mystery box too. Dashboard 5809da7 on claude/rtx-markets-payfi, preview https://remittix-dashboard-8esjuahap-filip-mravic-s-projects.vercel.app/mystery
+  - [x] Open button's ETH and BTC cost from the live prices, box still priced in dollars
+  - [x] Skeleton of the same width while loading, price unavailable on failure
   - [x] Preview link to Filip
-  - [ ] Filip's ship line, then live and the client repo dashboard branch
-  - [ ] Filip decides whether the Mystery box moves off the static prices too
+  - [ ] Filip opens the link and gives the ship line, then live and the client repo dashboard branch
 
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
@@ -62,6 +60,14 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-7 Fix the presale and PayFi prices too. Dashboard 7ecf0b8 on claude/rtx-markets-payfi, live https://remittix-dashboard-ivory.vercel.app/dashboard, client repo dashboard 7c4259f
+  - [x] Presale Buy panel on live BTC, ETH, SOL and BNB prices, USDT and USDC at one dollar
+  - [x] PayFi hero on the same live prices, corridor FX and fees left illustrative
+  - [x] Loading skeletons at the same heights, Unavailable with Retry on failure
+  - [x] Preview link to Filip
+  - [x] Filip's ship line, then live and the client repo dashboard branch
+  - [x] Filip decides whether the Mystery box moves off the static prices too, yes, remittix-8
 
 - remittix-6 Markets pairs to BTC, ETH, SOL, BNB, TRX and XRP, with live prices. Dashboard 3b6fc2d on claude/rtx-markets-payfi, live https://remittix-dashboard-ivory.vercel.app/markets, client repo dashboard 67de977
   - [x] Swap the RTX and ETH perpetuals for TRX and XRP, with their marks

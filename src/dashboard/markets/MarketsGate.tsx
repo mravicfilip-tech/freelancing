@@ -21,13 +21,14 @@ const FEATURES = [
 
 /**
  * Markets is a gateway: the trading product lives on its own domain. The
- * hero picks a pair and shows it ticking, the terminal under it follows the
- * pick, and every pair is a way in.
+ * hero picks a pair and shows it live, the terminal under it follows the
+ * pick, and every pair is a way in. If the prices don't load, one card says
+ * so with a Retry in place of the terminal and the table.
  */
 export function MarketsGate() {
   const mode = theme.use();
-  const books = useFeed();
   const [sel, setSel] = useState(PAIRS[0].id);
+  const feed = useFeed(sel);
   useEffect(() => {
     document.documentElement.dataset.dashTheme = mode;
     return () => {
@@ -40,10 +41,24 @@ export function MarketsGate() {
       <Sidebar active="markets" />
       <main className="dash__main">
         <Topbar title="Markets" />
-        <MarketsHero books={books} sel={sel} onSel={setSel} />
+        <MarketsHero feed={feed} sel={sel} onSel={setSel} />
 
-        <Terminal books={books} sel={sel} />
-        <PairList books={books} />
+        {feed.status === 'error' ? (
+          <section className="card tm-off" role="alert">
+            <div>
+              <h2 className="card__title">Live prices didn&rsquo;t load</h2>
+              <p className="pnote">Check your connection and try again. The markets are still open on Remittix Markets.</p>
+            </div>
+            <button type="button" className="fh__btn fh__btn--ghost" onClick={feed.retry}>
+              Retry
+            </button>
+          </section>
+        ) : (
+          <>
+            <Terminal feed={feed} sel={sel} />
+            <PairList feed={feed} />
+          </>
+        )}
 
         <section className="pfeat" aria-label="What Remittix Markets offers">
           {FEATURES.map(({ Glyph, title, body }) => (

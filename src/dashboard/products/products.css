@@ -475,3 +475,25 @@ a.fh__btn { text-decoration: none; }
 .dash[data-theme='light'] .es__tiles > div,
 .dash[data-theme='light'] .cl-done__facts > div { box-shadow: inset 0 0 0 1px var(--d-rule); }
 .dash[data-theme='light'] .cl-wallet[aria-busy='true'] { box-shadow: inset 0 0 0 1.5px var(--d-accent); }
+
+/* Markets, live feed. A figure still loading is a skeleton of its own size, inline where the
+   figure sits inline; the feed failing gives one card in place of the terminal and the table. */
+.tm__meta .skel,
+.ehero__top .skel,
+.pl .skel,
+.shc__stats dd .skel,
+.tm__book .skel { display: inline-block; vertical-align: middle; }
+/* a skeleton holding the figure's own text, hidden, takes the figure's size at every width */
+.skel.is-text { display: inline-block; vertical-align: top; color: transparent; }
+.shc__chg.skel { border-radius: 999px; }
+.shc__chartSkel { height: 100%; border-radius: 8px; }
+/* the spread's price keeps its own size while it is a skeleton, so the row keeps its height */
+.tm__spread .tm__spread-px { font-size: inherit; font-weight: inherit; }
+/* the stub's line is exactly its 24px figure, so its skeleton sits on the top of the line */
+.ehero__top .skel { vertical-align: top; }
+.shc__off { margin: 16px 0 4px; font-size: 14px; color: var(--d-text-2); }
+.tm-off { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.tm-off .pnote { margin-top: 4px; }
+.tm-off .fh__btn { width: auto; padding: 0 24px; }
+/* a live BTC price runs to two decimals, so the stub figure steps down one size to clear the button */
+.pd-markets .ehero__top { font-size: 24px; }

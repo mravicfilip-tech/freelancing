@@ -1,8 +1,9 @@
 import { ArrowOut, PayMark, RtxMark } from '../icons';
 import type { TokenId } from '../data';
+import { Skel } from '../Skeleton';
 import { Tick, useDir, useStageHero } from '../products/useStageHero';
-import { PAIRS, fmt, pct, vol, type Pair } from './feed';
-import type { Books } from './useFeed';
+import { PAIRS, fmt, vol, type Pair } from './feed';
+import type { Feed } from './useFeed';
 import { MARKETS_URL } from './urls';
 import '../earn/earnHero.css';
 import '../products/stageHero.css';
@@ -16,6 +17,13 @@ function Mark({ p, className }: { p: Pair; className: string }) {
 
 /** The picked pair's closes as a line over a flat wash, ending on a dot at the last price. */
 function Line({ closes }: { closes: number[] }) {
+  if (closes.length < 2) {
+    return (
+      <div className="shc__chart" aria-hidden="true">
+        <span className="skel shc__chartSkel" />
+      </div>
+    );
+  }
   const lo = Math.min(...closes);
   const hi = Math.max(...closes);
   const span = hi - lo || 1;
@@ -38,18 +46,20 @@ function Line({ closes }: { closes: number[] }) {
 /**
  * Markets' hero, in Earn's shape: what the platform is, three ticked reasons, the market picker
  * and the picked pair's price with the way in on the left; on the right that pair on a glass card
- * in the indigo wire, ticking. The picker also sets the terminal under the hero. Prices are
- * indicative, as the rest of the page says, and flash the way they moved without counting.
+ * in the indigo wire, ticking. The picker also sets the terminal under the hero. Prices are live
+ * from the page's feed and flash the way they moved without counting; while they load, each
+ * figure is a skeleton of its own size.
  */
-export function MarketsHero({ books, sel, onSel }: { books: Books; sel: string; onSel: (id: string) => void }) {
+export function MarketsHero({ feed, sel, onSel }: { feed: Feed; sel: string; onSel: (id: string) => void }) {
   const { root, host, fx, surge } = useStageHero('.ecalc__head, .ecalc__row, .ecalc__value, .shc__chart, .shc__stats');
   const p = PAIRS.find((x) => x.id === sel)!;
-  const candles = books[sel];
-  const last = candles[candles.length - 1].c;
-  const ch = pct(last, candles[0].o);
+  const st = feed.stats[sel];
+  const candles = feed.candles[sel] ?? [];
+  const last = st?.last ?? 0;
   const dir = useDir(last, sel);
   const name = `${p.base}/${p.quote}`;
   const kind = p.kind === 'Perp' ? 'Perpetual' : 'Spot';
+  const state = feed.status === 'error' ? 'Unavailable' : feed.status === 'live' && !feed.fresh ? 'Delayed' : 'Live';
 
   return (
     <section ref={root} className="card ehero shx" aria-labelledby="markets-title">
@@ -127,12 +137,20 @@ export function MarketsHero({ books, sel, onSel }: { books: Books; sel: string; 
         </div>
         <div className="flash__code ehero__stub">
           <span className="ehero__stubText">
-            <span className="flash__code-label">{name} · Indicative</span>
+            <span className="flash__code-label">
+              {name} · {state}
+            </span>
             <span className="ehero__top">
-              <span key={last} className="shx__px" data-dir={dir}>
-                {fmt(last, p.decimals)}
-              </span>{' '}
-              <small>USDT</small>
+              {st ? (
+                <>
+                  <span key={last} className="shx__px" data-dir={dir}>
+                    {fmt(last, p.decimals)}
+                  </span>{' '}
+                  <small>USDT</small>
+                </>
+              ) : feed.status === 'error' ? null : (
+                <Skel w={150} h={24} r={8} />
+              )}
             </span>
           </span>
           <a className="copy ehero__go" href={MARKETS_URL} target="_blank" rel="noopener">
@@ -160,36 +178,62 @@ export function MarketsHero({ books, sel, onSel }: { books: Books; sel: string; 
                       <small>{kind} · Remittix Markets</small>
                     </span>
                   </span>
-                  <span className="shc__tag">Indicative</span>
+                  {feed.status === 'error' ? null : <span className="shc__tag">{state}</span>}
                 </div>
-                <div className="ecalc__row">
-                  <p className="ecalc__label">Last price</p>
-                  <span className="shc__chg" data-dir={ch >= 0 ? 'up' : 'down'}>
-                    {ch >= 0 ? '+' : ''}
-                    {ch.toFixed(2)}%
-                  </span>
-                </div>
-                <p className="ecalc__value">
-                  <span key={last} className="shc__px" data-dir={dir}>
-                    {fmt(last, p.decimals)}
-                  </span>
-                  <small className="shc__unit">USDT</small>
-                </p>
-                <Line closes={candles.map((c) => c.c)} />
-                <dl className="shc__stats">
-                  <div>
-                    <dt>24h high</dt>
-                    <dd>{fmt(Math.max(...candles.map((c) => c.h)), p.decimals)}</dd>
-                  </div>
-                  <div>
-                    <dt>24h low</dt>
-                    <dd>{fmt(Math.min(...candles.map((c) => c.l)), p.decimals)}</dd>
-                  </div>
-                  <div>
-                    <dt>24h volume</dt>
-                    <dd>{vol(p.volume)}</dd>
-                  </div>
-                </dl>
+                {feed.status === 'error' ? (
+                  <p className="shc__off" role="status">
+                    Live prices didn&rsquo;t load.
+                  </p>
+                ) : (
+                  <>
+                    <div className="ecalc__row">
+                      <p className="ecalc__label">Last price</p>
+                      {st ? (
+                        <span className="shc__chg" data-dir={st.chg >= 0 ? 'up' : 'down'}>
+                          {st.chg >= 0 ? '+' : ''}
+                          {st.chg.toFixed(2)}%
+                        </span>
+                      ) : (
+                        // the chip's own text, hidden, so the skeleton is the chip's size at every width
+                        <span className="shc__chg skel is-text" aria-hidden="true">
+                          +0.00%
+                        </span>
+                      )}
+                    </div>
+                    <p className="ecalc__value">
+                      {st ? (
+                        <>
+                          <span key={last} className="shc__px" data-dir={dir}>
+                            {fmt(last, p.decimals)}
+                          </span>
+                          <small className="shc__unit">USDT</small>
+                        </>
+                      ) : (
+                        <>
+                          <span className="skel is-text" aria-hidden="true">
+                            00,000.00
+                          </span>
+                          <small className="shc__unit">USDT</small>
+                        </>
+                      )}
+                    </p>
+                    <Line closes={candles.map((c) => c.c)} />
+                    <dl className="shc__stats">
+                      <div>
+                        <dt>24h high</dt>
+                        <dd>{st ? fmt(st.high, p.decimals) : <Skel w={64} h={16} />}</dd>
+                      </div>
+                      <div>
+                        <dt>24h low</dt>
+                        <dd>{st ? fmt(st.low, p.decimals) : <Skel w={64} h={16} />}</dd>
+                      </div>
+                      <div>
+                        <dt>24h volume</dt>
+                        <dd>{st ? vol(st.vol) : <Skel w={48} h={16} />}</dd>
+                      </div>
+                    </dl>
+                  </>
+                )}
               </div>
             </div>
           </div>

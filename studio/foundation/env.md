@@ -41,6 +41,8 @@ so the lesson outlives the context window.
   log and say its state is unconfirmed.
 - remittix-website has no `.vercel` folder in a fresh clone. It deploys to the project `remittix`,
   linked by writing `.vercel/project.json` from the API's project id and team id.
+- Remittix website production deploys from the remittix-website-earn-open worktree since 7 Dec, the
+  merged Token Launch line (Golden Ticket popup, `?launch`), not the older claude/rtx-wallet-download.
 - Remittix production hosts. The website is `remittix-gamma.vercel.app` (project `remittix`), the
   dashboard is `remittix-dashboard-ivory.vercel.app` (project `remittix-dashboard`, deployed from
   the rtxdash-earn worktree, linked the same way). That host's root is the marketing site, so send

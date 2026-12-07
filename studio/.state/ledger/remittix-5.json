@@ -16,6 +16,12 @@
       "tree": "085c656289395d1a489be28f7dab193b36a9b303",
       "at": "2026-12-07T15:21:09.446Z",
       "score": 6
+    },
+    {
+      "n": 3,
+      "tree": "e91682c5d2257909790ffa05c197070323bb3acb",
+      "at": "2026-12-07T15:47:25.532Z",
+      "score": 8
     }
   ],
   "findings": [
@@ -40,7 +46,7 @@
       "sev": 2,
       "where": "/markets, hero Launch Remittix Markets and terminal footer Trade BTC/USDT on Remittix Markets",
       "what": "Two filled primary actions in one view going to the same site. Pre-existing (old hero plus terminal footer). Keep one primary.",
-      "status": "open",
+      "status": "fixed",
       "round": 1
     },
     {
@@ -48,7 +54,7 @@
       "sev": 2,
       "where": "/markets, hero card and Markets on the platform table",
       "what": "BTC/USDT reads 96,449.6 and -0.07% in the ticking hero and terminal, 96,400.0 and -0.12% in the static pair table. Pre-existing, now more visible.",
-      "status": "open",
+      "status": "fixed",
       "round": 1
     },
     {
@@ -92,6 +98,18 @@
       "round": 1
     }
   ],
-  "cards": [],
-  "cardAt": "2026-12-07T15:21:09.478Z"
+  "cards": [
+    {
+      "after": 2,
+      "kind": "fix",
+      "choice": "fix remittix-5 F3 F4",
+      "at": "2026-12-07T15:45:23.301Z",
+      "proof": "6b5e557d-8689-49d2-8cce-ce3a0b973577",
+      "ids": [
+        "F3",
+        "F4"
+      ]
+    }
+  ],
+  "cardAt": "2026-12-07T15:47:25.561Z"
 }

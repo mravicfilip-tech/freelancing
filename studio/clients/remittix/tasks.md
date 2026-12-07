@@ -52,7 +52,7 @@ Task format
 
 ## Review
 
-- remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn. Dashboard 508a1e7 on claude/rtx-markets-payfi, preview https://remittix-dashboard-m7440iu3k-filip-mravic-s-projects.vercel.app/markets
+- remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn. Dashboard a9aaad1 on claude/rtx-markets-payfi, preview https://remittix-dashboard-8htsz57u1-filip-mravic-s-projects.vercel.app/markets
   - [x] Kickoff answers from Filip, wider layout, Earn tab fixed in the same pass
   - [x] Markets hero, its pair picker drives the terminal
   - [x] PayFi hero, the calculator moves into it
@@ -60,6 +60,7 @@ Task format
   - [x] Preview link to Filip
   - [x] /uireview, no open sev 1, three sev 2 left for Filip
   - [x] Filip keeps PayFi as built, golden dashboard-payfi
+  - [x] F3 and F4 fixed on Filip's line, one filled button on Markets, the pair table on the ticking prices
   - [ ] Filip's ship line, then live and the client repo dashboard branch
 
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn

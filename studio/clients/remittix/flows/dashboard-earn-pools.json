@@ -1,0 +1,11 @@
+{
+  "name": "See the Earn pools",
+  "job": "A holder sees which Earn pools are open now and their best rate",
+  "start": "/earn",
+  "maxClicks": 2,
+  "steps": [
+    { "expect": "Pools on Remittix Earn" },
+    { "expect": "Maple" },
+    { "expect": "Up to 17.4%" }
+  ]
+}

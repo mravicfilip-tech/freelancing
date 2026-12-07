@@ -1,0 +1,14 @@
+{
+  "name": "Price a PayFi transfer and ask for beta access",
+  "job": "A holder sets an amount, sees what the bank receives, and requests PayFi beta access",
+  "start": "/payfi",
+  "maxClicks": 5,
+  "steps": [
+    { "fill": { "label": "You send", "value": "1" } },
+    { "expect": "Recipient gets" },
+    { "click": "Request beta access" },
+    { "fill": { "label": "Email address", "value": "walk@example.com" } },
+    { "click": "Request beta access" },
+    { "expect": "Received" }
+  ]
+}

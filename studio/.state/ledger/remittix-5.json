@@ -1,0 +1,97 @@
+{
+  "task": "remittix-5",
+  "repo": "/home/user/rtxdash-markets-payfi",
+  "client": "remittix",
+  "trigger": "auto",
+  "openedAt": "2026-12-07T15:14:22.076Z",
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "9491c4a39b64951846e082ab9ff92b35fcaa6aca",
+      "at": "2026-12-07T15:19:50.648Z",
+      "score": 4
+    },
+    {
+      "n": 2,
+      "tree": "085c656289395d1a489be28f7dab193b36a9b303",
+      "at": "2026-12-07T15:21:09.446Z",
+      "score": 6
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 2,
+      "where": "src/dashboard/payfi/PayFiHero.tsx:111,160,196 (PayFi hero)",
+      "what": "The same figure 1,222.65 GBP prints three times in one hero (stub, card value, Lands at the bank leg). Drop the leg amount or show a different figure there.",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 2,
+      "where": "src/dashboard/markets/MarketsHero.tsx market picker",
+      "what": "role=radiogroup and role=radio on plain buttons with no arrow keys and no roving tabindex, so six Tab stops and arrows do nothing.",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 2,
+      "where": "/markets, hero Launch Remittix Markets and terminal footer Trade BTC/USDT on Remittix Markets",
+      "what": "Two filled primary actions in one view going to the same site. Pre-existing (old hero plus terminal footer). Keep one primary.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F4",
+      "sev": 2,
+      "where": "/markets, hero card and Markets on the platform table",
+      "what": "BTC/USDT reads 96,449.6 and -0.07% in the ticking hero and terminal, 96,400.0 and -0.12% in the static pair table. Pre-existing, now more visible.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F5",
+      "sev": 2,
+      "where": "src/dashboard/products/stageHero.css dock label, leg subs, stats dt",
+      "what": "Working text at 12px, under the 14px floor. Earn's own hero uses the same size, a parity call for Filip.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F6",
+      "sev": 3,
+      "where": "src/dashboard/markets/MarketsHero.tsx hero copy",
+      "what": "Copy says view live markets beside an Indicative tag. Words from the old hero, the platform's markets are live. Consider view markets.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F7",
+      "sev": 3,
+      "where": "src/dashboard/products/stageHero.css .shc__tag, .shc__chg",
+      "what": "Padding 5px 10px off the base scale, expected 4px 12px.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F8",
+      "sev": 3,
+      "where": "src/dashboard/products/stageHero.css .shx__pair hover vs checked",
+      "what": "The selected pair has no hover change, the checked rule overrides the hover background.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F9",
+      "sev": 3,
+      "where": "src/dashboard/earn/EarnSim.tsx",
+      "what": "Pre-existing. EarnSim.tsx is no longer imported and still says at launch, Set at launch, Shown at launch. Not rendered.",
+      "status": "open",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-07T15:21:09.478Z"
+}

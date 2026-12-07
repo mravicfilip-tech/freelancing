@@ -1,0 +1,12 @@
+{
+  "name": "Check a pair on Markets",
+  "job": "A holder picks a pair on the Markets tab and sees its indicative price before going to trade",
+  "start": "/markets",
+  "maxClicks": 4,
+  "steps": [
+    { "click": "SOL" },
+    { "expect": "SOL/USDT" },
+    { "expect": "Indicative" },
+    { "expect": "Launch Remittix Markets" }
+  ]
+}

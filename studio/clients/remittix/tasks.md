@@ -25,13 +25,6 @@ Task format
 
 ## In progress
 
-- remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn
-  - [x] Kickoff answers from Filip, wider layout, Earn tab fixed in the same pass
-  - [ ] Markets hero, its pair picker drives the terminal
-  - [ ] PayFi hero, the calculator moves into it
-  - [ ] Earn tab bands, no pre-launch wording
-  - [ ] Preview link to Filip
-
 - remittix-4 RTX Earn popup to open the site, the way the Golden Ticket did
   - [x] Kickoff answers from Filip
   - [x] Build the popup and its landing into the Earn slide, remittix-website c06de55 on claude/rtx-earn-opener
@@ -57,6 +50,15 @@ Task format
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review
+
+- remittix-5 Markets and PayFi tabs in the dashboard, make them look as good as Earn. Dashboard 508a1e7 on claude/rtx-markets-payfi, preview https://remittix-dashboard-m7440iu3k-filip-mravic-s-projects.vercel.app/markets
+  - [x] Kickoff answers from Filip, wider layout, Earn tab fixed in the same pass
+  - [x] Markets hero, its pair picker drives the terminal
+  - [x] PayFi hero, the calculator moves into it
+  - [x] Earn tab bands, no pre-launch wording
+  - [x] Preview link to Filip
+  - [x] /uireview, no open sev 1, three sev 2 left for Filip
+  - [ ] Filip's ship line, then live and the client repo dashboard branch
 
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip

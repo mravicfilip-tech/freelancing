@@ -26,7 +26,7 @@ Task format
 ## In progress
 
 - remittix-4 RTX Earn popup to open the site, the way the Golden Ticket did
-  - [ ] Kickoff answers from Filip
+  - [x] Kickoff answers from Filip
   - [ ] Build the popup and its landing into the Earn slide
   - [ ] Preview link to Filip
 

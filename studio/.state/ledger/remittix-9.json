@@ -1,0 +1,35 @@
+{
+  "task": "remittix-9",
+  "repo": "/home/user/remittix-website-wallet-opener",
+  "client": "remittix",
+  "trigger": "auto",
+  "openedAt": "2026-12-08T15:36:32.017Z",
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "30c456b302f36d0dcf1484ef0c16585a2d5f32ce",
+      "at": "2026-12-08T15:40:32.590Z",
+      "score": 9.5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 3,
+      "where": "src/components/WalletPage/WalletIntro.tsx:422",
+      "what": "unverified. The flight measures .eti__spot while .eti__float is mid-sway, tweened back to 0 over 0.3s, so the handset could land up to 8px off the page's .ws__phone before it fades at 0.95s. Not driven mid-flight.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 3,
+      "where": "src/components/WalletPage/WalletIntro.tsx:398-400, 462-478",
+      "what": "unverified. Focus moves to the dialog only once ready, about 3s in; before then Tab lands on the opacity 0 .eti__cta with an invisible ring. On close focus falls to body. Same pattern as the accepted Earn opener.",
+      "status": "open",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-08T15:40:35.227Z"
+}

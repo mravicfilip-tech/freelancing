@@ -1,0 +1,10 @@
+{
+  "name": "Press the RTX Wallet opener's button",
+  "job": "A visitor presses the popup's button and lands on the page's download, which says the APK is coming soon",
+  "start": "/wallet?intro",
+  "maxClicks": 2,
+  "steps": [
+    { "click": "Download coming soon" },
+    { "expect": "Only download the RTX Wallet from remittix.io" }
+  ]
+}

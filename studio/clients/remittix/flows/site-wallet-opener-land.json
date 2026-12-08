@@ -1,0 +1,11 @@
+{
+  "name": "Read the RTX Wallet opener and land on the wallet page",
+  "job": "A first visitor to /wallet sees the RTX Wallet for Android open, then closes the popup onto the page's phone",
+  "start": "/wallet?intro",
+  "maxClicks": 2,
+  "steps": [
+    { "expect": "for Android." },
+    { "click": "Close and see the RTX Wallet" },
+    { "expect": "APK" }
+  ]
+}

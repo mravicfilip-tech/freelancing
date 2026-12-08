@@ -51,3 +51,5 @@ so the lesson outlives the context window.
 ```json
 { "git": { "deploymentEnabled": { "claude/*": false } } }
 ```
+
+- In Auto mode the safety check can block `deploy.mjs --prod`, even after a ship line. Do not work round it. Ask Filip to switch the mode dropdown to Accept edits and approve the deploy when it asks. Cost a retry on 8 Dec.

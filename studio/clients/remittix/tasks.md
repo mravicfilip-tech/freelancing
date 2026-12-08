@@ -46,24 +46,6 @@ Task format
 
 ## Review
 
-- remittix-10 Fix the live download button. remittix-website c0770db on claude/rtx-earn-opener, preview https://remittix-7piypeqtl-filip-mravic-s-projects.vercel.app/wallet
-  - [x] Both Download for Android buttons read Download coming soon until APK.ready, 1812a83
-  - [x] Filip overruled coming soon, "dont make coming soon let it dl", "just put it"
-  - [x] The 4 Dec chat APK in public/downloads, 26,214,400 bytes, cut off at the upload limit, buttons download again, c0770db
-  - [ ] Production on remittix-gamma, blocked by the auto mode check, needs Filip to approve the deploy
-  - [ ] Then the client repo website branch and remittix-website main
-  - [ ] The full APK from Leo to replace the cut off copy
-
-- remittix-9 Make that jumpout homepage animation for the wallet. remittix-website c3293c8 on claude/rtx-wallet-opener, with the live download c0770db, preview https://remittix-l30jka3uk-filip-mravic-s-projects.vercel.app/wallet
-  - [x] Kickoff answers from Filip, all defaults, /wallet only, dark screen phone, one opener per session
-  - [x] Popup on the Earn opener's beats, the handset dark with the mark lit, flying onto the page's phone
-  - [x] One opener per session across the site, none from the homepage, ?intro forces it
-  - [x] Checked at 1920, 1440 and 390 in both themes, reduced motion, Tab and Escape, page layout unchanged
-  - [x] Preview link to Filip
-  - [ ] /uireview, no open sev 1
-  - [ ] Filip's ship line, then live on remittix-gamma, the client repo website branch and remittix-website main
-  - [ ] Full APK in hand, or the button keeps closing into the page
-
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
@@ -73,6 +55,24 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-9 Make that jumpout homepage animation for the wallet. remittix-website c3293c8 on claude/rtx-wallet-opener, live https://remittix-gamma.vercel.app/wallet, client repo website 7c3047f, remittix-website main c3293c8
+  - [x] Kickoff answers from Filip, all defaults, /wallet only, dark screen phone, one opener per session
+  - [x] Popup on the Earn opener's beats, the handset dark with the mark lit, flying onto the page's phone
+  - [x] One opener per session across the site, none from the homepage, ?intro forces it
+  - [x] Checked at 1920, 1440 and 390 in both themes, reduced motion, Tab and Escape, page layout unchanged
+  - [x] Preview link to Filip
+  - [x] /uireview, no open sev 1, two sev 3 left open, ledger not closed by a card line
+  - [x] Filip's "i still need the popup too" after go live, then live, the client repo website branch and remittix-website main
+  - [ ] The full APK from Leo, tracked under remittix-10
+
+- remittix-10 Fix the live download button. remittix-website c0770db on claude/rtx-earn-opener, live https://remittix-gamma.vercel.app/wallet, client repo website 2dfa124, remittix-website main c0770db
+  - [x] Both Download for Android buttons read Download coming soon until APK.ready, 1812a83
+  - [x] Filip overruled coming soon, "dont make coming soon let it dl", "just put it"
+  - [x] The 4 Dec chat APK in public/downloads, 26,214,400 bytes, cut off at the upload limit, buttons download again, c0770db
+  - [x] Production on remittix-gamma after Filip's "go live", the auto mode check had blocked it
+  - [x] Client repo website branch and remittix-website main
+  - [ ] The full APK from Leo to replace the cut off copy
 
 - remittix-8 Fix the mystery box too. Dashboard 5809da7 on claude/rtx-markets-payfi, live https://remittix-dashboard-ivory.vercel.app/mystery, client repo dashboard 0aadebe
   - [x] Open button's ETH and BTC cost from the live prices, box still priced in dollars

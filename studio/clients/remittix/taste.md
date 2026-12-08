@@ -11,6 +11,8 @@ Entry format.
 - **YYYY-MM-DD HH:MM, <thing>, <what happened>.** ACCEPTED | REJECTED. Said: "<Filip's words, under 20 words>". Why: <the reason>. Carry forward: <the rule a builder follows next time>.
 ```
 
+- **2026-12-08 16:05, RTX Wallet download, the Download coming soon pill.** REJECTED. Said: "dont make coming soon let it dl". Why: Filip wants the button live with the APK the site holds, even the cut off copy. Carry forward: /wallet and its popup keep Download for Android as a live download, never a coming soon state; a bad file gets replaced, not hidden.
+
 - **2026-12-08 15:12, RTX Wallet opener on /wallet, direction approved in words.** ACCEPTED in words, built fa6bb18. Said: "yes". Why: Filip took the hardened kickoff defaults. Carry forward: /wallet opens on a first visit with a popup in the Earn opener's beats, its object the wallet phone with the screen dark and only the Remittix mark lit, flying into the page's phone; at most one opener per session across the site, none after the homepage wallet slide; its button closes into the page until the APK is on the site.
 
 - **2026-12-07 15:40, Dashboard PayFi tab, the Earn-shaped hero with the transfer card, built and seen.** ACCEPTED. Said: "I still want to keep this". Why: the calculator now lives in the hero and the card in the wire reads as the product (inferred). Carry forward: PayFi keeps this hero as built at dashboard 508a1e7 (golden dashboard-payfi, kit payfi-hero); later rounds change it only by name.

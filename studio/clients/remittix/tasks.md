@@ -25,11 +25,6 @@ Task format
 
 ## In progress
 
-- remittix-9 Make that jumpout homepage animation for the wallet. Client ask on WhatsApp, 8 Dec, brief briefs/2026-12-08-remittix-9-wallet-jumpout.md, baseline remittix-website 9e22153 plus 1812a83
-  - [x] Kickoff answers from Filip, all defaults, /wallet only, dark screen phone, one opener per session
-  - [ ] Build in a fresh session from the brief
-  - [ ] Full APK in hand, or the button keeps closing into the page
-
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip
@@ -50,6 +45,16 @@ Task format
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review
+
+- remittix-9 Make that jumpout homepage animation for the wallet. remittix-website fa6bb18 on claude/rtx-wallet-opener, on top of the download fix 1812a83, preview https://remittix-l30jka3uk-filip-mravic-s-projects.vercel.app/wallet
+  - [x] Kickoff answers from Filip, all defaults, /wallet only, dark screen phone, one opener per session
+  - [x] Popup on the Earn opener's beats, the handset dark with the mark lit, flying onto the page's phone
+  - [x] One opener per session across the site, none from the homepage, ?intro forces it
+  - [x] Checked at 1920, 1440 and 390 in both themes, reduced motion, Tab and Escape, page layout unchanged
+  - [x] Preview link to Filip
+  - [ ] /uireview, no open sev 1
+  - [ ] Filip's ship line, then live on remittix-gamma, the client repo website branch and remittix-website main
+  - [ ] Full APK in hand, or the button keeps closing into the page
 
 - remittix-10 Fix the live download button. remittix-website 1812a83 on claude/rtx-earn-opener, preview https://remittix-9iq2zq496-filip-mravic-s-projects.vercel.app/wallet
   - [x] Both Download for Android buttons read Download coming soon and link nowhere until APK.ready

@@ -23,11 +23,12 @@ Task format
 
 ## Backlog
 
-- remittix-9 Make that jumpout homepage animation for the wallet. Client ask on WhatsApp, 8 Dec, baseline remittix-website main 9e22153
-  - [ ] Kickoff answers from Filip, which page, object, button, done
-  - [ ] Full APK in hand, or the button points somewhere other than the download
-
 ## In progress
+
+- remittix-9 Make that jumpout homepage animation for the wallet. Client ask on WhatsApp, 8 Dec, brief briefs/2026-12-08-remittix-9-wallet-jumpout.md, baseline remittix-website 9e22153 plus 1812a83
+  - [x] Kickoff answers from Filip, all defaults, /wallet only, dark screen phone, one opener per session
+  - [ ] Build in a fresh session from the brief
+  - [ ] Full APK in hand, or the button keeps closing into the page
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
@@ -49,6 +50,12 @@ Task format
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review
+
+- remittix-10 Fix the live download button. remittix-website 1812a83 on claude/rtx-earn-opener, preview https://remittix-9iq2zq496-filip-mravic-s-projects.vercel.app/wallet
+  - [x] Both Download for Android buttons read Download coming soon and link nowhere until APK.ready
+  - [x] Before and after shots, page height and every other box unchanged, buttons 10 to 12px wider
+  - [x] Preview link to Filip
+  - [ ] Filip's ship line, then live on remittix-gamma, the client repo website branch and remittix-website main
 
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip

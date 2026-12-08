@@ -23,6 +23,10 @@ Task format
 
 ## Backlog
 
+- remittix-9 Make that jumpout homepage animation for the wallet. Client ask on WhatsApp, 8 Dec, baseline remittix-website main 9e22153
+  - [ ] Kickoff answers from Filip, which page, object, button, done
+  - [ ] Full APK in hand, or the button points somewhere other than the download
+
 ## In progress
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9

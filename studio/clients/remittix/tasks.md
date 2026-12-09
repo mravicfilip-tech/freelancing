@@ -25,15 +25,6 @@ Task format
 
 ## In progress
 
-- remittix-11 Lead Developer Voice AMA pop out banner on the website, Saturday 5pm UTC, click saves it to their calendar. Client ask on WhatsApp, 8 Dec 6.30pm, wanted by tomorrow, baseline remittix-website main c3293c8, built on claude/rtx-dev-ama 5601303, preview https://remittix-aichxc7nd-filip-mravic-s-projects.vercel.app
-  - [x] Kickoff answers from Filip, hardened plan accepted with "execute immediately"
-  - [ ] From Leo, which Saturday, where the AMA happens and its join link, how long
-  - [x] On Air popup retitled, player alone, one voice, local time line
-  - [x] Add to calendar, Apple file with a 30 minute reminder, Google link, Outlook
-  - [x] Hero slide first while it runs, same calendar button
-  - [x] Switches itself off at the start, or Join now with a link
-  - [x] Preview link for Filip
-  - [ ] Filip's ship line, then live and the client repo
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip
@@ -55,6 +46,16 @@ Task format
 
 ## Review
 
+- remittix-11 Lead Developer Voice AMA pop out banner on the website, Saturday 5pm UTC, click saves it to their calendar. Client ask on WhatsApp, 8 Dec 6.30pm, wanted by tomorrow, baseline remittix-website main c3293c8, built on claude/rtx-dev-ama 5601303, preview https://remittix-aichxc7nd-filip-mravic-s-projects.vercel.app
+  - [x] Kickoff answers from Filip, hardened plan accepted with "execute immediately"
+  - [ ] From Leo, which Saturday, where the AMA happens and its join link, how long
+  - [x] On Air popup retitled, player alone, one voice, local time line
+  - [x] Add to calendar, Apple file with a 30 minute reminder, Google link, Outlook
+  - [x] Hero slide first while it runs, same calendar button
+  - [x] Switches itself off at the start, or Join now with a link
+  - [x] Preview link for Filip
+  - [x] /uireview, no sev 1, card shipped by Filip
+  - [ ] Go live line from Filip, then website main, remittix-gamma and the client repo
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY

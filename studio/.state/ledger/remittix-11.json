@@ -1,0 +1,65 @@
+{
+  "task": "remittix-11",
+  "repo": "/home/user/remittix-website-dev-ama",
+  "client": "remittix",
+  "trigger": "auto",
+  "openedAt": "2026-12-09T18:03:54.480Z",
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "b2b9c39b352b70bc6b4843a5fa329754d6e3ec24",
+      "at": "2026-12-09T18:05:32.114Z",
+      "score": 8
+    },
+    {
+      "n": 2,
+      "tree": "0802e6e98db012125452faf04bfa50e9bcfbd443",
+      "at": "2026-12-09T18:06:38.199Z",
+      "score": 9
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 2,
+      "where": "LaunchIntro.css phone rule, popup@390",
+      "what": "Small print carrying the Google, Apple and Outlook links is 12.5px at 390, floor 14px; links 43x14 and 35x14",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 3,
+      "where": "OnAir.tsx lo__clock, popup@1440",
+      "what": "Running clock, pulsing dot and playing waveform read as a live broadcast days before the session",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 3,
+      "where": "content.ts slide, hero@1440",
+      "what": "One person named three ways, Lead Developer, the Lead Dev., lead developer",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F4",
+      "sev": 3,
+      "where": "content.ts slide.body, hero slide",
+      "what": "Local time shows only in the popup kicker, the hero slide shows 5pm UTC only",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F5",
+      "sev": 3,
+      "where": "public/launch/avatars q1 to q4 jpg",
+      "what": "Placeholder portraits no longer rendered but still shipped and fetchable",
+      "status": "open",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-09T18:07:08.298Z"
+}

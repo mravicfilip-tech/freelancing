@@ -46,16 +46,6 @@ Task format
 
 ## Review
 
-- remittix-11 Lead Developer Voice AMA pop out banner on the website, Saturday 5pm UTC, click saves it to their calendar. Client ask on WhatsApp, 8 Dec 6.30pm, wanted by tomorrow, baseline remittix-website main c3293c8, built on claude/rtx-dev-ama 5601303, preview https://remittix-aichxc7nd-filip-mravic-s-projects.vercel.app
-  - [x] Kickoff answers from Filip, hardened plan accepted with "execute immediately"
-  - [ ] From Leo, which Saturday, where the AMA happens and its join link, how long
-  - [x] On Air popup retitled, player alone, one voice, local time line
-  - [x] Add to calendar, Apple file with a 30 minute reminder, Google link, Outlook
-  - [x] Hero slide first while it runs, same calendar button
-  - [x] Switches itself off at the start, or Join now with a link
-  - [x] Preview link for Filip
-  - [x] /uireview, no sev 1, card shipped by Filip
-  - [ ] Go live line from Filip, then website main, remittix-gamma and the client repo
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
@@ -66,6 +56,16 @@ Task format
 
 ## Done
 
+- remittix-11 Lead Developer Voice AMA pop out banner on the website, Saturday 5pm UTC, click saves it to their calendar. Client ask on WhatsApp, 8 Dec 6.30pm, wanted by tomorrow, baseline remittix-website main c3293c8, built on claude/rtx-dev-ama 5601303, live https://remittix-gamma.vercel.app from 5601303, client repo website e344c76
+  - [x] Kickoff answers from Filip, hardened plan accepted with "execute immediately"
+  - [ ] From Leo, which Saturday, where the AMA happens and its join link, how long
+  - [x] On Air popup retitled, player alone, one voice, local time line
+  - [x] Add to calendar, Apple file with a 30 minute reminder, Google link, Outlook
+  - [x] Hero slide first while it runs, same calendar button
+  - [x] Switches itself off at the start, or Join now with a link
+  - [x] Preview link for Filip
+  - [x] /uireview, no sev 1, card shipped by Filip
+  - [x] Go live line from Filip, then website main, remittix-gamma and the client repo
 - remittix-9 Make that jumpout homepage animation for the wallet. remittix-website c3293c8 on claude/rtx-wallet-opener, live https://remittix-gamma.vercel.app/wallet, client repo website 7c3047f, remittix-website main c3293c8
   - [x] Kickoff answers from Filip, all defaults, /wallet only, dark screen phone, one opener per session
   - [x] Popup on the Earn opener's beats, the handset dark with the mark lit, flying onto the page's phone

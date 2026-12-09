@@ -8,6 +8,7 @@ file passes 8,000 characters.
 Entry format.
 
 ```
+- **2026-12-09 18:10, Lead Developer Voice AMA popup, On Air retitled with Add to calendar.** ACCEPTED in words, built e8d2959. Said: "/harden and execute immediately". Why: the client already picked On Air for the last AMA, and a voice AMA reads as a player (inferred). Carry forward: a live session popup reuses LaunchIntro and On Air with facts only from launch/ama.ts, no placeholder questions or portraits, and it switches itself off at the start time.
 - **YYYY-MM-DD HH:MM, <thing>, <what happened>.** ACCEPTED | REJECTED. Said: "<Filip's words, under 20 words>". Why: <the reason>. Carry forward: <the rule a builder follows next time>.
 ```
 

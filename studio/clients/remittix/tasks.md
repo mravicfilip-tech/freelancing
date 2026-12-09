@@ -23,6 +23,10 @@ Task format
 
 ## Backlog
 
+- remittix-11 Lead Developer Voice AMA pop out banner on the website, Saturday 5pm UTC, click saves it to their calendar. Client ask on WhatsApp, 8 Dec 6.30pm, wanted by tomorrow, baseline remittix-website main c3293c8
+  - [ ] Kickoff answers from Filip
+  - [ ] From Leo, which Saturday, where the AMA happens and its join link, how long
+
 ## In progress
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9

@@ -1,0 +1,11 @@
+{
+  "name": "Close the AMA popup and find it again in the hero",
+  "job": "A visitor closes the AMA popup, the player flies into the hero's first slide, and its button still adds the AMA to their calendar",
+  "start": "/?intro",
+  "maxClicks": 2,
+  "steps": [
+    { "click": "Close and see Lead Developer Voice AMA" },
+    { "expect": "the Lead Dev." },
+    { "expect": "Add to calendar" }
+  ]
+}

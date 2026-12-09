@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-11 Lead Developer Voice AMA pop out banner on the website, Saturday 5pm UTC, click saves it to their calendar. Client ask on WhatsApp, 8 Dec 6.30pm, wanted by tomorrow, baseline remittix-website main c3293c8, built on claude/rtx-dev-ama e8d2959, preview https://remittix-iv2s11htx-filip-mravic-s-projects.vercel.app
+- remittix-11 Lead Developer Voice AMA pop out banner on the website, Saturday 5pm UTC, click saves it to their calendar. Client ask on WhatsApp, 8 Dec 6.30pm, wanted by tomorrow, baseline remittix-website main c3293c8, built on claude/rtx-dev-ama 5601303, preview https://remittix-aichxc7nd-filip-mravic-s-projects.vercel.app
   - [x] Kickoff answers from Filip, hardened plan accepted with "execute immediately"
   - [ ] From Leo, which Saturday, where the AMA happens and its join link, how long
   - [x] On Air popup retitled, player alone, one voice, local time line

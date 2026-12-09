@@ -1,0 +1,11 @@
+{
+  "name": "Save the Lead Developer Voice AMA from the popup",
+  "job": "A first visitor sees the AMA popup, reads when it is in their own time and presses Add to calendar, which opens their calendar with the event filled in",
+  "start": "/?intro",
+  "maxClicks": 1,
+  "steps": [
+    { "expect": "Sat 12 Dec" },
+    { "expect": "Or add it to" },
+    { "click": "Add to calendar" }
+  ]
+}

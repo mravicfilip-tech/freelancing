@@ -46,6 +46,10 @@ Task format
 
 ## Review
 
+- remittix-12 Change the AMA text to RTX DEVELOPER AMA. Ask on 10 Dec, baseline live 5601303, built on claude/rtx-dev-ama 75842c4, preview https://remittix-311wqbeik-filip-mravic-s-projects.vercel.app
+  - [x] Popup and hero window title, RTX DEVELOPER over AMA
+  - [x] Calendar event named RTX Developer AMA
+  - [ ] Go live line from Filip, then website main, remittix-gamma and the client repo
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY

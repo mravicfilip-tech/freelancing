@@ -1646,6 +1646,15 @@ html[data-dash-theme='light'] body { background: #edeff1; }
   aspect-ratio: 1000 / 560;
   translate: -50% -50%;
 }
+/* The RTX Developer AMA's player stands alone (tokenLaunch/OnAir.css, solo), so the stage grows
+   until the card nearly fills the field's height. Its reminder chip stays off here: the field has no
+   room above the card for it, and the third tick says the same. */
+.launch__field:has(.lo[data-solo]) {
+  --lw: min(150cqw, 176cqh);
+}
+.launch .lo__chip {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .launch__kicker i { animation: none; }
 }
@@ -1666,6 +1675,8 @@ html[data-dash-theme='light'] body { background: #edeff1; }
   .launch__kickerTime { display: none; }
   /* the player stacks over the question here (tokenLaunch/OnAir.css): a tall stage */
   .launch__field { aspect-ratio: 100 / 124; --lw: min(90cqw, 80cqh); }
+  /* the player alone needs no room under it for a question */
+  .launch__field:has(.lo[data-solo]) { aspect-ratio: 100 / 92; --lw: 90cqw; }
   .launch__stub { flex-direction: column; align-items: stretch; }
   .launch__reserve { justify-content: center; }
 }

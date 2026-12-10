@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { electric, fromPolyline, type Electric } from './electric';
-import { LAUNCH } from './content';
+import { localStart } from './ama';
+import { AMA_LIVE, LAUNCH, untilSession } from './content';
 import { charge, rest, sway, type ArtProps, type Direction } from './motion';
 import { useTheme, wireLook } from './wireLook';
 import './OnAir.css';
@@ -19,8 +20,10 @@ import './OnAir.css';
 
 const SLOT = 140; // one card's pitch in the feed
 const SLOT0 = 56; // the first card's top, under the feed's heading
-/** the three founders, each a flat colour along the recording */
-const VOICES = ['#aeb0ff', '#d9f24e', '#7fd6ff'];
+/** who speaks, each a flat colour along the recording: up to three, as many as the session has */
+const VOICES = ['#aeb0ff', '#d9f24e', '#7fd6ff'].slice(0, LAUNCH.voices);
+/** no questions to show: the player stands on its own, centred */
+const SOLO = LAUNCH.questions.length === 0;
 const BARS = 40;
 /** who has the floor, bar by bar: [from, to, voice] */
 const TURNS: [number, number, number][] = [
@@ -35,8 +38,9 @@ const WAVEFORM = (() => {
   let seed = 11;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   return Array.from({ length: BARS }, (_, i) => {
-    const [from, to, who] = TURNS.find(([f, t]) => i >= f && i <= t)!;
-    const edge = i === from || i === to ? 0.55 : 1; // a breath between speakers
+    const [from, to, turn] = TURNS.find(([f, t]) => i >= f && i <= t)!;
+    const who = turn % VOICES.length;
+    const edge = VOICES.length > 1 && (i === from || i === to) ? 0.55 : 1; // a breath between speakers
     const phrase = 0.5 + 0.5 * Math.abs(Math.sin(i * 0.37) * Math.sin(i * 0.13 + 0.6));
     return { h: Math.max(0.12, Math.min(1, phrase * edge * (0.4 + 0.6 * rnd()))).toFixed(2), who };
   });
@@ -67,22 +71,33 @@ export function rounded(w: number, h: number, r: number): [number, number][] {
   return pts;
 }
 
-/** the session's running time, ticking (cosmetic) */
-function Clock() {
-  const ref = useRef<HTMLSpanElement>(null);
+/** the time to the session, ticking: days, hours, minutes and seconds, and Live now once it is on */
+function Countdown() {
+  const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    let t = 42 * 60 + 18;
-    const show = () => {
-      if (ref.current) ref.current.textContent = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-    };
-    show();
-    const id = window.setInterval(() => {
-      t += 1;
-      show();
-    }, 1000);
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
-  return <span ref={ref} className="lo__clock" />;
+  if (AMA_LIVE || now >= LAUNCH.at) return <span className="lo__clock lo__clock--live">Live now</span>;
+  const { d, h, m, s } = untilSession(now);
+  return (
+    <span className="lo__clock">
+      <small>Starts in</small>
+      {Number(d) > 0 && `${Number(d)}d `}
+      {h}h {m}m {s}s
+    </span>
+  );
+}
+
+/** the session's facts under the recording: the day, the hour in UTC and the visitor's own hour
+ *  (or the format, where their own hour is UTC anyway) */
+function facts() {
+  const local = localStart();
+  return [
+    { label: 'Date', value: `${LAUNCH.day} ${LAUNCH.dateShort}` },
+    { label: 'Time', value: LAUNCH.time },
+    local ? { label: 'Your time', value: local } : { label: 'Format', value: LAUNCH.format },
+  ];
 }
 
 /** each recording's own wire, for the idle surges */
@@ -165,7 +180,7 @@ export function OnAirArt({ ctl, running, drawn = true }: ArtProps) {
   }, [running]);
 
   return (
-    <div className="lo">
+    <div className="lo" data-solo={SOLO || undefined}>
       <span className="lo__wave" aria-hidden="true" />
 
       {/* the stream: who is speaking, what they are saying, and where the session has got to */}
@@ -179,7 +194,7 @@ export function OnAirArt({ ctl, running, drawn = true }: ArtProps) {
                   <i key={c} style={{ '--c': c } as React.CSSProperties} />
                 ))}
               </span>
-              <Clock />
+              <Countdown />
             </div>
             {/* the recording: each founder's voice in their colour, played up to the playhead */}
             <div ref={recRef} className="lo__rec" aria-hidden="true">
@@ -203,59 +218,70 @@ export function OnAirArt({ ctl, running, drawn = true }: ArtProps) {
               </span>
               <span className="lo__head" />
             </div>
-            <div className="lo__controls" aria-hidden="true">
-              <svg className="lo__skip" viewBox="0 0 24 24">
-                <path d="M11.5 6.5 5 12l6.5 5.5ZM19 6.5 12.5 12l6.5 5.5Z" />
-              </svg>
-              <span className="lo__play">
-                <i />
-                <i />
-              </span>
-              <svg className="lo__skip" viewBox="0 0 24 24">
-                <path d="M12.5 6.5 19 12l-6.5 5.5ZM5 6.5 11.5 12 5 17.5Z" />
-              </svg>
+            {/* when it is, read at a glance, where the transport was */}
+            <div className="lo__facts">
+              {facts().map((f) => (
+                <div key={f.label} className="lo__fact">
+                  <span>{f.label}</span>
+                  <b>{f.value}</b>
+                </div>
+              ))}
             </div>
           </div>
           <canvas ref={fx} className="lo__fx" aria-hidden="true" />
         </div>
+        {/* the reminder the calendar invite carries, a chip on the card's corner as Earn's boost is */}
+        <span className="lo__chip">
+          <i className="lo__chipMark" aria-hidden="true">
+            <svg viewBox="0 0 20 20">
+              <path d="M10 3.2a4.6 4.6 0 0 0-4.6 4.6v2.6L4 13.2h12l-1.4-2.8V7.8A4.6 4.6 0 0 0 10 3.2ZM8.2 15.6a1.9 1.9 0 0 0 3.6 0" />
+            </svg>
+          </i>
+          <span className="lo__chipText">
+            <b>Reminder 30 min before</b>
+            <small>With Add to calendar</small>
+          </span>
+        </span>
       </div>
 
       {/* the community's questions, the top one being answered */}
-      <div className="lo__feed" aria-hidden="true">
-        <div className="lo__feedHead">
-          <span>Live questions</span>
-        </div>
-        {LAUNCH.questions.map((q, i) => (
-          <div key={q.who} className="lo__card" data-slot={i} data-now={i === 0 || undefined} style={{ '--slot': i } as React.CSSProperties}>
-            <svg className="lo__trace" viewBox="0 0 410 128" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="0.8" y="0.8" width="408.4" height="126.4" rx="20" pathLength="100" />
-            </svg>
-            {/* while connecting: the card's skeleton, shimmering, until the question arrives */}
-            <div className="lo__skel" aria-hidden="true">
-              <i />
-              <b />
-              <b />
-            </div>
-            <div className="lo__cardIn">
-              <div className="lo__cardTop">
-                <img className="lo__who" src={q.photo} alt="" width={52} height={52} decoding="async" />
-                <span className="lo__handle">{q.who}</span>
-                <span className="lo__nowTag">Answering now</span>
-                <span className="lo__votes" data-dir={q.votes < 0 ? 'down' : 'up'}>
-                  <svg viewBox="0 0 12 12">
-                    <path d={q.votes < 0 ? 'M6 9.5 10 4H2Z' : 'M6 2.5 10 8H2Z'} />
-                  </svg>
-                  {Math.abs(q.votes)}
-                </span>
-              </div>
-              {/* the question fills the space under the top row, centred when it is one line */}
-              <div className="lo__qBox">
-                <p className="lo__q">{q.q}</p>
-              </div>
-            </div>
+      {!SOLO && (
+        <div className="lo__feed" aria-hidden="true">
+          <div className="lo__feedHead">
+            <span>Live questions</span>
           </div>
-        ))}
-      </div>
+          {LAUNCH.questions.map((q, i) => (
+            <div key={q.who} className="lo__card" data-slot={i} data-now={i === 0 || undefined} style={{ '--slot': i } as React.CSSProperties}>
+              <svg className="lo__trace" viewBox="0 0 410 128" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0.8" y="0.8" width="408.4" height="126.4" rx="20" pathLength="100" />
+              </svg>
+              {/* while connecting: the card's skeleton, shimmering, until the question arrives */}
+              <div className="lo__skel" aria-hidden="true">
+                <i />
+                <b />
+                <b />
+              </div>
+              <div className="lo__cardIn">
+                <div className="lo__cardTop">
+                  <img className="lo__who" src={q.photo} alt="" width={52} height={52} decoding="async" />
+                  <span className="lo__handle">{q.who}</span>
+                  <span className="lo__nowTag">Answering now</span>
+                  <span className="lo__votes" data-dir={q.votes < 0 ? 'down' : 'up'}>
+                    <svg viewBox="0 0 12 12">
+                      <path d={q.votes < 0 ? 'M6 9.5 10 4H2Z' : 'M6 2.5 10 8H2Z'} />
+                    </svg>
+                    {Math.abs(q.votes)}
+                  </span>
+                </div>
+                {/* the question fills the space under the top row, centred when it is one line */}
+                <div className="lo__qBox">
+                  <p className="lo__q">{q.q}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -268,7 +294,9 @@ export const airDirection: Direction = {
     const q = (s: string) => Array.from(scope.querySelectorAll<HTMLElement>(s));
     // the player's chrome is what goes dark and lights; its plate stays a deep navy so the recording
     // can be seen buffering on it
-    const { tl, lit } = charge(gsap, scope, ctl, o, { pose: '.lo__pose', art: '.lo__bar, .lo__controls', wave: '.lo__wave' });
+    const { tl, lit } = charge(gsap, scope, ctl, o, { pose: '.lo__pose', art: '.lo__bar, .lo__facts', wave: '.lo__wave' });
+    const chip = scope.querySelector<HTMLElement>('.lo__chip');
+    const fact = q('.lo__fact');
     const rec = scope.querySelector<HTMLElement>('.lo__rec');
     const art = scope.querySelector<HTMLElement>('.lo__art');
     const base = q('.lo__bars:not(.lo__played):not(.lo__shine) i');
@@ -287,6 +315,7 @@ export const airDirection: Direction = {
     gsap.set(traces, { opacity: 0.75 });
     gsap.set(q('.lo__trace rect'), { strokeDasharray: 100, strokeDashoffset: 100 });
     gsap.set(skels, { opacity: 0 });
+    gsap.set(chip, { opacity: 0 });
 
     // ---- connecting: the plate warms, the recording buffers in bar by bar with the bar below, and
     // the feed's cards are traced and fill with skeletons, shimmering
@@ -309,6 +338,9 @@ export const airDirection: Direction = {
     tl.to(skels, { opacity: 0, duration: 0.3, ease: 'power1.in', stagger: 0.1 }, lit + 0.2);
     tl.fromTo(q('.lo__cardIn'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.1, immediateRender: false }, lit + 0.3);
     tl.to(traces, { opacity: 0, duration: 0.5, ease: 'power2.out', stagger: 0.1 }, lit + 0.45);
+    // the facts settle in one after another, then the reminder pops onto the corner
+    tl.fromTo(fact, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.08, immediateRender: false }, lit + 0.3);
+    tl.fromTo(chip, { opacity: 0, y: 10, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.7)', immediateRender: false }, lit + 0.6);
     return tl;
   },
   settle(gsap, scope, ctl, delay = 0) {
@@ -343,7 +375,7 @@ export const airDirection: Direction = {
     const words = Array.from(scope.querySelectorAll<HTMLElement>('.lo__word'));
     let nextWord = 0;
     let side = 0;
-    gsap.timeline({ repeat: -1, repeatDelay: 2.1, delay: delay + 1.2 }).call(() => {
+    if (words.length) gsap.timeline({ repeat: -1, repeatDelay: 2.1, delay: delay + 1.2 }).call(() => {
       const el = words[nextWord];
       nextWord = (nextWord + 1) % words.length;
       if (!el) return;
@@ -369,8 +401,7 @@ export const airDirection: Direction = {
     const Y = (slot: number) => (SLOT0 + slot * SLOT) * px();
     let order = cards.map((_, i) => i);
     cards.forEach((c, i) => gsap.set(c, { y: Y(i), opacity: i < shown ? 1 : 0 }));
-    const feed = gsap.timeline({ repeat: -1, repeatDelay: 3.6, delay: delay + 2.6 });
-    feed.call(() => {
+    if (cards.length) gsap.timeline({ repeat: -1, repeatDelay: 3.6, delay: delay + 2.6 }).call(() => {
       const [top, ...queue] = order;
       const leaving = cards[top];
       delete leaving.dataset.now;

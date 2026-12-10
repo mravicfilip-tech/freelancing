@@ -1,28 +1,53 @@
+import { AMA, AMA_END } from './ama';
+
 /**
- * Token Launch Strategy Call: the founders' live session with the community, where they present
- * the token launch plan and take questions. The same session the landing page's popup announces
- * (remittix-website, FigmaHero/launch/content.ts), cut to what the dashboard card shows.
- *
- * The date and time are confirmed (Thursday 26 November, 19:00 UTC); the questions, their askers
- * and the launch words are still placeholders. The real details go in here and nowhere else.
+ * The live session the dashboard's first campaign card carries: the RTX Developer AMA (Leo, 8 Dec,
+ * renamed 10 Dec), the same session the landing page's popup announces (remittix-website,
+ * FigmaHero/launch/content.ts). It replaces the Token Launch Strategy Call of 26 Nov, on the same
+ * On Air player. The event's facts (when, how long, where to join) are in ama.ts; these are the words.
  */
 export const LAUNCH = {
-  title: 'Token Launch Strategy Call',
+  /** the client's words (10 Dec): "RTX DEVELOPER AMA" */
+  title: 'RTX Developer AMA',
+  /** Leo, 24 Nov: it has to say LIVE AMA */
   badge: 'Live AMA',
-  day: 'Thu',
-  date: '26 Nov 2026',
-  dateShort: '26 Nov',
-  time: '19:00 UTC',
-  copy: 'The founders present the RTX token launch plan, then answer your questions in a live AMA.',
-  cta: 'Reserve your seat',
-  /** questions the community has sent in: who asked (placeholder Unsplash portraits, see
-   *  public/launch/avatars/CREDITS.txt), what, and the net votes (below zero shows red) */
-  questions: [
-    { who: '0x7a41…3f2b', photo: '/launch/avatars/q1.jpg', q: 'When does RTX list, and where first?', votes: 212 },
-    { who: 'rtx_maxi', photo: '/launch/avatars/q2.jpg', q: 'How does vesting work for presale buyers?', votes: 168 },
-    { who: '0xc0de…91a4', photo: '/launch/avatars/q3.jpg', q: 'What happens to the Golden Ticket bonus?', votes: 97 },
-    { who: 'luna.eth', photo: '/launch/avatars/q4.jpg', q: 'Is there a buyback after launch?', votes: -14 },
-  ],
-  /** launch words that rise out of the recording as the playhead passes (placeholder) */
-  words: ['Listing', 'Exchanges', 'Vesting', 'Allocation', 'Liquidity', 'Roadmap', 'TGE', 'AMA'],
+  at: AMA.start,
+  end: AMA_END,
+  day: 'Sat',
+  date: '12 Dec 2026',
+  dateShort: '12 Dec',
+  time: '5pm UTC',
+  format: 'Live AMA',
+  copy: 'Ask the RTX developer anything, live this Saturday 12\u00a0Dec at 5pm\u00a0UTC.',
+  cta: 'Add to calendar',
+  /** one voice along On Air's recording: the developer's */
+  voices: 1,
+  /** On Air's live questions: none yet, so the player stands on its own (the Token Launch's
+   *  placeholders are gone) */
+  questions: [] as { who: string; photo: string; q: string; votes: number }[],
+  /** words that rise out of On Air's recording at the playhead: none for this one */
+  words: [] as string[],
 } as const;
+
+/**
+ * The card shows until the session starts, or with a join link until it ends; after that the
+ * slider carries the Golden Ticket alone. `?ama` shows it any time, `?ama=live` as it runs with
+ * Join now.
+ */
+const params = new URLSearchParams(window.location.search);
+const now = Date.now();
+/** the session is on, and there is somewhere to join it */
+export const AMA_LIVE = params.get('ama') === 'live' || (!!AMA.join && now >= AMA.start && now < AMA_END);
+export const AMA_ON = params.has('ama') || now < (AMA.join ? AMA_END : AMA.start);
+
+/** Days, hours, minutes and seconds to the session, as two-digit strings. */
+export function untilSession(now = Date.now()) {
+  const left = Math.max(0, LAUNCH.at - now);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return {
+    d: pad(Math.floor(left / 86_400_000)),
+    h: pad(Math.floor((left % 86_400_000) / 3_600_000)),
+    m: pad(Math.floor((left % 3_600_000) / 60_000)),
+    s: pad(Math.floor((left % 60_000) / 1000)),
+  };
+}

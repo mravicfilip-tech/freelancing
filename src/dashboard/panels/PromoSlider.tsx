@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { AMA_ON } from '../tokenLaunch/content';
 import { GoldenTicket } from './GoldenTicket';
 import { TokenLaunch } from './TokenLaunch';
 
-const SLIDES = ['Token Launch Strategy Call', 'Golden Ticket'];
+/** the AMA's card leads until the session has run (tokenLaunch/content.ts), then the Golden Ticket is alone */
+const SLIDES = AMA_ON ? ['RTX Developer AMA', 'Golden Ticket'] : ['Golden Ticket'];
 const EVERY = 10_000;
 
 /** Previous, the slides as dots, next: set in each card's kicker row, so it is in the same place on both. */
@@ -29,8 +31,8 @@ function PromoNav({ index, onGo }: { index: number; onGo: (i: number) => void })
 }
 
 /**
- * The two campaigns as one slider across the page: the founders' live AMA first, the Golden Ticket
- * second, each its full card. The controls sit in each card's kicker row; on touch a swipe turns
+ * The two campaigns as one slider across the page: the RTX Developer AMA first, the Golden Ticket
+ * second, each its full card. Once the AMA has run the Golden Ticket stands alone, without controls. The controls sit in each card's kicker row; on touch a swipe turns
  * it. It moves on by itself every ten seconds while it is on screen and nobody is over it, and
  * stops for good once someone uses it (and never with reduced motion). Each card plays its
  * entrance the first time it slides into view, and only the one showing runs its electricity.
@@ -79,13 +81,13 @@ export function PromoSlider() {
   };
 
   useEffect(() => {
-    if (!seen || held || touched || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (n < 2 || !seen || held || touched || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setTimeout(() => go(index + 1, false), EVERY);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, held, touched, seen]);
 
-  const nav: ReactNode = <PromoNav index={index} onGo={go} />;
+  const nav: ReactNode = n > 1 ? <PromoNav index={index} onGo={go} /> : null;
   const slide = (i: number, card: ReactNode) => (
     <div className="promos__slide" aria-hidden={i !== index || undefined} inert={i !== index} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${SLIDES[i]}`}>
       {card}
@@ -118,8 +120,8 @@ export function PromoSlider() {
         onPointerCancel={() => void (swipe.current = null)}
       >
         <div className="promos__track" style={{ '--i': index } as React.CSSProperties}>
-          {slide(0, <TokenLaunch active={index === 0} nav={nav} />)}
-          {slide(1, <GoldenTicket active={index === 1} nav={nav} />)}
+          {AMA_ON && slide(0, <TokenLaunch active={index === 0} nav={nav} />)}
+          {slide(n - 1, <GoldenTicket active={index === n - 1} nav={nav} />)}
         </div>
       </div>
     </section>

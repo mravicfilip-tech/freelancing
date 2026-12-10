@@ -122,10 +122,19 @@
 }
 .lo__clock {
   margin-left: auto;
-  font-size: calc(var(--a) * 21);
+  font-size: max(12px, calc(var(--a) * 21));
   font-weight: 650;
   color: #fff;
   font-variant-numeric: tabular-nums;
+}
+.lo__clock small {
+  margin-right: 8px;
+  font-size: inherit;
+  font-weight: 500;
+  color: rgb(220 222 255 / 62%);
+}
+.lo__clock--live {
+  color: #d9f24e;
 }
 
 /* the recording: two copies of the bars, the dim one whole and the bright one up to the playhead */
@@ -202,33 +211,93 @@
   background: #fff;
 }
 
-/* the controls: back, pause, forward */
-.lo__controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(var(--a) * 34);
+/* the session's facts, where the transport was: three columns on a hairline, a small capital label
+   over a bold value, the way the hero window's strip reads */
+.lo__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: calc(var(--a) * 18);
+  border-top: calc(var(--a) * 1.6) solid rgb(170 172 255 / 14%);
 }
-.lo__skip {
-  width: calc(var(--a) * 30);
-  height: calc(var(--a) * 30);
-  fill: rgb(220 222 255 / 55%);
-}
-.lo__play {
+.lo__fact {
   display: flex;
+  flex-direction: column;
+  gap: calc(var(--a) * 6);
+  min-width: 0;
+  padding: 0 calc(var(--a) * 16);
+}
+.lo__fact:first-child {
+  padding-left: 0;
+}
+.lo__fact + .lo__fact {
+  border-left: calc(var(--a) * 1.6) solid rgb(170 172 255 / 14%);
+}
+.lo__fact span {
+  font-size: max(11px, calc(var(--a) * 14));
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(220 222 255 / 62%);
+}
+.lo__fact b {
+  font-size: max(14px, calc(var(--a) * 25));
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* the reminder: Earn's boost chip, a dark pill on the card's top right corner, here with a bell in
+   the button's indigo. It sits on the border, clear of the countdown below it. */
+.lo__chip {
+  /* its own unit, so a smaller stage can shrink it without a transform the load-in would overwrite */
+  --c: 1px;
+  position: absolute;
+  z-index: 10;
+  top: calc(var(--c) * -34);
+  right: calc(var(--a) * -44);
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: calc(var(--a) * 7);
-  width: calc(var(--a) * 66);
-  height: calc(var(--a) * 66);
+  gap: calc(var(--c) * 10);
+  padding: calc(var(--c) * 7) calc(var(--c) * 16) calc(var(--c) * 7) calc(var(--c) * 7);
+  border-radius: 999px;
+  background: #171f29;
+  box-shadow:
+    inset 0 0 0 1px #5a6a80,
+    0 14px 28px -14px rgb(0 0 0 / 45%);
+  color: #eef2f5;
+  white-space: nowrap;
+}
+.lo__chipMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--c) * 30);
+  height: calc(var(--c) * 30);
   border-radius: 50%;
   background: #4547d6;
 }
-.lo__play i {
-  width: calc(var(--a) * 6);
-  height: calc(var(--a) * 22);
-  border-radius: calc(var(--a) * 2);
-  background: #fff;
+.lo__chipMark svg {
+  width: calc(var(--c) * 16);
+  height: calc(var(--c) * 16);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lo__chipText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lo__chipText b {
+  font-size: calc(var(--c) * 14);
+  font-weight: 700;
+}
+.lo__chipText small {
+  font-size: calc(var(--c) * 12);
+  color: #9aa4b2;
 }
 
 /* ------------------------------------------------------------------ the feed */
@@ -480,9 +549,6 @@
     top: 0;
     height: calc(var(--a) * 396);
   }
-  .launch .lo__controls {
-    display: none;
-  }
   .launch .lo__feed {
     --a: calc(100cqw / 410);
     left: 0;
@@ -499,9 +565,34 @@
   }
 }
 
+/* No questions to show (the RTX Developer AMA): the player stands on its own, in the middle of the
+   stage. On a phone the stage ends under it, the facts under the recording with it (480 of its 560). */
+.lo[data-solo] .lo__pose {
+  left: calc(var(--a) * 220);
+}
+.lo[data-solo] .lo__wave {
+  left: 50%;
+}
+@media (max-width: 560px) {
+  .launch .lo[data-solo] {
+    aspect-ratio: 1000 / 857;
+  }
+  .launch .lo[data-solo] .lo__pose {
+    left: 0;
+    height: calc(var(--a) * 480);
+  }
+  .launch .lo[data-solo] .lo__chip {
+    right: calc(var(--a) * 12);
+  }
+  .launch .lo[data-solo] .lo__wave {
+    top: 50%;
+  }
+}
+
 /* until the load-in takes over, only the dark shows */
 .launch__field[data-phase='mint'] .lo__player,
-.launch__field[data-phase='mint'] .lo__feed {
+.launch__field[data-phase='mint'] .lo__feed,
+.launch__field[data-phase='mint'] .lo__chip {
   opacity: 0;
 }
 

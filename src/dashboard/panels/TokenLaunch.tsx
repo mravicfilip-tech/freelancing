@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { LAUNCH } from '../tokenLaunch/content';
+import { AMA, calendarLink } from '../tokenLaunch/ama';
+import { AMA_LIVE, LAUNCH } from '../tokenLaunch/content';
 import type { Electric } from '../tokenLaunch/electric';
 import { OnAirArt, airDirection } from '../tokenLaunch/OnAir';
 
@@ -14,20 +15,22 @@ function Tick() {
 }
 
 /**
- * The Token Launch Strategy Call: a card across the page in the Golden Ticket card's shape, with
- * the landing page's On Air (direction 3) on a stage of its own. On the left, what it is, three
- * reasons to be there, and the session's date with the way to reserve a seat; on the right, the
- * live player in the electric wire and the community's questions beside it.
+ * The RTX Developer AMA: a card across the page in the Golden Ticket card's shape, with the landing
+ * page's On Air player as an event card on a stage of its own, as in its popup. On the left, what
+ * it is, three reasons to be there, and the session's time with Add to calendar (Join now once it
+ * runs with a link); on the right, the player in the electric wire with the countdown, the date,
+ * the time in UTC and the visitor's own, and the invite's 30 minute reminder on its corner.
  *
  * When the card comes into view the player loads in as it does in the landing page's popup: it
- * charges in the dark while electricity traces its edge and the feed's cards are traced and fill
- * with skeletons, flips round lit, the recording pours in up to the playhead and the questions
- * arrive. After that the playhead runs on, launch words rise out of the recording, and the queue
- * moves up as each question is answered. With reduced motion it is simply there.
+ * charges in the dark while electricity traces its edge, flips round lit, the recording pours in
+ * up to the playhead, the facts settle and the reminder pops on. After that the playhead runs on.
+ * With reduced motion it is simply there.
  */
 export function TokenLaunch({ active = true, nav }: { active?: boolean; nav?: ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const ctl = useRef<Electric | null>(null);
+  // Google Calendar in a new tab, or the invite file on an Apple device; the session's link once it runs
+  const cta = AMA_LIVE ? { href: AMA.join, newTab: true } : calendarLink();
 
   useEffect(() => {
     const el = root.current;
@@ -106,7 +109,7 @@ export function TokenLaunch({ active = true, nav }: { active?: boolean; nav?: Re
         <ul className="gold__ticks">
           <li>
             <Tick />
-            <span>The launch plan, straight from the founders</span>
+            <span>Straight from the RTX developer</span>
           </li>
           <li>
             <Tick />
@@ -114,7 +117,7 @@ export function TokenLaunch({ active = true, nav }: { active?: boolean; nav?: Re
           </li>
           <li>
             <Tick />
-            <span>Listing, vesting and allocation covered</span>
+            <span>A reminder 30 min before, in your calendar</span>
           </li>
         </ul>
 
@@ -122,12 +125,12 @@ export function TokenLaunch({ active = true, nav }: { active?: boolean; nav?: Re
           <span className="gold__stub-text">
             {/* the Golden Ticket stub's "Your bonus · Nº 0001", for the seat */}
             <span className="flash__code-label">
-              Your seat · {LAUNCH.dateShort}
+              Your seat · {LAUNCH.day} {LAUNCH.dateShort}
             </span>
             <span className="launch__when">{LAUNCH.time}</span>
           </span>
-          <a className="copy launch__reserve" href="#launch">
-            {LAUNCH.cta}
+          <a className="copy launch__reserve" href={cta.href} target={cta.newTab ? '_blank' : undefined} rel={cta.newTab ? 'noopener noreferrer' : undefined}>
+            {AMA_LIVE ? 'Join now' : LAUNCH.cta}
             <svg viewBox="0 0 16 16" className="icon-16" aria-hidden="true">
               <path d="M3 8h9M8.5 4 12.5 8 8.5 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

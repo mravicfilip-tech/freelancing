@@ -1,0 +1,81 @@
+{
+  "task": "remittix-13",
+  "repo": "/home/user/remittix-website-dev-ama",
+  "client": "remittix",
+  "trigger": "auto",
+  "openedAt": "2026-12-10T20:20:34.122Z",
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "86a18e28d4ad28994a272c219b204974091c7a75",
+      "at": "2026-12-10T20:22:32.469Z",
+      "score": 5.3
+    },
+    {
+      "n": 2,
+      "tree": "a0b2f692ea1d63e3a2c25dc589cf18efb4ec76a8",
+      "at": "2026-12-10T20:27:40.848Z",
+      "score": 9.8
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 2,
+      "where": "home @390, hero window AMA card, .lo__clock (OnAir.css:123, Countdown)",
+      "what": "Countdown 'Starts in 1d 20h 38m 5s' cut off at the card's right edge, seconds lost",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 2,
+      "where": "home @390, .lo__facts / .lo__fact (OnAir.css:213-250)",
+      "what": "The three fact values touch with no gap, reading 'Sat 12 Dec5pm UTCLive AMA'",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 2,
+      "where": "home @1440 / @390, hero window .lo__chip (LaunchSlide.css, --c 0.8px)",
+      "what": "Chip text computes to 11.2px and 9.6px at 1440, about 5 to 6px at 390, under the 12px floor",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F4",
+      "sev": 2,
+      "where": "OnAir.css .lo__clock--live",
+      "what": "'Live now' set in lime #d9f24e text, brand keeps lime to corner marks and the live dot",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F5",
+      "sev": 3,
+      "where": "home @1920, popup (div.lsi)",
+      "what": "unverified. 1920 shot caught the popup mid-entry, settled popup with facts, chip and CTA never shot",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F6",
+      "sev": 3,
+      "where": "home @1440 / @390, .lo__clock, fact labels, 'Starts in'",
+      "what": "unverified. Checker reports 1.09 to 1.15 contrast on the card's light text, likely read the white window behind",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F7",
+      "sev": 3,
+      "where": "OnAir.css .lo__chip",
+      "what": "Chip overhangs the card's right edge by 44 units, nearly touches the AMA line at 1440, shadow off the four-level scale",
+      "status": "partly",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-10T20:35:13.018Z"
+}

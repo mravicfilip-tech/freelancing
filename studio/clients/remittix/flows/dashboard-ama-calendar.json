@@ -1,0 +1,11 @@
+{
+  "name": "Save the RTX Developer AMA from the dashboard",
+  "job": "A holder on the dashboard sees the AMA card first in the campaigns, reads when it starts and in their own time, and presses Add to calendar, which opens their calendar with the event filled in",
+  "start": "/dashboard",
+  "maxClicks": 1,
+  "steps": [
+    { "expect": "RTX Developer AMA" },
+    { "expect": "Starts in" },
+    { "click": "Add to calendar" }
+  ]
+}

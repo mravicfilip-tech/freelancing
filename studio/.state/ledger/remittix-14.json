@@ -1,0 +1,73 @@
+{
+  "task": "remittix-14",
+  "repo": "/home/user/rtxdash-ama",
+  "client": "remittix",
+  "trigger": "auto",
+  "openedAt": "2026-12-10T20:28:03.608Z",
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "121e5db962d898bc8a861b61910a4b5e2714e7b8",
+      "at": "2026-12-10T20:31:19.491Z",
+      "score": 4.3
+    },
+    {
+      "n": 2,
+      "tree": "de4b8dd8b903a856df37242ac747ef875c402c25",
+      "at": "2026-12-10T20:35:12.950Z",
+      "score": 8.3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 1,
+      "where": "src/dashboard/tokenLaunch/OnAir.css .lo__fact span, /dashboard at 1920, 1440, 390",
+      "what": "Fact labels (DATE, TIME, YOUR TIME) sit on the 11px floor, under 12px, and Your time is the only cue the third value is local",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 2,
+      "where": "/dashboard, section.launch left column and stage",
+      "what": "Date and time print up to four times on one card, kicker, description, stub and facts",
+      "status": "partly",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 2,
+      "where": "src/dashboard/tokenLaunch/OnAir.css .lo__clock",
+      "what": "Countdown, the player's headline, is 12px on the floor at desktop, Starts in at 12px and 62% alpha",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F4",
+      "sev": 3,
+      "where": "OnAir.tsx .lo__chip with dashboard.css .launch .lo__chip display none",
+      "what": "Chip built, styled and tweened, then hidden on the only route that uses it",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F5",
+      "sev": 3,
+      "where": "OnAir.tsx Countdown and content.ts AMA_LIVE",
+      "what": "unverified. With the page open at 17:00 UTC the clock says Live now while the button still reads Add to calendar, card leaves only on reload",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F6",
+      "sev": 3,
+      "where": "pack.md Kit match and Golden compare",
+      "what": "unverified. Kit and golden tools failed, puppeteer-core not found, section 11 not checked",
+      "status": "open",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-10T20:35:12.986Z"
+}

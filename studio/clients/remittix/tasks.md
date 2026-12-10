@@ -23,11 +23,24 @@ Task format
 
 ## Backlog
 
-- remittix-13 Make the AMA popup look nicer with more details, more effort like the rest. Ask on 10 Dec, baseline live ac0834d
-  - [ ] Kickoff answers from Filip
-  - [ ] From Leo, the developer's name and photo, 3 or 4 topics, where questions go, join link, length
 ## In progress
 
+- remittix-13 Make the AMA popup look nicer with more details, more effort like the rest. Ask on 10 Dec, baseline live ac0834d, built on claude/rtx-dev-ama b519e37, preview https://remittix-2qbsvk1pl-filip-mravic-s-projects.vercel.app
+  - [x] Kickoff answers from Filip, "Do it" on the event card plan
+  - [ ] From Leo, the developer's name and photo, 3 or 4 topics, where questions go, join link, length
+  - [x] Live countdown in place of the fake clock
+  - [x] Facts block under the waveform, date, time, your time
+  - [x] Reminder chip on the card's corner
+  - [x] Hero window, the card takes the window's date strip, which it repeated
+  - [x] Preview link for Filip
+  - [ ] Go live line from Filip, then website main, remittix-gamma and the client repo
+- remittix-14 Do the AMA for the dashboard too. Ask on 10 Dec, baseline live dashboard 5809da7, built on claude/rtx-dash-ama f574a77, preview https://remittix-dashboard-7vsglgxrm-filip-mravic-s-projects.vercel.app
+  - [x] The Token Launch card of 26 Nov becomes the RTX Developer AMA, the same event card, Add to calendar with the same invite
+  - [x] Three ticks from facts we have, no invented topics
+  - [x] Reminder chip off on the dashboard, no room above the card and the third tick says it
+  - [x] After the session the slider shows the Golden Ticket alone
+  - [x] Preview link for Filip
+  - [ ] Go live line from Filip, then remittix-dashboard-ivory and the client repo dashboard branch
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip

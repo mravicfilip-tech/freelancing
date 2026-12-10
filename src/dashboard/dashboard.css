@@ -1671,8 +1671,6 @@ html[data-dash-theme='light'] body { background: #edeff1; }
   .launch__info .launch__stub { order: 6; margin-top: 0; }
 }
 @media (max-width: 560px) {
-  /* beside the slider's controls the kicker keeps to one line; the time is in the stub below */
-  .launch__kickerTime { display: none; }
   /* the player stacks over the question here (tokenLaunch/OnAir.css): a tall stage */
   .launch__field { aspect-ratio: 100 / 124; --lw: min(90cqw, 80cqh); }
   /* the player alone needs no room under it for a question */

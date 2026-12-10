@@ -18,7 +18,8 @@ export const LAUNCH = {
   dateShort: '12 Dec',
   time: '5pm UTC',
   format: 'Live AMA',
-  copy: 'Ask the RTX developer anything, live this Saturday 12\u00a0Dec at 5pm\u00a0UTC.',
+  /** the when is in the kicker and on the card's facts, so the line under the title doesn't repeat it */
+  copy: 'Ask the RTX developer anything, live.',
   cta: 'Add to calendar',
   /** one voice along On Air's recording: the developer's */
   voices: 1,

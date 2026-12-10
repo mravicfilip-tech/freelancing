@@ -96,7 +96,6 @@ export function TokenLaunch({ active = true, nav }: { active?: boolean; nav?: Re
           <p className="launch__kicker">
             <i aria-hidden="true" />
             {LAUNCH.badge} · {LAUNCH.day} {LAUNCH.dateShort}
-            <span className="launch__kickerTime"> · {LAUNCH.time}</span>
           </p>
           {nav}
         </div>
@@ -125,7 +124,7 @@ export function TokenLaunch({ active = true, nav }: { active?: boolean; nav?: Re
           <span className="gold__stub-text">
             {/* the Golden Ticket stub's "Your bonus · Nº 0001", for the seat */}
             <span className="flash__code-label">
-              Your seat · {LAUNCH.day} {LAUNCH.dateShort}
+              Your seat
             </span>
             <span className="launch__when">{LAUNCH.time}</span>
           </span>

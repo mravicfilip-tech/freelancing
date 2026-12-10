@@ -122,7 +122,7 @@
 }
 .lo__clock {
   margin-left: auto;
-  font-size: max(12px, calc(var(--a) * 21));
+  font-size: max(14px, calc(var(--a) * 21));
   font-weight: 650;
   color: #fff;
   font-variant-numeric: tabular-nums;
@@ -233,10 +233,11 @@
   border-left: calc(var(--a) * 1.6) solid rgb(170 172 255 / 14%);
 }
 .lo__fact span {
-  font-size: max(11px, calc(var(--a) * 14));
+  font-size: max(12px, calc(var(--a) * 14));
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: rgb(220 222 255 / 62%);
 }
 .lo__fact b {
@@ -583,6 +584,10 @@
   }
   .launch .lo[data-solo] .lo__chip {
     right: calc(var(--a) * 12);
+  }
+  /* "Your time" on one line in a third of a phone's card */
+  .launch .lo__fact span {
+    letter-spacing: 0.02em;
   }
   .launch .lo[data-solo] .lo__wave {
     top: 50%;

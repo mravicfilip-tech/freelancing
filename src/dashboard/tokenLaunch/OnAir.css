@@ -134,7 +134,7 @@
   color: rgb(220 222 255 / 62%);
 }
 .lo__clock--live {
-  color: #d9f24e;
+  color: #fff;
 }
 
 /* the recording: two copies of the bars, the dim one whole and the bright one up to the playhead */

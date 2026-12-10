@@ -46,11 +46,6 @@ Task format
 
 ## Review
 
-- remittix-12 Change the AMA text to RTX DEVELOPER AMA. Ask on 10 Dec, baseline live 5601303, built on claude/rtx-dev-ama ac0834d, preview https://remittix-gpkrk8dwq-filip-mravic-s-projects.vercel.app
-  - [x] Popup and hero window title, RTX DEVELOPER over AMA
-  - [x] Calendar event named RTX Developer AMA
-  - [x] Align the rest, hero, small print, format and loading line say RTX developer, no Lead or Voice
-  - [ ] Go live line from Filip, then website main, remittix-gamma and the client repo
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip
   - [x] Replace the Earn coming soon screen with Earn is live, up to 22% APY
@@ -61,6 +56,11 @@ Task format
 
 ## Done
 
+- remittix-12 Change the AMA text to RTX DEVELOPER AMA. Ask on 10 Dec, baseline live 5601303, built on claude/rtx-dev-ama ac0834d, live https://remittix-gamma.vercel.app from ac0834d, client repo website 20ba57c
+  - [x] Popup and hero window title, RTX DEVELOPER over AMA
+  - [x] Calendar event named RTX Developer AMA
+  - [x] Align the rest, hero, small print, format and loading line say RTX developer, no Lead or Voice
+  - [x] Go live line from Filip, then website main, remittix-gamma and the client repo
 - remittix-11 Lead Developer Voice AMA pop out banner on the website, Saturday 5pm UTC, click saves it to their calendar. Client ask on WhatsApp, 8 Dec 6.30pm, wanted by tomorrow, baseline remittix-website main c3293c8, built on claude/rtx-dev-ama 5601303, live https://remittix-gamma.vercel.app from 5601303, client repo website e344c76
   - [x] Kickoff answers from Filip, hardened plan accepted with "execute immediately"
   - [ ] From Leo, which Saturday, where the AMA happens and its join link, how long

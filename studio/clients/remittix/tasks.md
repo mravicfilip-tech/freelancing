@@ -23,6 +23,9 @@ Task format
 
 ## Backlog
 
+- remittix-13 Make the AMA popup look nicer with more details, more effort like the rest. Ask on 10 Dec, baseline live ac0834d
+  - [ ] Kickoff answers from Filip
+  - [ ] From Leo, the developer's name and photo, 3 or 4 topics, where questions go, join link, length
 ## In progress
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9

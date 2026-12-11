@@ -207,8 +207,9 @@ export function artReady(scope: Element, ms = 1600) {
 }
 
 /**
- * The sleigh: the classic red Santa and his four reindeer in their true colours, rendered (Weavy)
- * and set galloping (Kling, 11 Dec), as a see-through looping WebP flying to the right.
+ * The sleigh: the Golden Ticket robot as Santa, in a proper red coat with his sack of gifts, on a red
+ * and gold sleigh behind two chrome robot reindeer. Rendered (Weavy, from the ticket creative) and set
+ * galloping (Kling, 11 Dec), as a see-through looping WebP flying to the right.
  */
 export function Sleigh({ className = '', lead = false }: { className?: string; lead?: boolean }) {
   return <img className={`xs-sleigh ${className}`} src={art('sleigh.webp')} alt="" draggable={false} decoding="async" fetchPriority={lead ? 'high' : 'auto'} />;

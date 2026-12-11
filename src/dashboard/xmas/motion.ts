@@ -31,9 +31,9 @@ export function arcAt(a: Arc, t: number) {
 
 /** the share of the flight at which the sleigh's centre is over a point across the grid */
 const tOver = (a: Arc, x: number) => (x - a.from[0]) / (a.to[0] - a.from[0]);
-/** the sleigh image is 640 × 271, flying right: the sack sits this share of its width behind its
+/** the sleigh image is 640 × 305, flying right: the sack sits this share of its width behind its
     centre, the runner this share below it */
-const SACK_BACK = 0.33;
+const SACK_BACK = 0.34;
 const RUNNER_DOWN = 0.13;
 
 const origin = (el: Element) => `${el.getAttribute('data-ox')} ${el.getAttribute('data-oy')}`;

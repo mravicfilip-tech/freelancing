@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6. Live from 8f2b7e9 on https://remittix-gamma.vercel.app, website main 8f2b7e9, one Santa (standing), 12 Days of Remittix, fairy lights, goodies, snow drift and the box reflecting Santa. Sleigh version back with the merry pass on ?xmas=sleigh, website d8536d2, preview https://remittix-r52em68jl-filip-mravic-s-projects.vercel.app/?xmas=sleigh, waiting on Filip. Dashboard live on https://remittix-dashboard-ivory.vercel.app/dashboard from freelancing claude/rtx-dash-xmas 160d472. No client repos yet
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6. Live from d8536d2 on https://remittix-gamma.vercel.app, website main d8536d2, two versions, standing Santa the default on ?xmas and the sleigh on ?xmas=sleigh, both with 12 Days of Remittix, fairy lights, goodies and the snow drift, the standing box reflecting Santa. Dashboard live on https://remittix-dashboard-ivory.vercel.app/dashboard from freelancing claude/rtx-dash-xmas 160d472. No client repos yet
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
   - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
   - [x] Hero Christmas slide, first while it runs, AMA second
@@ -70,7 +70,7 @@ Task format
   - [x] Go live line from Filip, "push live" at 16:50, website main and remittix-gamma from 8f2b7e9, remittix-dashboard-ivory from 160d472, live only
   - [x] Sleigh version back on ?xmas=sleigh, standing still the default, with the 12 Days title, lights, gold sparkles, goodies and the drift, the box clean blue with no red sheen, website d8536d2 (Filip 17:20)
   - [x] Preview of the sleigh return, website d8536d2
-  - [ ] Go live line from Filip for d8536d2
+  - [x] Go live line from Filip, "push live" at 17:40, website main and remittix-gamma from d8536d2, live only
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open

@@ -37,7 +37,7 @@ Task format
   - [x] Weavy box render, shut, open and the lid, cut apart in code
   - [x] Santa gallop pipeline proven, Weavy still to a Kling clip to a see-through WebP loop
   - [x] Santa board, 6 variants of the Golden Ticket robot as Santa, Filip picks a number
-  - [ ] Render pick 3, sack over the shoulder, against the ticket creative
+  - [ ] Render pick 3 riding the sleigh, against the ticket creative
   - [ ] Gallop loop of the picked Santa
   - [ ] Popup, hero slide and dashboard card on the new art
   - [ ] Review, then live on Filip's go-live line

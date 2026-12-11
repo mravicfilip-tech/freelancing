@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 3038dd5 with both versions, standing Santa by default and the sleigh on ?xmas=sleigh, live https://remittix-gamma.vercel.app from 3038dd5, website main 3038dd5, dashboard live https://remittix-dashboard-ivory.vercel.app/dashboard from cfed68b, no client repos yet. Next round, 12 Days of Remittix with fairy lights, website 63fa046 preview https://remittix-54hisg9pe-filip-mravic-s-projects.vercel.app/?xmas, dashboard def9159 preview https://remittix-dashboard-o2yav4r1w-filip-mravic-s-projects.vercel.app/dashboard?xmas, waiting on Filip's ship line
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 3038dd5 with both versions, standing Santa by default and the sleigh on ?xmas=sleigh, live https://remittix-gamma.vercel.app from 3038dd5, website main 3038dd5, dashboard live https://remittix-dashboard-ivory.vercel.app/dashboard from cfed68b, no client repos yet. Next round, 12 Days of Remittix with fairy lights, goodies and the box reflecting Santa, website 8f2b7e9 preview https://remittix-3x0lvioxu-filip-mravic-s-projects.vercel.app/?xmas, dashboard 160d472 preview https://remittix-dashboard-gm7r6zz11-filip-mravic-s-projects.vercel.app/dashboard?xmas, waiting on Filip's ship line
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
   - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
   - [x] Hero Christmas slide, first while it runs, AMA second
@@ -64,6 +64,9 @@ Task format
   - [x] Close fade kept to the popup, it had put out the hero window's stars and snow on landing
   - [x] Dashboard card title reads 12 Days of Remittix, def9159 (Filip 16:14)
   - [x] Previews of both, website and dashboard
+  - [x] Box reflects Santa, the mirrored ghost "?" painted out of the open render, a red sheen on the face toward him, website and dashboard (Filip 16:24, 16:31)
+  - [x] More merry in the four empty spots, one Weavy sheet for 13 credits, holly, candy cane, a small red gift and a snow drift with presents at Santa's feet, website 8f2b7e9 (Filip 16:26, 16:31)
+  - [x] New previews of both, website 8f2b7e9 and dashboard 160d472
   - [ ] Ship line from Filip for these two previews
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9

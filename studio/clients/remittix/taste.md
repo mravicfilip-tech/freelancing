@@ -8,6 +8,8 @@ file passes 8,000 characters.
 Entry format.
 
 ```
+- **2026-12-11 16:31, Christmas Mystery Box, left face reflection, Santa's red sheen.** ACCEPTED. Said: "the reflection of this should be santa no?" Why: the open render mirrored the front "?" onto the left face, which no face can see, and satin lacquer beside Santa would show his coat as a soft red sheen. Losers: a blurred still Santa mirror (sits still while he tips his fedora), a clean face only. Carry forward: the box's left face shows no mark and a soft red sheen on the side toward Santa, on box-open.webp and box-shut.webp alike; any new render of the box is checked for mirrored marks.
+- **2026-12-11 16:31, Christmas popup and hero slide, the empty night round the box, goodies and a snow drift.** ACCEPTED (built 8f2b7e9, not yet seen by Filip). Said: "make something here more merry". Why: four empty spots read bare next to the box. Losers: snow drift only, nothing. Carry forward: a holly sprig under the title's left, a candy cane above the lid and a small red gift right of the chips, Weavy renders in the box's finish that fly out of the mouth with the coin and bob, and Santa stands in a snow drift with two presents; no flat clip art, no baubles.
 - **YYYY-MM-DD HH:MM, <thing>, <what happened>.** ACCEPTED | REJECTED. Said: "<Filip's words, under 20 words>". Why: <the reason>. Carry forward: <the rule a builder follows next time>.
 ```
 

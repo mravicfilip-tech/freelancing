@@ -32,6 +32,8 @@ Task format
   - [x] Switches on at 12:00 UTC 12 Dec, off at the new year, `?xmas` before then
   - [x] Filip picks v1 or v2, v2 rejected so v1 stays
   - [x] Dashboard Christmas card in the promo slider, freelancing claude/rtx-dash-xmas ecd1108
+  - [ ] Buff it to the Golden Ticket's pop level, no clip art, Weave renders allowed (Filip 11:45 UTC)
+  - [ ] Filip says yes to the worded direction
   - [ ] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 

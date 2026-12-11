@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 9f85f7c, preview https://remittix-qq1bnodd9-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas 30f5ce9, preview https://remittix-dashboard-3sb12x73n-filip-mravic-s-projects.vercel.app/dashboard?xmas
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus f25458b, preview https://remittix-fouxsh9m5-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas 0773d08, preview https://remittix-dashboard-4f4vw9x2w-filip-mravic-s-projects.vercel.app/dashboard?xmas
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
   - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
   - [x] Hero Christmas slide, first while it runs, AMA second
@@ -45,6 +45,8 @@ Task format
   - [x] Smoother motion, one eased stroke per move, no shake, start after first paint (Filip 13:50)
   - [x] Confetti when the gift opens (Filip 13:50)
   - [ ] Pills orchestrated better, three versions on ?pills=1, 2 and 3, Filip picks a number (Filip 13:50)
+  - [x] Ray tips fade out, no hard edges (Filip 14:55)
+  - [ ] Filip asks where the sleigh version went, it was ruled out at 13:07, his call whether it comes back (Filip 14:58)
   - [ ] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 

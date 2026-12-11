@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { XMAS } from '../xmas/content';
-import { Gifts, Sky, Sleigh, Snow } from '../xmas/GiftScene';
+import { Gifts, Sky, Sleigh, Snow, artReady } from '../xmas/GiftScene';
 import { type Arc, ajar, glitterAlong, idle, sceneIn } from '../xmas/motion';
 import '../xmas/GiftScene.css';
 
@@ -14,10 +14,10 @@ function Tick() {
   );
 }
 
-/* v1's sleigh crosses the top of the gift board (800 × 520), in the board's own units */
-const ARC: Arc = { from: [-460, 40], via: [400, -70], to: [1260, 30] };
-const SLEIGH_W = 300;
-const GLITTER = glitterAlong(ARC, 14, 34);
+/* Santa's sleigh crosses the top of the gift board (800 × 520), in the board's own units */
+const ARC: Arc = { from: [-520, 40], via: [400, -60], to: [1320, 30] };
+const SLEIGH_W = 360;
+const GLITTER = glitterAlong(ARC, 14, 47);
 
 /**
  * The Christmas Bonus card: the AMA card's shape, with the website popup's night on its stage. On
@@ -38,8 +38,8 @@ export function XmasCard({ active = true, nav }: { active?: boolean; nav?: React
     let ctx: gsap.Context | undefined;
 
     const play = () =>
-      import('gsap').then(
-        ({ gsap }) => {
+      Promise.all([import('gsap'), artReady(el)]).then(
+        ([{ gsap }]) => {
           if (cancelled) return;
           ctx = gsap.context(() => {
             if (still) {
@@ -66,8 +66,8 @@ export function XmasCard({ active = true, nav }: { active?: boolean; nav?: React
             tl.from('.gold__ticks li', { x: -10, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.12 }, 1.2);
             tl.from('.gold__tick', { scale: 0.4, duration: 0.5, ease: 'back.out(2.4)', stagger: 0.12, transformOrigin: '50% 50%' }, 1.2);
             tl.from('.xmas__buy', { scale: 0.9, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, 1.6);
-            idle(gsap, el, 3.8);
-            gsap.to('.xmas__float', { y: -5, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 3.8 });
+            idle(gsap, el, 4.2);
+            gsap.to('.xmas__float', { y: -5, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 4.2 });
             unhold();
           }, el);
         },

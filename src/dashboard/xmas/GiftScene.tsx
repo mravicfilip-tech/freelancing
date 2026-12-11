@@ -2,194 +2,52 @@ import { type CSSProperties, useId } from 'react';
 import './GiftScene.css';
 
 /**
- * The Christmas Bonus's object: three gift-wrapped Remittix Mystery Boxes, drawn isometric (2:1) on
- * an 800 × 520 board, and the sleigh that drops them. The big box is wrapped in the RTX indigo with
- * a white ribbon, the two beside it in white paper with an indigo ribbon; each carries the mystery
- * box's "?" on its left face. The big box's lid sits ajar over a light that comes out of it.
+ * The Christmas Bonus's object: one Remittix Mystery Box, rendered (Weavy, 11 Dec) in the RTX
+ * indigo lacquer with a satin ribbon and a foil "?", on an 800 × 520 board, and the sleigh that
+ * drops it. The box is three images cut from one render so they match, shut, open with its light,
+ * and the lid alone, all in one frame, so the lid sits on the open box exactly.
  *
- * Every part the motion moves is a group with a class (`gx-box`, `gx-lid`, `gx-rays`, `gx-spark`)
- * and its own origin in `data-ox` / `data-oy`, in board units, so a tween can squash a box on its
- * base or tip a lid on its back edge. Drawn at rest: the timelines in motion.ts start from there.
+ * Drawn around it here, at the Golden Ticket's finish: the halo behind it, the light that pours out
+ * (rays that fade to nothing, so none has an end you can see), the floor glow it lands in, the
+ * sparkles, the RTX coin with the real mark, and three chips in Leo's words. Every part the motion
+ * moves has a class; the SVG parts carry their own origin in `data-ox` / `data-oy`, in board
+ * units. Drawn at rest, shut: the timelines in motion.ts start from there.
  */
 
 type P = readonly [number, number];
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const pts = (...ps: P[]) => ps.map((p) => `${r1(p[0])},${r1(p[1])}`).join(' ');
-const lerp = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const up = (p: P, h: number): P => [p[0], p[1] - h];
-
-/** a cube on the 2:1 grid, from its front bottom corner, half its width and its height */
-function cube(fx: number, fy: number, w: number, h: number) {
-  const F: P = [fx, fy];
-  const L: P = [fx - w, fy - w / 2];
-  const R: P = [fx + w, fy - w / 2];
-  return {
-    F,
-    L,
-    R,
-    B: [fx, fy - w] as P,
-    Ft: up(F, h),
-    Lt: up(L, h),
-    Rt: up(R, h),
-    Bt: [fx, fy - w - h] as P,
-  };
-}
-type Cube = ReturnType<typeof cube>;
-/** a point on a cube's top face: u runs from the left corner to the front, v from front to right */
-const onTop = (c: Cube, u: number, v: number): P => [c.Lt[0] + u * (c.Ft[0] - c.Lt[0]) + v * (c.Rt[0] - c.Ft[0]), c.Lt[1] + u * (c.Ft[1] - c.Lt[1]) + v * (c.Rt[1] - c.Ft[1])];
-/** a band down the middle of a side face, `d` either side of centre as a share of the edge */
-const band = (a: P, b: P, h: number, d: number) => {
-  const p = lerp(a, b, 0.5 - d);
-  const q = lerp(a, b, 0.5 + d);
-  return pts(p, q, up(q, h), up(p, h));
-};
 
 /** a four-point sparkle, pinched to its centre */
 export const star = (x: number, y: number, r: number) =>
   `M${r1(x)} ${r1(y - r)}Q${r1(x)} ${r1(y)} ${r1(x + r)} ${r1(y)}Q${r1(x)} ${r1(y)} ${r1(x)} ${r1(y + r)}Q${r1(x)} ${r1(y)} ${r1(x - r)} ${r1(y)}Q${r1(x)} ${r1(y)} ${r1(x)} ${r1(y - r)}Z`;
 
-type Wrap = 'indigo' | 'paper';
-const FACES: Record<Wrap, { top: string; left: string; right: string }> = {
-  indigo: { top: '#7476ff', left: '#4b4bf7', right: '#3131bd' },
-  paper: { top: '#ffffff', left: '#e4e6f2', right: '#b8bcd4' },
-};
-const RIBBON: Record<Wrap, { top: string; left: string; right: string }> = {
-  indigo: { top: '#ffffff', left: '#eef0fb', right: '#c7cae6' },
-  paper: { top: '#7476ff', left: '#4b4bf7', right: '#3131bd' },
-};
+/** the box's frame on the board (the renders are 960 × 1122), its foot on the board's floor */
+export const BOX = { left: 229, top: 100, width: 342, height: 400 } as const;
+/** where the light comes out: the middle of the open box's mouth */
+export const MOUTH: P = [400, 222];
+/** where the coin rests, above the mouth */
+const COIN: P = [400, 66];
 
-export type BoxSpec = {
-  id: string;
-  fx: number;
-  fy: number;
-  w: number;
-  h: number;
-  lid: number;
-  wrap: Wrap;
-  open?: boolean;
-};
+const art = (name: string) => `${import.meta.env.BASE_URL}xmas/${name}`;
+const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`;
 
-export const BOXES: readonly BoxSpec[] = [
-  {
-    id: 'mid',
-    fx: 400,
-    fy: 468,
-    w: 148,
-    h: 146,
-    lid: 34,
-    wrap: 'indigo',
-    open: true,
-  },
-  { id: 'left', fx: 176, fy: 494, w: 90, h: 92, lid: 24, wrap: 'paper' },
-  { id: 'right', fx: 618, fy: 488, w: 76, h: 116, lid: 22, wrap: 'paper' },
+/** sparkles that burst out of the open box as its lid flies, and twinkle after */
+const SPARKS: readonly [number, number, number][] = [
+  [306, 128, 15],
+  [512, 104, 19],
+  [348, 40, 10],
+  [470, 30, 12],
+  [556, 196, 10],
+  [254, 204, 9],
+  [404, -6, 8],
 ];
 
-export function Box({ id, fx, fy, w, h, lid, wrap, open, uid }: BoxSpec & { uid: string }) {
-  const o = Math.round(w * 0.08);
-  const body = cube(fx, fy, w, h);
-  const lw = w + o;
-  const top = cube(fx, fy - h + o / 2, lw, lid);
-  const c = FACES[wrap];
-  const r = RIBBON[wrap];
-  const d = 0.085;
-  const dl = (d * w) / lw;
-  const T = (u: number, v: number) => onTop(top, u, v);
-  const C = T(0.5, 0.5);
-  const bw = w * 0.4;
-  const at = (dx: number, dy: number): P => [C[0] + dx * bw, C[1] + dy * bw];
-  const loop = (s: 1 | -1, k: number) => {
-    const a = at(0.04 * s, -0.04);
-    const p1 = at(s * 0.28 * k, -0.95 * k);
-    const p2 = at(s * 1.18 * k, -0.78 * k);
-    const p3 = at(s * 0.92 * k, -0.16 * k);
-    const p4 = at(s * 0.74 * k, 0.12 * k);
-    const p5 = at(s * 0.3 * k, 0.08 * k);
-    return `M${r1(a[0])} ${r1(a[1])}C${r1(p1[0])} ${r1(p1[1])} ${r1(p2[0])} ${r1(p2[1])} ${r1(p3[0])} ${r1(p3[1])}C${r1(p4[0])} ${r1(p4[1])} ${r1(p5[0])} ${r1(p5[1])} ${r1(a[0])} ${r1(a[1])}Z`;
-  };
-  const tail = (s: 1 | -1) => pts(at(s * 0.04, 0.02), at(s * 0.52, 0.5), at(s * 0.36, 0.47), at(s * 0.34, 0.64), at(s * -0.1, 0.12));
-  // the mystery box's "?", laid on the left face's plane, between its corner and the ribbon
-  const q = lerp(body.L, body.F, 0.24);
-  const qSize = Math.min(h * 0.42, w * 0.5);
-  // the lid tips on its back edge
-  const hinge = top.B;
-  const inside = cube(fx, fy, w, h);
-
-  return (
-    <g className="gx-box" data-box={id} data-ox={fx} data-oy={fy}>
-      <polygon className="gx-shadow" points={pts(body.L, body.F, body.R, body.B)} transform={`translate(${r1(w * 0.2)} ${r1(w * 0.05)})`} />
-      <g className="gx-puff">
-        {[body.L, body.F, body.R, lerp(body.L, body.F, 0.5), lerp(body.F, body.R, 0.5), body.F].map((p, i) => (
-          <circle key={i} cx={r1(p[0])} cy={r1(p[1] - 4)} r={r1(5 + (i % 3) * 3)} />
-        ))}
-      </g>
-      {open && (
-        <g className="gx-rays" data-ox={fx} data-oy={r1(fy - h - w / 2)}>
-          {/* light, not card: every ray fades out to nothing, so none has an end you can see */}
-          <defs>
-            <radialGradient id={`gx-ray-${uid}-${id}`} gradientUnits="userSpaceOnUse" cx={fx} cy={r1(fy - h - w / 2)} r={r1(w * 2)}>
-              <stop offset="0" stopColor="#e4e4ff" stopOpacity="0.5" />
-              <stop offset="0.45" stopColor="#c9caff" stopOpacity="0.2" />
-              <stop offset="1" stopColor="#c9caff" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id={`gx-glow-${uid}-${id}`} gradientUnits="userSpaceOnUse" cx={fx} cy={r1(fy - h - w / 2)} r={r1(w * 1.1)}>
-              <stop offset="0" stopColor="#e9e9ff" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#c9caff" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <ellipse className="gx-glow" cx={fx} cy={r1(fy - h - w / 2 - w * 0.2)} rx={r1(w * 1.1)} ry={r1(w * 0.95)} fill={`url(#gx-glow-${uid}-${id})`} />
-          {[-66, -48, -31, -15, 0, 15, 31, 48, 66].map((deg, i) => {
-            const base: P = [fx, fy - h - w / 2];
-            const len = w * (i % 2 ? 1.45 : 1.95);
-            const a = ((deg - 90) * Math.PI) / 180;
-            const spread = i % 2 ? 0.05 : 0.075;
-            const p1: P = [base[0] + Math.cos(a - spread) * len, base[1] + Math.sin(a - spread) * len];
-            const p2: P = [base[0] + Math.cos(a + spread) * len, base[1] + Math.sin(a + spread) * len];
-            return <polygon key={deg} fill={`url(#gx-ray-${uid}-${id})`} points={pts([base[0] - 4, base[1]], p1, p2, [base[0] + 4, base[1]])} />;
-          })}
-        </g>
-      )}
-      <polygon fill={c.left} points={pts(body.L, body.F, body.Ft, body.Lt)} />
-      <polygon fill={c.right} points={pts(body.F, body.R, body.Rt, body.Ft)} />
-      <polygon fill={r.left} points={band(body.L, body.F, h, d)} />
-      <polygon fill={r.right} points={band(body.F, body.R, h, d)} />
-      <text className="gx-mark" fill={r.left} fontSize={r1(qSize)} transform={`matrix(1 0.5 0 1 ${r1(q[0])} ${r1(q[1] - h * 0.5 + qSize * 0.36)})`}>
-        ?
-      </text>
-      {open && (
-        <>
-          <ellipse className="gx-ring" data-ox={fx} data-oy={r1(fy - h - w / 2)} cx={fx} cy={r1(fy - h - w / 2)} rx={r1(w * 0.9)} ry={r1(w * 0.45)} />
-          <polygon className="gx-inside" points={pts(inside.Lt, inside.Ft, inside.Rt, inside.Bt)} />
-        </>
-      )}
-      <g className="gx-lid" data-ox={hinge[0]} data-oy={hinge[1]}>
-        <polygon fill={c.left} points={pts(top.L, top.F, top.Ft, top.Lt)} />
-        <polygon fill={c.right} points={pts(top.F, top.R, top.Rt, top.Ft)} />
-        <polygon fill={r.left} points={band(top.L, top.F, lid, dl)} />
-        <polygon fill={r.right} points={band(top.F, top.R, lid, dl)} />
-        <polygon fill={c.top} points={pts(top.Lt, top.Ft, top.Rt, top.Bt)} />
-        <polygon fill={r.top} points={pts(T(0.5 - dl, 0), T(0.5 + dl, 0), T(0.5 + dl, 1), T(0.5 - dl, 1))} />
-        <polygon fill={r.top} points={pts(T(0, 0.5 - dl), T(1, 0.5 - dl), T(1, 0.5 + dl), T(0, 0.5 + dl))} />
-        <polygon fill={r.left} points={tail(-1)} />
-        <polygon fill={r.right} points={tail(1)} />
-        <path fill={r.top} d={loop(-1, 1)} />
-        <path fill={r.top} d={loop(1, 1)} />
-        <path className="gx-fold" fill={r.right} d={loop(-1, 0.55)} />
-        <path className="gx-fold" fill={r.right} d={loop(1, 0.55)} />
-        <ellipse fill={r.left} cx={r1(C[0])} cy={r1(C[1])} rx={r1(bw * 0.2)} ry={r1(bw * 0.15)} />
-      </g>
-    </g>
-  );
-}
-
-/** sparkles that burst out of the open box as its lid pops, and twinkle after */
-const SPARKS: readonly [number, number, number][] = [
-  [300, 150, 14],
-  [508, 128, 18],
-  [362, 70, 10],
-  [460, 52, 12],
-  [560, 210, 9],
-  [246, 236, 8],
-  [410, 14, 8],
+/** the chips around the box, as the Golden Ticket's stage pills: Leo's words, brightest first */
+const CHIPS = [
+  { word: 'Rewards', x: 16, y: 27 },
+  { word: 'Bonuses', x: 9.5, y: 68 },
+  { word: 'Prizes', x: 90.5, y: 72 },
 ];
 
 /** the RTX mark, 32.85 × 16.97, as in the favicon */
@@ -199,89 +57,161 @@ const MARK = [
   'M18.3516 7.87219V2.14624C18.3516 1.68975 18.4971 1.24515 18.7671 0.877032C19.1714 0.325716 19.8141 0 20.4978 0H21.2769C21.9602 0 22.6039 0.320107 23.0163 0.864875L32.4099 13.2747C32.6967 13.6537 32.852 14.116 32.852 14.5913V14.6596C32.852 15.1761 32.6575 15.6736 32.3072 16.053C31.9183 16.4744 31.371 16.714 30.7976 16.714H25.7926C25.125 16.714 24.4942 16.4083 24.0805 15.8845L18.821 9.22415C18.5169 8.83911 18.3516 8.36281 18.3516 7.87219Z',
 ];
 
-/** the flat RTX coin that rises out of the open box: white, an indigo ring, the mark in indigo */
-export function Coin({ x, y, r }: { x: number; y: number; r: number }) {
-  const k = (r * 1.12) / 32.85;
+/** the RTX coin that rises out of the open box: a lavender-silver face, a bevelled rim and the
+    mark in the RTX indigo, with a glow of its own */
+export function Coin({ x, y, r, uid }: { x: number; y: number; r: number; uid: string }) {
+  const k = (r * 1.04) / 32.85;
+  const id = (n: string) => `gx-${n}-${uid}`;
   return (
     <g className="gx-coin" data-ox={x} data-oy={y}>
-      <circle className="gx-coinFace" cx={x} cy={y} r={r} />
-      <circle className="gx-coinRing" cx={x} cy={y} r={r * 0.8} />
+      <defs>
+        <radialGradient id={id('cglow')}>
+          <stop offset="0" stopColor="#e4e4ff" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#c9caff" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={id('crim')} x1="0.2" y1="0" x2="0.8" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.45" stopColor="#b9bbf8" />
+          <stop offset="1" stopColor="#5658e6" />
+        </linearGradient>
+        <radialGradient id={id('cface')} cx="0.36" cy="0.28" r="0.85">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.5" stopColor="#ececff" />
+          <stop offset="1" stopColor="#b3b5f4" />
+        </radialGradient>
+      </defs>
+      <circle cx={x} cy={y} r={r * 2} fill={`url(#${id('cglow')})`} />
+      <circle cx={x} cy={r1(y + r * 0.1)} r={r} fill="#2a2aa6" />
+      <circle cx={x} cy={y} r={r} fill={`url(#${id('crim')})`} />
+      <circle cx={x} cy={y} r={r1(r * 0.84)} fill={`url(#${id('cface')})`} />
+      <circle className="gx-coinRing" cx={x} cy={y} r={r1(r * 0.72)} />
       <g transform={`translate(${r1(x - 16.43 * k)} ${r1(y - 8.49 * k)}) scale(${k.toFixed(4)})`}>
         {MARK.map((d) => (
           <path key={d.slice(0, 12)} className="gx-coinMark" d={d} />
         ))}
       </g>
+      <ellipse className="gx-coinShine" cx={r1(x - r * 0.3)} cy={r1(y - r * 0.42)} rx={r1(r * 0.36)} ry={r1(r * 0.14)} transform={`rotate(-28 ${r1(x - r * 0.3)} ${r1(y - r * 0.42)})`} />
     </g>
   );
 }
 
-/** the open box's sparkles, around a point (the big box's in the three-box board) */
-export function Sparks({ dx = 0, dy = 0 }: { dx?: number; dy?: number }) {
+/** the open box's sparkles */
+export function Sparks() {
   return (
     <g className="gx-sparks">
       {SPARKS.map(([x, y, s]) => (
-        <path key={`${x}-${y}`} className="gx-spark" data-ox={x + dx} data-oy={y + dy} d={star(x + dx, y + dy, s)} />
+        <path key={`${x}-${y}`} className="gx-spark" data-ox={x} data-oy={y} d={star(x, y, s)} />
       ))}
     </g>
   );
 }
 
-export function Gifts({ className = '' }: { className?: string }) {
-  // the popup and the slide each draw the boxes: their gradients need their own ids
-  const uid = useId().replace(/:/g, '');
+/** the light out of the box's mouth: a glow and nine tapered rays, every one fading to nothing */
+function Rays({ uid }: { uid: string }) {
+  const [mx, my] = MOUTH;
   return (
-    <svg className={`gx ${className}`} viewBox="0 0 800 520" aria-hidden="true" overflow="visible">
-      <Sparks />
-      {BOXES.map((b) => (
-        <Box key={b.id} {...b} uid={uid} />
-      ))}
-      <Coin x={400} y={66} r={36} />
-    </svg>
+    <g className="gx-rays" data-ox={mx} data-oy={my}>
+      <defs>
+        <radialGradient id={`gx-ray-${uid}`} gradientUnits="userSpaceOnUse" cx={mx} cy={my} r="360">
+          <stop offset="0" stopColor="#f1f1ff" stopOpacity="0.62" />
+          <stop offset="0.45" stopColor="#c9caff" stopOpacity="0.24" />
+          <stop offset="1" stopColor="#c9caff" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`gx-mouth-${uid}`} gradientUnits="userSpaceOnUse" cx={mx} cy={my - 30} r="190">
+          <stop offset="0" stopColor="#f4f4ff" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#c9caff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx={mx} cy={my - 30} rx="190" ry="160" fill={`url(#gx-mouth-${uid})`} />
+      {[-66, -48, -31, -15, 0, 15, 31, 48, 66].map((deg, i) => {
+        const len = i % 2 ? 250 : 340;
+        const a = ((deg - 90) * Math.PI) / 180;
+        const spread = i % 2 ? 0.05 : 0.075;
+        const p1: P = [mx + Math.cos(a - spread) * len, my + Math.sin(a - spread) * len];
+        const p2: P = [mx + Math.cos(a + spread) * len, my + Math.sin(a + spread) * len];
+        return <polygon key={deg} fill={`url(#gx-ray-${uid})`} points={pts([mx - 6, my], p1, p2, [mx + 6, my])} />;
+      })}
+    </g>
   );
+}
+
+/** the three chips, set round the box like the ticket's stage pills */
+export function Chips() {
+  return (
+    <div className="gx-chips">
+      {CHIPS.map(({ word, x, y }, i) => (
+        <span key={word} className="gx-chip" style={{ '--cx': `${x}%`, '--cy': `${y}%` } as CSSProperties}>
+          <span className="gx-pill" data-step={i}>
+            {i === 0 && (
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 1 9.3 6.7 15 8 9.3 9.3 8 15 6.7 9.3 1 8 6.7 6.7Z" />
+              </svg>
+            )}
+            {word}
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** The Mystery Box on its board: the halo, the light, the box (shut, open, lid), the coin, the
+    sparkles and the chips. `lead` loads its images first (the popup, which opens the page). */
+export function Gifts({ className = '', lead = false }: { className?: string; lead?: boolean }) {
+  // the popup and the slide each draw the box: their gradients need their own ids
+  const uid = useId().replace(/:/g, '');
+  const frame: CSSProperties = {
+    left: pct(BOX.left, 800),
+    top: pct(BOX.top, 520),
+    width: pct(BOX.width, 800),
+    height: pct(BOX.height, 520),
+  };
+  const img = (name: string, cls: string) => <img className={cls} src={art(name)} alt="" draggable={false} decoding="async" fetchPriority={lead ? 'high' : 'auto'} />;
+  return (
+    <div className={`gx ${className}`} aria-hidden="true">
+      <span className="gx-halo" />
+      <svg className="gx-back" viewBox="0 0 800 520" overflow="visible">
+        <defs>
+          <radialGradient id={`gx-floor-${uid}`}>
+            <stop offset="0" stopColor="#c9caff" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#7476ff" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse className="gx-floor" data-ox="400" data-oy="494" cx="400" cy="494" rx="230" ry="30" fill={`url(#gx-floor-${uid})`} />
+        <Rays uid={uid} />
+      </svg>
+      <div className="gx-box" style={frame}>
+        <span className="gx-aura" />
+        <div className="gx-squash">
+          {img('box-shut.webp', 'gx-shut')}
+          {img('box-open.webp', 'gx-open')}
+        </div>
+        {img('box-lid.webp', 'gx-lid')}
+        <span className="gx-flash" />
+      </div>
+      <svg className="gx-front" viewBox="0 0 800 520" overflow="visible">
+        <ellipse className="gx-ring" data-ox="400" data-oy="486" cx="400" cy="486" rx="150" ry="34" />
+        <Sparks />
+        <Coin x={COIN[0]} y={COIN[1]} r={38} uid={uid} />
+      </svg>
+      <Chips />
+    </div>
+  );
+}
+
+/** wait for the box and the sleigh to be decoded, but never longer than `ms`, so a slow line still
+    gets the show, only with the art arriving late */
+export function artReady(scope: Element, ms = 1600) {
+  const imgs = Array.from(scope.querySelectorAll<HTMLImageElement>('.gx img, img.xs-sleigh'));
+  return Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => undefined))), new Promise((r) => setTimeout(r, ms))]);
 }
 
 /**
- * The sleigh, a pale cut-out flying to the right: the runner with its curl, Santa with his hat
- * and the reins in his hand, a sack of boxes behind him, two reindeer at the gallop. Lines in the
- * night's own colour cut the details into it. On a 360 × 130 board.
+ * The sleigh: the classic red Santa and his four reindeer in their true colours, rendered (Weavy)
+ * and set galloping (Kling, 11 Dec), as a see-through looping WebP flying to the right.
  */
-export function Sleigh({ className = '' }: { className?: string }) {
-  const deer = (x: number, y: number, k: number) => (
-    <g transform={`translate(${x} ${y}) scale(${k})`}>
-      <path d="M12 38C12 31 20 28 32 29C42 30 50 30 54 26L60 15C62 12 66 11 69 13L76 18C78 20 77 22 74 22L67 21L62 33C60 40 54 45 44 46C32 47 18 46 12 38Z" />
-      <path className="xs-cut" d="M60 18L64 19" />
-      <path className="xs-line" d="M62 13C60 7 57 4 53 2M58 7L53 6M66 12C67 6 70 3 74 1M68 6L73 6" />
-      <path className="xs-leg" data-leg="front" d="M48 43L60 50L68 47M42 45L52 55L58 58" />
-      <path className="xs-leg" data-leg="back" d="M20 42L9 47L1 44M25 45L16 55L8 57" />
-      <path d="M13 34L4 29L10 36Z" />
-    </g>
-  );
-  return (
-    <svg className={`xs-sleigh ${className}`} viewBox="0 0 360 130" aria-hidden="true" overflow="visible">
-      {/* the reins and the harness */}
-      <path className="xs-rein" d="M118 50C150 56 176 66 214 66M214 66C240 64 262 54 296 52" />
-      {deer(184, 30, 1)}
-      {deer(266, 14, 1)}
-      {/* the sack, with boxes out of its neck */}
-      <path d="M26 62C20 44 28 26 46 24C60 23 70 36 66 60Z" />
-      <rect x="32" y="8" width="17" height="17" transform="rotate(-10 40 16)" />
-      <rect x="49" y="13" width="13" height="13" transform="rotate(12 55 19)" />
-      <path className="xs-cut" d="M40 8L41 25M32 16L49 15M55 13L54 26" />
-      {/* Santa: body, head, hat with its bobble thrown back, the arm with the reins */}
-      <path d="M66 70C64 54 70 40 84 38C98 37 104 48 104 60L102 72Z" />
-      <circle cx="96" cy="30" r="9.5" />
-      <path d="M86 27C86 16 96 11 106 18L105 25Z" />
-      <path d="M88 20C82 12 74 11 68 15L76 21Z" />
-      <circle cx="67" cy="15" r="4.6" />
-      <path className="xs-cut" d="M87 25.5H106M67 60H103M96 36C98 42 102 44 106 42M84 58V62" />
-      <path className="xs-arm" d="M92 48L110 44L118 49" />
-      <circle cx="119" cy="49" r="4" />
-      {/* the sleigh: a high back, a low front with a curl, struts to the runner */}
-      <path d="M14 92C8 74 8 58 16 46L36 50C40 66 58 72 96 72L138 68C150 67 156 76 150 86C146 94 134 96 118 96L24 96Z" />
-      <path className="xs-cut" d="M20 82H138" />
-      <path className="xs-line" d="M34 96V108M120 96V108M4 108H150C166 108 172 96 164 88C158 82 150 86 153 92" />
-    </svg>
-  );
+export function Sleigh({ className = '', lead = false }: { className?: string; lead?: boolean }) {
+  return <img className={`xs-sleigh ${className}`} src={art('sleigh.webp')} alt="" draggable={false} decoding="async" fetchPriority={lead ? 'high' : 'auto'} />;
 }
 
 /** a seeded scatter, so the snow falls the same on every load */

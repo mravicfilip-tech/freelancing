@@ -25,13 +25,13 @@ Task format
 
 ## In progress
 
-- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, building on claude/rtx-xmas-bonus 7858c4e, preview https://remittix-eocjcoloi-filip-mravic-s-projects.vercel.app/?xmas (v1) and ?xmas=2 (v2)
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 6867600, preview https://remittix-g143eopbl-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas ecd1108, preview https://remittix-dashboard-d5h1bo58q-filip-mravic-s-projects.vercel.app/dashboard?xmas
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
-  - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box
+  - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
   - [x] Hero Christmas slide, first while it runs, AMA second
   - [x] Switches on at 12:00 UTC 12 Dec, off at the new year, `?xmas` before then
-  - [ ] Filip picks v1 or v2
-  - [ ] Dashboard Christmas card in the promo slider
+  - [x] Filip picks v1 or v2, v2 rejected so v1 stays
+  - [x] Dashboard Christmas card in the promo slider, freelancing claude/rtx-dash-xmas ecd1108
   - [ ] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 

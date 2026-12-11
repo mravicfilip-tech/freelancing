@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 6867600, preview https://remittix-g143eopbl-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas ecd1108, preview https://remittix-dashboard-d5h1bo58q-filip-mravic-s-projects.vercel.app/dashboard?xmas
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 2de81b5, preview https://remittix-cs5bjxjj0-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas a24f39e, preview https://remittix-dashboard-mgamfrcxp-filip-mravic-s-projects.vercel.app/dashboard?xmas
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
   - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
   - [x] Hero Christmas slide, first while it runs, AMA second
@@ -37,9 +37,9 @@ Task format
   - [x] Weavy box render, shut, open and the lid, cut apart in code
   - [x] Santa gallop pipeline proven, Weavy still to a Kling clip to a see-through WebP loop
   - [x] Santa board, 6 variants of the Golden Ticket robot as Santa, Filip picks a number
-  - [ ] Render pick 3 riding the sleigh, against the ticket creative
-  - [ ] Gallop loop of the picked Santa
-  - [ ] Popup, hero slide and dashboard card on the new art
+  - [x] Render pick 3 riding the sleigh, against the ticket creative
+  - [x] Gallop loop of the picked Santa
+  - [x] Popup, hero slide and dashboard card on the new art
   - [ ] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 

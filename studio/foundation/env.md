@@ -53,3 +53,5 @@ so the lesson outlives the context window.
 ```
 
 - In Auto mode the safety check can block `deploy.mjs --prod`, even after a ship line. Do not work round it. Ask Filip to switch the mode dropdown to Accept edits and approve the deploy when it asks. Cost a retry on 8 Dec.
+
+- `deploy.mjs` can print "vercel deploy failed" after "Aliasing…" while the deployment is READY. Check it once through the API (`/v13/deployments/<url>`) before redeploying. Seen 11 Dec on three deploys at once.

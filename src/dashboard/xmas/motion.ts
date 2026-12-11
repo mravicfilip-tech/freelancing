@@ -12,9 +12,9 @@ import { BOX, MOUTH, SACK } from './GiftScene';
  *    and lands in a glow with one soft squash.
  * 3. It swells twice, then bursts: a white flash at the mouth, the lid sails off and hangs in the
  *    light, rays pour out, a ring runs across the floor, confetti flies, the RTX coin rises,
- *    sparkles and the pills come out.
+ *    sparkles, and the pills slide out from the box's side one under another.
  * 4. While it waits Santa tips his fedora (a keyed Kling loop that takes over from his still once it
- *    has decoded), the light breathes and the pills move together.
+ *    has decoded), the light breathes and a sheen passes down the pills now and then.
  *
  * Every move is one eased stroke: no elastic wobble and no shake, so nothing jitters.
  */
@@ -37,14 +37,6 @@ const origin = (el: Element) => `${el.getAttribute('data-ox')} ${el.getAttribute
 
 /** the lid at rest: off the box, up and to the right, tipped, hanging in the light */
 const LID_REST = { xPercent: 56, yPercent: -24, rotation: 18, scale: 0.8 };
-
-/** how the pills come out and wait, for the review build: `?pills=1`, `2` or `3`, 1 by default.
-    1 out of the light, 2 a cascade with a sheen, 3 lifted by the light with a pulse. */
-export const PILLS: 1 | 2 | 3 = (() => {
-  if (typeof location === 'undefined') return 1;
-  const v = new URLSearchParams(location.search).get('pills');
-  return v === '2' ? 2 : v === '3' ? 3 : 1;
-})();
 
 /** Santa shows his still, the first frame of his fedora-tip loop */
 function santaStill(img: HTMLImageElement) {
@@ -84,7 +76,7 @@ export function ajar(gsap: Gsap, scope: Element) {
 }
 
 /** what the open box does while it waits: Santa tips his fedora and sways, the light breathes, the
-    lid hangs, sparkles twinkle, the coin bobs, the pills move together, the stars twinkle */
+    lid hangs, sparkles twinkle, the coin bobs, a sheen passes down the pills, the stars twinkle */
 export function idle(gsap: Gsap, scope: Element, delay = 0) {
   const santa = scope.querySelector<HTMLImageElement>('.gx-santa');
   if (santa) {
@@ -226,63 +218,27 @@ function openBox(gsap: Gsap, tl: Timeline, scope: Element, pop: number) {
     gsap.set(s, { svgOrigin: origin(s) });
     tl.fromTo(s, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.8)' }, pop + 0.14 + i * 0.05);
   });
-  pillsOut(gsap, tl, scope, pop);
+  pillsOut(tl, scope, pop);
 }
 
-/** the pills come out of the burst at `pop`, in the review build's orchestration (`PILLS`) */
-function pillsOut(gsap: Gsap, tl: Timeline, scope: Element, pop: number) {
-  const chips = Array.from(scope.querySelectorAll<HTMLElement>('.gx-chip'));
+/** the pills come out of the burst at `pop`: they slide out from the box's side one under another,
+    top first, and settle */
+function pillsOut(tl: Timeline, scope: Element, pop: number) {
   const board = scope.querySelector<HTMLElement>('.gx');
   const px = (board?.clientWidth ?? 800) / 800;
-  if (PILLS === 1) {
-    // out of the light: each is thrown from the box's mouth on a short arc to its place, the lowest
-    // first, so no arc crosses a pill that has landed
-    chips.slice().reverse().forEach((c, i) => {
-      const end: Pt = [c.offsetLeft / px, c.offsetTop / px];
-      const arc: Arc = { from: MOUTH, via: [(MOUTH[0] + end[0]) / 2 + 20, Math.min(MOUTH[1], end[1]) - 120], to: end };
-      const p = { t: 0 };
-      const place = () => {
-        const a = arcAt(arc, p.t);
-        gsap.set(c, { x: (a.x - end[0]) * px, y: (a.y - end[1]) * px });
-      };
-      const at = pop + 0.3 + i * 0.14;
-      tl.fromTo(p, { t: 0 }, { t: 1, duration: 0.85, ease: 'power3.out', onUpdate: place, onStart: place, immediateRender: false }, at);
-      tl.fromTo(c, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', immediateRender: false }, at);
-    });
-  } else if (PILLS === 2) {
-    // a cascade: they slide out from the box's side one under another, top first
-    chips.forEach((c, i) => {
-      tl.fromTo(c, { opacity: 0, x: -40 * px, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: 'expo.out', immediateRender: false }, pop + 0.42 + i * 0.11);
-    });
-  } else {
-    // lifted by the light: they rise out of the floor glow, the lowest first
-    chips
-      .slice()
-      .reverse()
-      .forEach((c, i) => {
-        tl.fromTo(c, { opacity: 0, y: 46 * px, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'expo.out', immediateRender: false }, pop + 0.2 + i * 0.13);
-      });
-  }
+  scope.querySelectorAll('.gx-chip').forEach((c, i) => {
+    tl.fromTo(c, { opacity: 0, x: -40 * px, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: 'expo.out', immediateRender: false }, pop + 0.42 + i * 0.11);
+  });
 }
 
-/** how the pills wait (`PILLS`): 1 one slow wave down the stack, 2 still with a sheen passing down
-    them now and then, 3 a pulse running down them now and then */
+/** how the pills wait: still, while a band of light passes down them, one after another, every few
+    seconds */
 function pillsWait(gsap: Gsap, scope: Element, delay: number) {
-  const pills = Array.from(scope.querySelectorAll<HTMLElement>('.gx-pill'));
-  if (PILLS === 1) {
-    pills.forEach((p, i) => gsap.to(p, { yPercent: -12, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: delay + i * 0.3 }));
-  } else if (PILLS === 2) {
-    const sheens = scope.querySelectorAll('.gx-sheen');
-    gsap.set(sheens, { xPercent: -120, opacity: 1 });
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 3.4, delay: delay + 0.4 });
-    sheens.forEach((sh, i) => tl.fromTo(sh, { xPercent: -120 }, { xPercent: 120, duration: 0.9, ease: 'power2.inOut' }, i * 0.22));
-  } else {
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 2.4, delay: delay + 0.4 });
-    pills.forEach((p, i) => {
-      tl.to(p, { scale: 1.06, duration: 0.28, ease: 'power2.out' }, i * 0.16);
-      tl.to(p, { scale: 1, duration: 0.55, ease: 'sine.inOut' }, i * 0.16 + 0.28);
-    });
-  }
+  const sheens = scope.querySelectorAll('.gx-sheen');
+  if (!sheens.length) return;
+  gsap.set(sheens, { xPercent: -120, opacity: 1 });
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 3.4, delay: delay + 0.4 });
+  sheens.forEach((sh, i) => tl.fromTo(sh, { xPercent: -120 }, { xPercent: 120, duration: 0.9, ease: 'power2.inOut' }, i * 0.22));
 }
 
 /** the confetti: white, the RTX lavenders and indigo, silver, and a little of the sack's gold and

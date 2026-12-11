@@ -11,7 +11,7 @@ export const XMAS = {
   start: Date.UTC(2026, 11, 12, 12, 0, 0),
   end: Date.UTC(2027, 0, 1, 0, 0, 0),
   badge: 'Christmas Bonus',
-  title: 'Christmas Mystery Box',
+  title: '12 Days of Remittix',
   copy: 'Buy $RTX and get a Remittix Mystery Box as a gift, with exclusive RTX rewards, bonuses and prizes inside.',
   cta: 'Buy $RTX',
 };

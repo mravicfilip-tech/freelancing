@@ -40,6 +40,7 @@ Task format
   - [x] Render pick 3 riding the sleigh, against the ticket creative
   - [x] Gallop loop of the picked Santa
   - [x] Popup, hero slide and dashboard card on the new art
+  - [ ] Santa 3 with 4's fedora standing, no sleigh, sleigh code out of both branches (Filip 13:07)
   - [ ] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 

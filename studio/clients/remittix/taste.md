@@ -8,10 +8,14 @@ file passes 8,000 characters.
 Entry format.
 
 ```
-- **2026-12-10 12:00, RTX Developer AMA popup, the player as an event card.** ACCEPTED in words, built b519e37, on the dashboard f574a77. Said: "Do it", then "Do for dashboard too". Why: Filip wants the AMA popup as rich as the Earn card, with only real facts. Carry forward: the AMA player shows a live countdown, the date, UTC and local time and a reminder chip in the Earn chip style; no invented questions, counts, names or faces.
-- **2026-12-09 18:10, Lead Developer Voice AMA popup, On Air retitled with Add to calendar.** ACCEPTED in words, built e8d2959. Said: "/harden and execute immediately". Why: the client already picked On Air for the last AMA, and a voice AMA reads as a player (inferred). Carry forward: a live session popup reuses LaunchIntro and On Air with facts only from launch/ama.ts, no placeholder questions or portraits, and it switches itself off at the start time.
 - **YYYY-MM-DD HH:MM, <thing>, <what happened>.** ACCEPTED | REJECTED. Said: "<Filip's words, under 20 words>". Why: <the reason>. Carry forward: <the rule a builder follows next time>.
 ```
+
+- **2026-12-11 12:40, Christmas Bonus popup, the gift scene's ground and light.** REJECTED. Said: "idk what is this but this isnt good", then "rework this". Why: the snow drift (`.gx-drift`, a pale band with a top line under the boxes) read as a shelf, and the light rays were flat 16% white wedges cut off square, so their ends read as strips of card. Carry forward: no ground band under an object on the night popups, it stands on its own contact shadow. Light never has a visible end, each ray or glow fades to 0 opacity before it stops.
+
+- **2026-12-10 12:00, RTX Developer AMA popup, the player as an event card.** ACCEPTED in words, built b519e37, on the dashboard f574a77. Said: "Do it", then "Do for dashboard too". Why: Filip wants the AMA popup as rich as the Earn card, with only real facts. Carry forward: the AMA player shows a live countdown, the date, UTC and local time and a reminder chip in the Earn chip style; no invented questions, counts, names or faces.
+
+- **2026-12-09 18:10, Lead Developer Voice AMA popup, On Air retitled with Add to calendar.** ACCEPTED in words, built e8d2959. Said: "/harden and execute immediately". Why: the client already picked On Air for the last AMA, and a voice AMA reads as a player (inferred). Carry forward: a live session popup reuses LaunchIntro and On Air with facts only from launch/ama.ts, no placeholder questions or portraits, and it switches itself off at the start time.
 
 - **2026-12-08 16:05, RTX Wallet download, the Download coming soon pill.** REJECTED. Said: "dont make coming soon let it dl". Why: Filip wants the button live with the APK the site holds, even the cut off copy. Carry forward: /wallet and its popup keep Download for Android as a live download, never a coming soon state; a bad file gets replaced, not hidden.
 

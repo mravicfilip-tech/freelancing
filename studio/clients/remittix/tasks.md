@@ -25,6 +25,16 @@ Task format
 
 ## In progress
 
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, building on claude/rtx-xmas-bonus 7858c4e, preview https://remittix-eocjcoloi-filip-mravic-s-projects.vercel.app/?xmas (v1) and ?xmas=2 (v2)
+  - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
+  - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box
+  - [x] Hero Christmas slide, first while it runs, AMA second
+  - [x] Switches on at 12:00 UTC 12 Dec, off at the new year, `?xmas` before then
+  - [ ] Filip picks v1 or v2
+  - [ ] Dashboard Christmas card in the promo slider
+  - [ ] Review, then live on Filip's go-live line
+  - [ ] Bonus terms from Leo (minimum buy, which box, end date)
+
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9
   - [ ] Get the full APK, the chat upload stopped at 25.0 MiB and the file does not open
   - [x] Kickoff answers from Filip

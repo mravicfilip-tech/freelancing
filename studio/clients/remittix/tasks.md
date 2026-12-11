@@ -33,7 +33,12 @@ Task format
   - [x] Filip picks v1 or v2, v2 rejected so v1 stays
   - [x] Dashboard Christmas card in the promo slider, freelancing claude/rtx-dash-xmas ecd1108
   - [ ] Buff it to the Golden Ticket's pop level, no clip art, Weave renders allowed (Filip 11:45 UTC)
-  - [ ] Filip says yes to the worded direction
+  - [x] Filip says yes to the worded direction
+  - [x] Weavy box render, shut, open and the lid, cut apart in code
+  - [x] Santa gallop pipeline proven, Weavy still to a Kling clip to a see-through WebP loop
+  - [ ] Santa board, 6 variants of the Golden Ticket robot as Santa, Filip picks a number
+  - [ ] Gallop loop of the picked Santa
+  - [ ] Popup, hero slide and dashboard card on the new art
   - [ ] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 

@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website standing Santa on claude/rtx-xmas-bonus 4c9e9ed, preview https://remittix-2a9vdu3yx-filip-mravic-s-projects.vercel.app/?xmas, website sleigh on claude/rtx-xmas-sleigh 11b167f, preview https://remittix-4sql47dvf-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas cfed68b, preview https://remittix-dashboard-qwc2til9j-filip-mravic-s-projects.vercel.app/dashboard?xmas
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 3038dd5 with both versions, standing Santa by default and the sleigh on ?xmas=sleigh, preview https://remittix-ptjsdolv3-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas cfed68b, preview https://remittix-dashboard-qwc2til9j-filip-mravic-s-projects.vercel.app/dashboard?xmas
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
   - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
   - [x] Hero Christmas slide, first while it runs, AMA second
@@ -50,7 +50,11 @@ Task format
   - [x] Sleigh version, ray tips fade and the sleigh 1.6 times bigger in the popup, 1.46 in the slide, website claude/rtx-xmas-sleigh 55fae04 (Filip 15:04)
   - [x] Light version of the hero slide, a white window as the AMA slide's, on the standing and the sleigh builds (Filip 15:16)
   - [ ] Popup to hero animation on all 3, ask Filip which 3, the flight on X already exists on both builds (Filip 15:18)
-  - [ ] Ask Filip whether Leo sees both Santa versions or which one goes live
+  - [x] Ask Filip whether Leo sees both Santa versions or which one goes live, both live, standing the default, the sleigh on ?xmas=sleigh, live only and no client repos yet (Filip 15:40)
+  - [x] Both versions on one build, each its own chunk so their styles never meet, shots match 4c9e9ed and 11b167f to the pixel, website 3038dd5
+  - [x] Snow kept behind the popup's Buy button in both versions (Filip 15:52)
+  - [ ] Popup Buy $RTX goes to #presale, which no element on the page has, same on live main, Filip to decide
+  - [ ] /uireview round 1 on 3038dd5, then the card
   - [ ] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 

@@ -1,0 +1,11 @@
+{
+  "name": "Close the Christmas popup and find it again in the hero",
+  "job": "A visitor closes the Christmas Bonus popup, the box flies into the hero's first slide, and its button still goes to buy",
+  "start": "/?xmas",
+  "maxClicks": 2,
+  "steps": [
+    { "click": "Close and see the Christmas Bonus" },
+    { "expect": "With Every Buy." },
+    { "expect": "Buy $RTX" }
+  ]
+}

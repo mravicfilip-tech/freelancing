@@ -1,0 +1,10 @@
+{
+  "name": "Buy from the Christmas popup",
+  "job": "A visitor presses the Christmas popup's Buy $RTX and reaches the presale to buy",
+  "start": "/?xmas",
+  "maxClicks": 2,
+  "steps": [
+    { "click": "Buy $RTX" },
+    { "expect": "Buy Now Before Price Rise" }
+  ]
+}

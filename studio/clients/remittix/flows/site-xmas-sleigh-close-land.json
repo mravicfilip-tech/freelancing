@@ -1,0 +1,11 @@
+{
+  "name": "Close the sleigh version of the Christmas popup and find it in the hero",
+  "job": "A visitor on the sleigh link closes the Christmas Bonus popup and lands on the hero's Christmas slide with its buy button",
+  "start": "/?xmas=sleigh",
+  "maxClicks": 2,
+  "steps": [
+    { "click": "Close and see the Christmas Bonus" },
+    { "expect": "With Every Buy." },
+    { "expect": "Buy $RTX" }
+  ]
+}

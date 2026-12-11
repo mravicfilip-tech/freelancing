@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 2de81b5, preview https://remittix-cs5bjxjj0-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas a24f39e, preview https://remittix-dashboard-mgamfrcxp-filip-mravic-s-projects.vercel.app/dashboard?xmas
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 0be1252, preview https://remittix-2r7v2h3rr-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas 67be5b8, preview https://remittix-dashboard-o05usyfqq-filip-mravic-s-projects.vercel.app/dashboard?xmas
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
   - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
   - [x] Hero Christmas slide, first while it runs, AMA second
@@ -40,7 +40,7 @@ Task format
   - [x] Render pick 3 riding the sleigh, against the ticket creative
   - [x] Gallop loop of the picked Santa
   - [x] Popup, hero slide and dashboard card on the new art
-  - [ ] Santa 3 with 4's fedora standing, no sleigh, sleigh code out of both branches (Filip 13:07)
+  - [x] Santa 3 with 4's fedora standing, no sleigh, sleigh code out of both branches (Filip 13:07)
   - [ ] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 

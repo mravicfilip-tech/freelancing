@@ -9,7 +9,7 @@ import './GiftScene.css';
  * open box exactly.
  *
  * Drawn around it here, at the Golden Ticket's finish: the halo behind it, the light that pours out
- * (rays that fade to nothing, so none has an end you can see), the floor glow it lands in, the
+ * (rays that each fade to nothing along their length, so none has an end you can see), the floor glow it lands in, the
  * sparkles, the RTX coin with the real mark, and three chips in Leo's words. Every part the motion
  * moves has a class; the SVG parts carry their own origin in `data-ox` / `data-oy`, in board
  * units. Drawn at rest, shut: the timelines in motion.ts start from there.
@@ -112,31 +112,52 @@ export function Sparks() {
   );
 }
 
-/** the light out of the box's mouth: a glow and nine tapered rays, every one fading to nothing */
+/** the light along a ray, `d` board units from the mouth: near white and brightest at the mouth,
+    lavender and faint by 162, nothing by 360 */
+const lightAt = (d: number) => (d < 162 ? 0.62 - (0.38 * d) / 162 : Math.max(0, 0.24 * (1 - (d - 162) / 198)));
+/** and every ray fades to nothing at its own tip, over the last 45% of it, so no ray ends in an edge */
+const tipFade = (f: number) => (f < 0.55 ? 1 : 0.5 + 0.5 * Math.cos((Math.PI * (f - 0.55)) / 0.45));
+const RAY_STOPS = [0, 0.15, 0.3, 0.45, 0.55, 0.65, 0.75, 0.85, 0.93, 1];
+const mix = (a: P, k: number) => a[0] + (a[1] - a[0]) * k;
+/** #f1f1ff at the mouth turning #c9caff by 162 */
+const rayColour = (d: number) => {
+  const k = Math.min(1, d / 162);
+  const c = [mix([241, 201], k), mix([241, 202], k), 255].map((n) => Math.round(n).toString(16).padStart(2, '0'));
+  return `#${c.join('')}`;
+};
+
+/** the light out of the box's mouth: a glow and nine tapered rays, each fading to nothing along
+    its own length */
 function Rays({ uid }: { uid: string }) {
   const [mx, my] = MOUTH;
+  const rays = [-66, -48, -31, -15, 0, 15, 31, 48, 66].map((deg, i) => {
+    const len = i % 2 ? 250 : 340;
+    const a = ((deg - 90) * Math.PI) / 180;
+    const spread = i % 2 ? 0.05 : 0.075;
+    const p1: P = [mx + Math.cos(a - spread) * len, my + Math.sin(a - spread) * len];
+    const p2: P = [mx + Math.cos(a + spread) * len, my + Math.sin(a + spread) * len];
+    const tip: P = [mx + Math.cos(a) * len, my + Math.sin(a) * len];
+    return { deg, len, p1, p2, tip, id: `gx-ray-${uid}-${i}` };
+  });
   return (
     <g className="gx-rays" data-ox={mx} data-oy={my}>
       <defs>
-        <radialGradient id={`gx-ray-${uid}`} gradientUnits="userSpaceOnUse" cx={mx} cy={my} r="360">
-          <stop offset="0" stopColor="#f1f1ff" stopOpacity="0.62" />
-          <stop offset="0.45" stopColor="#c9caff" stopOpacity="0.24" />
-          <stop offset="1" stopColor="#c9caff" stopOpacity="0" />
-        </radialGradient>
+        {rays.map(({ id, len, tip }) => (
+          <linearGradient key={id} id={id} gradientUnits="userSpaceOnUse" x1={mx} y1={my} x2={r1(tip[0])} y2={r1(tip[1])}>
+            {RAY_STOPS.map((f) => (
+              <stop key={f} offset={f} stopColor={rayColour(f * len)} stopOpacity={(lightAt(f * len) * tipFade(f)).toFixed(3)} />
+            ))}
+          </linearGradient>
+        ))}
         <radialGradient id={`gx-mouth-${uid}`} gradientUnits="userSpaceOnUse" cx={mx} cy={my - 30} r="190">
           <stop offset="0" stopColor="#f4f4ff" stopOpacity="0.7" />
           <stop offset="1" stopColor="#c9caff" stopOpacity="0" />
         </radialGradient>
       </defs>
       <ellipse cx={mx} cy={my - 30} rx="190" ry="160" fill={`url(#gx-mouth-${uid})`} />
-      {[-66, -48, -31, -15, 0, 15, 31, 48, 66].map((deg, i) => {
-        const len = i % 2 ? 250 : 340;
-        const a = ((deg - 90) * Math.PI) / 180;
-        const spread = i % 2 ? 0.05 : 0.075;
-        const p1: P = [mx + Math.cos(a - spread) * len, my + Math.sin(a - spread) * len];
-        const p2: P = [mx + Math.cos(a + spread) * len, my + Math.sin(a + spread) * len];
-        return <polygon key={deg} fill={`url(#gx-ray-${uid})`} points={pts([mx - 6, my], p1, p2, [mx + 6, my])} />;
-      })}
+      {rays.map(({ deg, id, p1, p2 }) => (
+        <polygon key={deg} fill={`url(#${id})`} points={pts([mx - 6, my], p1, p2, [mx + 6, my])} />
+      ))}
     </g>
   );
 }

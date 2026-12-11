@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 3038dd5 with both versions, standing Santa by default and the sleigh on ?xmas=sleigh, preview https://remittix-ptjsdolv3-filip-mravic-s-projects.vercel.app/?xmas, dashboard on freelancing claude/rtx-dash-xmas cfed68b, preview https://remittix-dashboard-qwc2til9j-filip-mravic-s-projects.vercel.app/dashboard?xmas
+- remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6, website on claude/rtx-xmas-bonus 3038dd5 with both versions, standing Santa by default and the sleigh on ?xmas=sleigh, live https://remittix-gamma.vercel.app from 3038dd5, website main 3038dd5, dashboard live https://remittix-dashboard-ivory.vercel.app/dashboard from cfed68b, no client repos yet
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
   - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
   - [x] Hero Christmas slide, first while it runs, AMA second
@@ -54,8 +54,9 @@ Task format
   - [x] Both versions on one build, each its own chunk so their styles never meet, shots match 4c9e9ed and 11b167f to the pixel, website 3038dd5
   - [x] Snow kept behind the popup's Buy button in both versions (Filip 15:52)
   - [ ] Popup Buy $RTX goes to #presale, which no element on the page has, same on live main, Filip to decide
-  - [ ] /uireview round 1 on 3038dd5, then the card
-  - [ ] Review, then live on Filip's go-live line
+  - [x] /uireview round 1 on 3038dd5, 0 sev 1, F1 the #presale gap, F2 phone pills at 12.5 to 13.5px, F3 a baselint false alarm
+  - [x] Go live line from Filip, "push live", then website main, remittix-gamma and remittix-dashboard-ivory, live only
+  - [x] Review, then live on Filip's go-live line
   - [ ] Bonus terms from Leo (minimum buy, which box, end date)
 
 - remittix-1 RTX Wallet download banner and page on the website. Slide and /wallet at remittix-website 40dac87 on claude/rtx-wallet-download, merged onto the Token Launch line in 48f6e03, live https://remittix-gamma.vercel.app/wallet from 7ac9dd9

@@ -4,7 +4,40 @@
   "client": "remittix",
   "trigger": "auto",
   "openedAt": "2026-12-11T15:29:05.247Z",
-  "rounds": [],
-  "findings": [],
-  "cards": []
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "3babdbed718f02bc7ab8fa8f436f40b3d9c486df",
+      "at": "2026-12-11T15:40:49.809Z",
+      "score": 8.5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 2,
+      "where": "xmas/content.ts:19, popup and slide Buy $RTX, /?xmas and /?xmas=sleigh at 1920, 1440, 390",
+      "what": "Buy $RTX links to #presale and no element has id presale, so the popup closes and the page stays at the top. Pre-existing on live main, the nav and hero buttons share it.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 3,
+      "where": "/?xmas @390, xmas/GiftScene.css:173-194",
+      "what": "At 390 the Rewards, Bonuses and Prizes pills render at 12.5px and 13.5px, off the 12/14/16 scale, the Prizes pill about 5px above Buy $RTX (unverified).",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 3,
+      "where": "xmas/GiftScene.css:167, xmas/sleigh/GiftScene.css:146",
+      "what": "baselint flags .gx-pill svg at 0.62em as a sub-24 target, but it is an icon in a non-interactive pill, not a target.",
+      "status": "open",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-11T15:40:49.837Z"
 }

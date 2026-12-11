@@ -18,8 +18,8 @@ function Tick() {
  * The Christmas Bonus card: the AMA card's shape, with the website popup's night on its stage. On
  * the left, what it is, three ticked points and the way to buy; on the right the moon, the stars
  * and the snow, Robot Santa and the Mystery Box: Santa rises, throws the box out of his sack, and it
- * lands and bursts open. It plays the first time the card comes into view. With reduced motion it is
- * simply there, open.
+ * lands and bursts open in confetti; then Santa tips his fedora while it waits. It plays the first
+ * time the card comes into view. With reduced motion it is simply there, open.
  */
 export function XmasCard({ active = true, nav }: { active?: boolean; nav?: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -43,16 +43,18 @@ export function XmasCard({ active = true, nav }: { active?: boolean; nav?: React
               unhold();
               return;
             }
-            const tl = gsap.timeline();
+            // started two frames after the card is first shown, so its first paint lands before the motion
+            const tl = gsap.timeline({ paused: true });
             tl.from('.xmas__moon', { scale: 0.96, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0);
             tl.add(sceneIn(gsap, el), 0.2);
             tl.from('.launch__info > :not(.gold__ticks)', { y: 12, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07 }, 0);
             tl.from('.gold__ticks li', { x: -10, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.12 }, 1.2);
             tl.from('.gold__tick', { scale: 0.4, duration: 0.5, ease: 'back.out(2.4)', stagger: 0.12, transformOrigin: '50% 50%' }, 1.2);
             tl.from('.xmas__buy', { scale: 0.9, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, 1.6);
-            idle(gsap, el, 3.6);
-            gsap.to('.xmas__float', { y: -5, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 3.6 });
+            idle(gsap, el, 4.1);
+            gsap.to('.xmas__float', { y: -5, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 4.1 });
             unhold();
+            requestAnimationFrame(() => requestAnimationFrame(() => tl.play()));
           }, el);
         },
         unhold,

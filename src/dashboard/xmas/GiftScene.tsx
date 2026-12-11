@@ -29,13 +29,13 @@ export const BOX = { left: 229, top: 100, width: 342, height: 400 } as const;
 export const MOUTH: P = [400, 222];
 /** where the coin rests, above the mouth */
 const COIN: P = [400, 66];
-/** Robot Santa's frame on the board (the cut-out is 1367 × 2092), left of the box, his sack just
-    behind its left edge, his knees at the floor */
-export const SANTA = { left: -110, top: -20, width: 353, height: 540 } as const;
+/** Robot Santa's frame on the board (the cut-out is 720 × 1096, the first frame of his fedora-tip
+    clip), left of the box, his sack just behind its left edge, his knees at the floor */
+export const SANTA = { left: -112.7, top: -21.2, width: 356.1, height: 541.9 } as const;
 /** the gifts at the mouth of his sack, where the box is thrown from */
 export const SACK: P = [174, 115];
 
-const art = (name: string) => `${import.meta.env.BASE_URL}xmas/${name}`;
+export const art = (name: string) => `${import.meta.env.BASE_URL}xmas/${name}`;
 const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`;
 
 /** sparkles that burst out of the open box as its lid flies, and twinkle after */
@@ -154,6 +154,7 @@ export function Chips() {
               </svg>
             )}
             {word}
+            <i className="gx-sheen" />
           </span>
         </span>
       ))}
@@ -192,7 +193,18 @@ export function Gifts({ className = '', lead = false }: { className?: string; le
         <ellipse className="gx-floor" data-ox="400" data-oy="494" cx="400" cy="494" rx="230" ry="30" fill={`url(#gx-floor-${uid})`} />
         <Rays uid={uid} />
       </svg>
-      <img className="gx-santa" style={santa} src={art('santa.webp')} alt="" draggable={false} decoding="async" fetchPriority={lead ? 'high' : 'auto'} />
+      <img
+        className="gx-santa"
+        style={santa}
+        src={art('santa.webp')}
+        data-still={art('santa.webp')}
+        data-loop={art('santa-tip.webp')}
+        data-loop-small={art('santa-tip-s.webp')}
+        alt=""
+        draggable={false}
+        decoding="async"
+        fetchPriority={lead ? 'high' : 'auto'}
+      />
       <div className="gx-box" style={frame}>
         <span className="gx-aura" />
         <div className="gx-squash">
@@ -208,6 +220,7 @@ export function Gifts({ className = '', lead = false }: { className?: string; le
         <Coin x={COIN[0]} y={COIN[1]} r={38} uid={uid} />
       </svg>
       <Chips />
+      <canvas className="gx-confetti" />
     </div>
   );
 }

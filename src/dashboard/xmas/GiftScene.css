@@ -1,0 +1,170 @@
+/* The Christmas Bonus's art (GiftScene.tsx): the gift boxes, the sleigh and the snow. Ink lines on
+   flat faces, the RTX indigo on the big box, no gradients in the art. */
+.gx {
+  --gx-line: #0b0d24;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.gx polygon,
+.gx path,
+.gx ellipse {
+  stroke: var(--gx-line);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.gx .gx-shadow {
+  fill: rgb(3 4 16 / 42%);
+  stroke: none;
+}
+.gx .gx-fold {
+  stroke: none;
+}
+.gx-mark {
+  font-family: var(--d-display, 'Onest Variable', sans-serif);
+  font-weight: 800;
+  text-anchor: middle;
+}
+/* the light inside the open box, and what comes out of it */
+.gx .gx-inside {
+  fill: #e9e9ff;
+}
+.gx .gx-rays polygon,
+.gx .gx-rays ellipse {
+  stroke: none;
+}
+.gx .gx-spark {
+  fill: #fff;
+  stroke: none;
+}
+
+/* ------------------------------------------------------------------ the sleigh */
+.xs-sleigh {
+  display: block;
+  overflow: visible;
+  fill: #dfe0ff;
+}
+.xs-sleigh .xs-line,
+.xs-sleigh .xs-leg,
+.xs-sleigh .xs-arm,
+.xs-sleigh .xs-rein,
+.xs-sleigh .xs-cut {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.xs-sleigh .xs-line {
+  stroke: #dfe0ff;
+  stroke-width: 3;
+}
+.xs-sleigh .xs-leg {
+  stroke: #dfe0ff;
+  stroke-width: 3.6;
+}
+.xs-sleigh .xs-arm {
+  stroke: #dfe0ff;
+  stroke-width: 6;
+}
+.xs-sleigh .xs-rein {
+  stroke: rgb(223 224 255 / 70%);
+  stroke-width: 1.4;
+}
+/* cuts in the night's own colour, so the details read inside the cut-out */
+.xs-sleigh .xs-cut {
+  stroke: var(--xs-night, #0c0f2b);
+  stroke-width: 2;
+}
+
+/* ------------------------------------------------------------------- the snow */
+.xsnow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xsnow i {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: var(--z);
+  height: 100%;
+  animation: xsnow-fall var(--t) linear var(--d) infinite;
+}
+.xsnow i::before {
+  content: '';
+  display: block;
+  width: var(--z);
+  height: var(--z);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o);
+}
+@keyframes xsnow-fall {
+  from {
+    transform: translate(0, -4%);
+  }
+  to {
+    transform: translate(var(--dx), 104%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xsnow i {
+    animation: none;
+    transform: translateY(var(--y));
+  }
+}
+
+/* the open box's parts start hidden; the motion brings them out (motion.ts) */
+.gx .gx-inside,
+.gx .gx-rays,
+.gx .gx-spark,
+.gx .gx-coin {
+  opacity: 0;
+}
+.gx .gx-puff circle {
+  fill: #fff;
+  stroke: none;
+  opacity: 0;
+}
+.gx .gx-coinFace {
+  fill: #fff;
+}
+.gx .gx-coinRing {
+  fill: none;
+  stroke: #4b4bf7;
+  stroke-width: 1.6;
+}
+.gx .gx-coinMark {
+  fill: #4b4bf7;
+  stroke: none;
+}
+
+/* ------------------------------------------------------------------- the stars */
+.xsky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.xsky i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--z);
+  height: var(--z);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o);
+}
+/* a four-point glint, cut from a square */
+.xsky i[data-glint] {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+.gx .gx-ring {
+  fill: none;
+  stroke: #dcdcff;
+  stroke-width: 2;
+  opacity: 0;
+}

@@ -1,10 +1,19 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AMA_ON } from '../tokenLaunch/content';
+import { XMAS_ON } from '../xmas/content';
 import { GoldenTicket } from './GoldenTicket';
 import { TokenLaunch } from './TokenLaunch';
+import { XmasCard } from './XmasCard';
 
-/** the AMA's card leads until the session has run (tokenLaunch/content.ts), then the Golden Ticket is alone */
-const SLIDES = AMA_ON ? ['RTX Developer AMA', 'Golden Ticket'] : ['Golden Ticket'];
+/** The campaigns showing, in order: the Christmas Bonus leads while it runs (xmas/content.ts), the
+    AMA's card follows until the session has run (tokenLaunch/content.ts), the Golden Ticket last. */
+type Card = { label: string; card: (active: boolean, nav: ReactNode) => ReactNode };
+const CARDS: readonly Card[] = [
+  ...(XMAS_ON ? [{ label: 'Christmas Bonus', card: (a: boolean, nav: ReactNode) => <XmasCard active={a} nav={nav} /> }] : []),
+  ...(AMA_ON ? [{ label: 'RTX Developer AMA', card: (a: boolean, nav: ReactNode) => <TokenLaunch active={a} nav={nav} /> }] : []),
+  { label: 'Golden Ticket', card: (a: boolean, nav: ReactNode) => <GoldenTicket active={a} nav={nav} /> },
+];
+const SLIDES = CARDS.map((c) => c.label);
 const EVERY = 10_000;
 
 /** Previous, the slides as dots, next: set in each card's kicker row, so it is in the same place on both. */
@@ -31,8 +40,8 @@ function PromoNav({ index, onGo }: { index: number; onGo: (i: number) => void })
 }
 
 /**
- * The two campaigns as one slider across the page: the RTX Developer AMA first, the Golden Ticket
- * second, each its full card. Once the AMA has run the Golden Ticket stands alone, without controls. The controls sit in each card's kicker row; on touch a swipe turns
+ * The campaigns as one slider across the page: the Christmas Bonus while it runs, the RTX
+ * Developer AMA until it has run, the Golden Ticket, each its full card. Once the AMA has run the Golden Ticket stands alone, without controls. The controls sit in each card's kicker row; on touch a swipe turns
  * it. It moves on by itself every ten seconds while it is on screen and nobody is over it, and
  * stops for good once someone uses it (and never with reduced motion). Each card plays its
  * entrance the first time it slides into view, and only the one showing runs its electricity.
@@ -120,8 +129,9 @@ export function PromoSlider() {
         onPointerCancel={() => void (swipe.current = null)}
       >
         <div className="promos__track" style={{ '--i': index } as React.CSSProperties}>
-          {AMA_ON && slide(0, <TokenLaunch active={index === 0} nav={nav} />)}
-          {slide(n - 1, <GoldenTicket active={index === n - 1} nav={nav} />)}
+          {CARDS.map((c, i) => (
+            <Fragment key={c.label}>{slide(i, c.card(index === i, nav))}</Fragment>
+          ))}
         </div>
       </div>
     </section>

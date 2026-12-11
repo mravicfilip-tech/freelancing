@@ -1679,6 +1679,94 @@ html[data-dash-theme='light'] body { background: #edeff1; }
   .launch__reserve { justify-content: center; }
 }
 
+/* ---------- Christmas Bonus ----------
+   The AMA card's shape (panels/XmasCard.tsx) with the website popup's night on its stage: a sky,
+   the moon, the snow and the Mystery Boxes (xmas/GiftScene.css). The stage is night in both themes;
+   the kicker and the stub's figure take the indigo, never the live lime. */
+.xmas {
+  --launch-ink: #b4b6ff;
+  --launch-value: #c9caff;
+}
+.dash[data-theme='light'] .xmas {
+  --launch-ink: #4042d2;
+  --launch-value: #4042d2;
+}
+.xmas__kickerText {
+  white-space: nowrap;
+}
+.xmas__flake {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.xmas__field {
+  --xs-night: #0c0f2e;
+  --lw: min(78cqw, 112cqh);
+  background:
+    radial-gradient(56% 50% at 50% 64%, rgba(75, 75, 247, 0.26), transparent 72%),
+    linear-gradient(180deg, #05061a 0%, #0b0e2c 58%, #161b4c 100%);
+  box-shadow: inset 0 0 0 1px rgba(143, 145, 255, 0.28);
+}
+.xmas__field > .xsky,
+.xmas__field > .xsnow {
+  z-index: 0;
+}
+.xmas__moon {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(74cqw, 118cqh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgba(92, 94, 255, 0.17);
+  box-shadow:
+    inset 0 0 0 1px rgba(196, 198, 255, 0.2),
+    0 0 0 min(4cqw, 6cqh) rgba(92, 94, 255, 0.06);
+}
+.xmas__field .launch__spot {
+  z-index: 1;
+  aspect-ratio: 800 / 520;
+  top: 54%;
+}
+.xmas__float {
+  position: relative;
+}
+.xmas__sleigh {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 37.5%;
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform;
+}
+.xmas__glit {
+  position: absolute;
+  z-index: 2;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: #fff;
+  opacity: 0;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+.xmas__field[data-phase='mint'] .launch__spot {
+  opacity: 0;
+}
+@media (max-width: 1180px) {
+  .xmas__field { aspect-ratio: 100 / 62; }
+}
+@media (max-width: 560px) {
+  .xmas__field { aspect-ratio: 100 / 78; --lw: 88cqw; }
+  .xmas__kickerLead { display: none; }
+}
+
 /* ---------- The two campaigns as a slider ----------
    The Token Launch card and the Golden Ticket card, one at a time across the page. The track holds
    both side by side, a gap apart, and moves one card's width plus the gap per slide; the two are

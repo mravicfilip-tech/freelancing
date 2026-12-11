@@ -22,7 +22,7 @@ const GLITTER = glitterAlong(ARC, 14, 47);
 /**
  * The Christmas Bonus card: the AMA card's shape, with the website popup's night on its stage. On
  * the left, what it is, three ticked points and the way to buy; on the right the moon, the stars
- * and the snow, and the Mystery Boxes: the sleigh crosses and drops three and the big one bursts
+ * and the snow, and the Mystery Box: the sleigh crosses, drops the box, and it lands and bursts
  * open. It plays the first time the card comes into view. With reduced motion it is simply there, open.
  */
 export function XmasCard({ active = true, nav }: { active?: boolean; nav?: ReactNode }) {

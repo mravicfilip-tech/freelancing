@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { XMAS } from '../xmas/content';
-import { Gifts, Sky, Sleigh, Snow, artReady } from '../xmas/GiftScene';
-import { type Arc, ajar, glitterAlong, idle, sceneIn } from '../xmas/motion';
+import { Gifts, Sky, Snow, artReady } from '../xmas/GiftScene';
+import { ajar, idle, sceneIn } from '../xmas/motion';
 import '../xmas/GiftScene.css';
 
 /** A tick on the dashboard's confirming green, as on the Golden Ticket card. */
@@ -14,16 +14,12 @@ function Tick() {
   );
 }
 
-/* Santa's sleigh crosses the top of the gift board (800 × 520), in the board's own units */
-const ARC: Arc = { from: [-520, 40], via: [400, -60], to: [1320, 30] };
-const SLEIGH_W = 360;
-const GLITTER = glitterAlong(ARC, 14, 47);
-
 /**
  * The Christmas Bonus card: the AMA card's shape, with the website popup's night on its stage. On
  * the left, what it is, three ticked points and the way to buy; on the right the moon, the stars
- * and the snow, and the Mystery Box: the sleigh crosses, drops the box, and it lands and bursts
- * open. It plays the first time the card comes into view. With reduced motion it is simply there, open.
+ * and the snow, Robot Santa and the Mystery Box: Santa rises, throws the box out of his sack, and it
+ * lands and bursts open. It plays the first time the card comes into view. With reduced motion it is
+ * simply there, open.
  */
 export function XmasCard({ active = true, nav }: { active?: boolean; nav?: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -47,27 +43,15 @@ export function XmasCard({ active = true, nav }: { active?: boolean; nav?: React
               unhold();
               return;
             }
-            const spot = el.querySelector<HTMLElement>('.launch__spot')!;
             const tl = gsap.timeline();
             tl.from('.xmas__moon', { scale: 0.96, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0);
-            tl.add(
-              sceneIn(gsap, el, {
-                sleigh: el.querySelector<HTMLElement>('.xmas__sleigh'),
-                glitter: Array.from(el.querySelectorAll<HTMLElement>('.xmas__glit')),
-                arc: ARC,
-                spot: { left: 0, top: 0, width: 800 },
-                unit: spot.clientWidth / 800,
-                dur: 2.1,
-                sleighWidth: SLEIGH_W,
-              }),
-              0.2,
-            );
+            tl.add(sceneIn(gsap, el), 0.2);
             tl.from('.launch__info > :not(.gold__ticks)', { y: 12, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07 }, 0);
             tl.from('.gold__ticks li', { x: -10, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.12 }, 1.2);
             tl.from('.gold__tick', { scale: 0.4, duration: 0.5, ease: 'back.out(2.4)', stagger: 0.12, transformOrigin: '50% 50%' }, 1.2);
             tl.from('.xmas__buy', { scale: 0.9, opacity: 0, duration: 0.5, ease: 'back.out(2)' }, 1.6);
-            idle(gsap, el, 4.2);
-            gsap.to('.xmas__float', { y: -5, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 4.2 });
+            idle(gsap, el, 3.6);
+            gsap.to('.xmas__float', { y: -5, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 3.6 });
             unhold();
           }, el);
         },
@@ -148,17 +132,6 @@ export function XmasCard({ active = true, nav }: { active?: boolean; nav?: React
           <div className="xmas__float">
             <Gifts />
           </div>
-          <div className="xmas__sleigh">
-            <Sleigh />
-          </div>
-          {GLITTER.map((g, i) => (
-            <i
-              key={i}
-              className="xmas__glit"
-              data-t={g.t.toFixed(3)}
-              style={{ left: `${((g.x / 800) * 100).toFixed(2)}%`, top: `${((g.y / 520) * 100).toFixed(2)}%`, width: `${((g.r * 3) / 8).toFixed(2)}%` }}
-            />
-          ))}
         </div>
       </div>
     </section>

@@ -3,9 +3,10 @@ import './GiftScene.css';
 
 /**
  * The Christmas Bonus's object: one Remittix Mystery Box, rendered (Weavy, 11 Dec) in the RTX
- * indigo lacquer with a satin ribbon and a foil "?", on an 800 × 520 board, and the sleigh that
- * drops it. The box is three images cut from one render so they match, shut, open with its light,
- * and the lid alone, all in one frame, so the lid sits on the open box exactly.
+ * indigo lacquer with a satin ribbon and a foil "?", on an 800 × 520 board, and Robot Santa, who
+ * stands to its left and throws it out of his sack. The box is three images cut from one render so
+ * they match, shut, open with its light, and the lid alone, all in one frame, so the lid sits on the
+ * open box exactly.
  *
  * Drawn around it here, at the Golden Ticket's finish: the halo behind it, the light that pours out
  * (rays that fade to nothing, so none has an end you can see), the floor glow it lands in, the
@@ -28,6 +29,11 @@ export const BOX = { left: 229, top: 100, width: 342, height: 400 } as const;
 export const MOUTH: P = [400, 222];
 /** where the coin rests, above the mouth */
 const COIN: P = [400, 66];
+/** Robot Santa's frame on the board (the cut-out is 1367 × 2092), left of the box, his sack just
+    behind its left edge, his knees at the floor */
+export const SANTA = { left: -110, top: -20, width: 353, height: 540 } as const;
+/** the gifts at the mouth of his sack, where the box is thrown from */
+export const SACK: P = [174, 115];
 
 const art = (name: string) => `${import.meta.env.BASE_URL}xmas/${name}`;
 const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`;
@@ -45,9 +51,9 @@ const SPARKS: readonly [number, number, number][] = [
 
 /** the chips around the box, as the Golden Ticket's stage pills: Leo's words, brightest first */
 const CHIPS = [
-  { word: 'Rewards', x: 16, y: 27 },
-  { word: 'Bonuses', x: 9.5, y: 68 },
-  { word: 'Prizes', x: 90.5, y: 72 },
+  { word: 'Rewards', x: 86, y: 50 },
+  { word: 'Bonuses', x: 91, y: 68 },
+  { word: 'Prizes', x: 85, y: 85 },
 ];
 
 /** the RTX mark, 32.85 × 16.97, as in the favicon */
@@ -155,8 +161,8 @@ export function Chips() {
   );
 }
 
-/** The Mystery Box on its board: the halo, the light, the box (shut, open, lid), the coin, the
-    sparkles and the chips. `lead` loads its images first (the popup, which opens the page). */
+/** The Mystery Box on its board: the halo, the light, Robot Santa, the box (shut, open, lid), the
+    coin, the sparkles and the chips. `lead` loads its images first (the popup, which opens the page). */
 export function Gifts({ className = '', lead = false }: { className?: string; lead?: boolean }) {
   // the popup and the slide each draw the box: their gradients need their own ids
   const uid = useId().replace(/:/g, '');
@@ -165,6 +171,12 @@ export function Gifts({ className = '', lead = false }: { className?: string; le
     top: pct(BOX.top, 520),
     width: pct(BOX.width, 800),
     height: pct(BOX.height, 520),
+  };
+  const santa: CSSProperties = {
+    left: pct(SANTA.left, 800),
+    top: `calc(${pct(SANTA.top, 520)} + var(--santa-dy, 0px))`,
+    width: pct(SANTA.width, 800),
+    height: pct(SANTA.height, 520),
   };
   const img = (name: string, cls: string) => <img className={cls} src={art(name)} alt="" draggable={false} decoding="async" fetchPriority={lead ? 'high' : 'auto'} />;
   return (
@@ -180,6 +192,7 @@ export function Gifts({ className = '', lead = false }: { className?: string; le
         <ellipse className="gx-floor" data-ox="400" data-oy="494" cx="400" cy="494" rx="230" ry="30" fill={`url(#gx-floor-${uid})`} />
         <Rays uid={uid} />
       </svg>
+      <img className="gx-santa" style={santa} src={art('santa.webp')} alt="" draggable={false} decoding="async" fetchPriority={lead ? 'high' : 'auto'} />
       <div className="gx-box" style={frame}>
         <span className="gx-aura" />
         <div className="gx-squash">
@@ -199,20 +212,11 @@ export function Gifts({ className = '', lead = false }: { className?: string; le
   );
 }
 
-/** wait for the box and the sleigh to be decoded, but never longer than `ms`, so a slow line still
-    gets the show, only with the art arriving late */
+/** wait for the box and Santa to be decoded, but never longer than `ms`, so a slow line still gets
+    the show, only with the art arriving late */
 export function artReady(scope: Element, ms = 1600) {
-  const imgs = Array.from(scope.querySelectorAll<HTMLImageElement>('.gx img, img.xs-sleigh'));
+  const imgs = Array.from(scope.querySelectorAll<HTMLImageElement>('.gx img'));
   return Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => undefined))), new Promise((r) => setTimeout(r, ms))]);
-}
-
-/**
- * The sleigh: the Golden Ticket robot as Santa, in a proper red coat with his sack of gifts, on a red
- * and gold sleigh behind two chrome robot reindeer. Rendered (Weavy, from the ticket creative) and set
- * galloping (Kling, 11 Dec), as a see-through looping WebP flying to the right.
- */
-export function Sleigh({ className = '', lead = false }: { className?: string; lead?: boolean }) {
-  return <img className={`xs-sleigh ${className}`} src={art('sleigh.webp')} alt="" draggable={false} decoding="async" fetchPriority={lead ? 'high' : 'auto'} />;
 }
 
 /** a seeded scatter, so the snow falls the same on every load */

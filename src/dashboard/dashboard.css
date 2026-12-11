@@ -1737,33 +1737,17 @@ html[data-dash-theme='light'] body { background: #edeff1; }
 .xmas__float {
   position: relative;
 }
-.xmas__sleigh {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  top: 0;
-  width: 45%;
-  visibility: hidden;
-  opacity: 0;
-  will-change: transform;
-}
-.xmas__glit {
-  position: absolute;
-  z-index: 2;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background: #fff;
-  opacity: 0;
-  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
-}
 .xmas__field[data-phase='mint'] .launch__spot {
   opacity: 0;
 }
 @media (max-width: 1180px) {
   .xmas__field { aspect-ratio: 100 / 62; }
 }
+/* on a phone the chips stack right of the box and Santa stands left of the board, so the board
+   shrinks and moves a little left until both fit inside the field */
 @media (max-width: 560px) {
-  .xmas__field { aspect-ratio: 100 / 78; --lw: 88cqw; }
+  .xmas__field { aspect-ratio: 100 / 78; --lw: 72cqw; }
+  .xmas__field .launch__spot { left: 48%; }
   .xmas__kickerLead { display: none; }
 }
 

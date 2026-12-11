@@ -1,5 +1,5 @@
 /* The Christmas Bonus's art (GiftScene.tsx): the rendered Mystery Box on its 800 × 520 board with
-   its halo, light, coin, sparkles and chips, then the sleigh, the snow and the stars. At the Golden
+   its halo, light, coin, sparkles and chips, Robot Santa beside it, then the snow and the stars. At the Golden
    Ticket's finish, a lit material, a glow and one hero object; no ink lines, no flat cut-outs.
    One board unit is `--b`, so the chips scale with the board wherever it sits. */
 .gx {
@@ -38,6 +38,18 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(116 118 255 / 38%), rgb(75 75 247 / 15%) 55%, transparent);
   opacity: 0.55;
+}
+
+/* Robot Santa (santa.webp), in his own colours, untouched: in front of the light, behind the box.
+   His knees fade into the night, so he stands in it rather than ending at a cut. */
+.gx-santa {
+  z-index: 1;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 97%);
+  mask-image: linear-gradient(180deg, #000 76%, transparent 97%);
 }
 
 /* the box: shut until the burst, then the open box and its real lid flying off it */
@@ -125,11 +137,17 @@
   font-family: var(--d-sans, 'Onest Variable', sans-serif);
   font-weight: 800;
 }
+/* each chip is a zero-size anchor at its centre and the pill centres on it by flex, not by a CSS
+   translate: GSAP folds that translate into its own transform and now and then drops the y half */
 .gx-chip {
   position: absolute;
   left: var(--cx);
   top: var(--cy);
-  translate: -50% -50%;
+  display: flex;
+  width: 0;
+  height: 0;
+  align-items: center;
+  justify-content: center;
   opacity: 0;
 }
 .gx-pill {
@@ -176,33 +194,27 @@
   box-shadow: inset 0 0 0 calc(var(--b) * var(--chip, 1) * 1.6) rgb(214 220 236 / 48%);
 }
 
-/* on a narrow board (a phone) the chips go up to a readable size and move clear of the box */
+/* on a narrow board (a phone) the chips go up to a readable size and stack in the gap right of
+   the box, under the lid, clear of Santa; Santa steps down a little, clear of the title */
 @container (max-width: 420px) {
+  .gx-santa {
+    --santa-dy: calc(var(--b) * 24);
+  }
   .gx-chips {
     --chip: 2.1;
   }
   .gx-chip:nth-child(1) {
-    left: 21%;
-    top: 12%;
+    left: 96%;
+    top: 50%;
   }
   .gx-chip:nth-child(2) {
-    left: 13%;
-    top: 62%;
+    left: 97%;
+    top: 72%;
   }
   .gx-chip:nth-child(3) {
-    left: 88%;
-    top: 64%;
+    left: 96%;
+    top: 95%;
   }
-}
-
-/* ------------------------------------------------------------------ the sleigh */
-/* a rendered loop (sleigh.webp), in Santa's own colours, untouched */
-.xs-sleigh {
-  display: block;
-  width: 100%;
-  height: auto;
-  user-select: none;
-  -webkit-user-drag: none;
 }
 
 /* ------------------------------------------------------------------- the snow */

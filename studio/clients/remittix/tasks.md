@@ -106,14 +106,14 @@ Task format
 
 ## Review
 
-- remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Baseline live dashboard 160d472. Preview https://remittix-dashboard-gztekd27d-filip-mravic-s-projects.vercel.app/dashboard from freelancing claude/rtx-dash-ama-popup 1e9391f8
+- remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Live from 1e9391f8 on https://remittix-dashboard-ivory.vercel.app/dashboard, freelancing claude/rtx-dash-ama-popup, was 160d472. Not pushed to the client repo
   - [x] Kickoff answers, the event card enlarged, each sign-in until closed, popup only and no slider card (Filip 10:46)
   - [x] Popup on the dashboard, closes only on its X, a click on the card adds the event to the calendar, a new invite apart from the 12 Dec one
   - [x] Stops by itself after the AMA ends, 5pm UTC on 20 Dec
   - [x] Both themes, desktop and phone, and the preview
   - [x] Top banner once the popup is closed, text and Add to calendar, its own X, gone until the next sign-in (Filip 14 Dec)
   - [x] The banner in the brand indigo so it stands out, both themes (Filip 14 Dec)
-  - [ ] Filip's go live line
+  - [x] Filip's go live line, "push live dashboard" (14 Dec)
   - [ ] The join link and the length from Leo, an hour until then
 
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn

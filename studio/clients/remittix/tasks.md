@@ -106,10 +106,6 @@ Task format
 
 ## Review
 
-- remittix-16 Remove the loading screen on /wallet. Filip on 14 Dec. Baseline live d8536d2 on https://remittix-gamma.vercel.app/wallet. Preview https://remittix-ppauywba5-filip-mravic-s-projects.vercel.app/wallet from website claude/rtx-wallet-no-loader 4dec0f7
-  - [x] The Opening RTX Wallet bar and its charge wait out, the opener lands on its finished state
-  - [x] Before and after shots and the preview
-  - [ ] Filip's go live line
 - remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Baseline live dashboard 160d472. Preview https://remittix-dashboard-fznbyqz9o-filip-mravic-s-projects.vercel.app/dashboard from freelancing claude/rtx-dash-ama-popup e797dab9
   - [x] Kickoff answers, the event card enlarged, each sign-in until closed, popup only and no slider card (Filip 10:46)
   - [x] Popup on the dashboard, closes only on its X, a click on the card adds the event to the calendar, a new invite apart from the 12 Dec one
@@ -128,6 +124,11 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-16 Remove the loading screen on /wallet. Filip on 14 Dec. Live from 4dec0f7 on https://remittix-gamma.vercel.app/wallet, website main 4dec0f7, was d8536d2. Not pushed to the client repo
+  - [x] The Opening RTX Wallet bar and its charge wait out, the opener lands on its finished state
+  - [x] Before and after shots and the preview
+  - [x] Filip's go live line, "push it live" (14 Dec)
 
 - remittix-14 Do the AMA for the dashboard too. Ask on 10 Dec, baseline live dashboard 5809da7, built on claude/rtx-dash-ama c15eacf, live https://remittix-dashboard-ivory.vercel.app/dashboard from c15eacf, client repo dashboard 90dd6fe
   - [x] The Token Launch card of 26 Nov becomes the RTX Developer AMA, the same event card, Add to calendar with the same invite

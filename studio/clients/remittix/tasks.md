@@ -34,6 +34,7 @@ Task format
   - [ ] Components for the popup and the hero slide
   - [x] Popup screens rebuilt on auto layout at 1920, 1440 and 390
   - [x] Nothing hangs past its frame, the popup scene is the full popup frame, the cards clip, the sleigh flies on the screen (Filip 14 Dec)
+  - [x] Popup screen frames on auto layout, the three popup imports deleted, version saved before (Filip 14 Dec)
   - [ ] Hero screens rebuilt on auto layout, dark and light
   - [ ] The sleigh in the scene, with its motion
   - [ ] Filip's call on motion inside instances, Figma's export holds it at 2s

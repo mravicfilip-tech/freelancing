@@ -1,23 +1,21 @@
 /* The RTX AMA On X banner at the top of the dashboard (AmaBanner.tsx): a card in the page's own run,
    above the title card, with the popup's kicker, the event in words, its Add to calendar and an X.
-   Colours are the dashboard's (--d-*) and the popup's kicker ink, in both themes. */
+   It is filled with the brand indigo (#4B4BF7, as the popup's Buy button) in both themes so it reads
+   as news, not as a card or a picked state: white text 5.76:1, the date at 90% white 4.97:1. */
 .xbar {
-  --xbar-ink: #d9f24e;
+  --xbar-fill: #4b4bf7;
+  --xbar-ink: #ffffff;
+  --xbar-soft: rgb(255 255 255 / 90%);
   --xbar-dot: #d9f24e;
-  --xbar-dot-ring: rgba(217, 242, 78, 0.22);
+  --xbar-dot-ring: rgba(217, 242, 78, 0.3);
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 12px 12px 12px 24px;
   border-radius: var(--r-card);
-  background: var(--d-card);
-  color: var(--d-text);
+  background: var(--xbar-fill);
+  color: var(--xbar-ink);
   box-shadow: var(--d-lift);
-}
-.dash[data-theme='light'] .xbar {
-  --xbar-ink: #4042d2;
-  --xbar-dot: #4b4bf7;
-  --xbar-dot-ring: rgba(75, 75, 247, 0.18);
 }
 
 .xbar__kicker {
@@ -59,16 +57,24 @@
   font-weight: 600;
 }
 .xbar__text span {
-  color: var(--d-text-2);
+  color: var(--xbar-soft);
 }
 
+/* Add to calendar: white on the indigo, its words in the light theme's indigo ink (7.17:1) */
 .xbar__cta {
   flex: none;
   white-space: nowrap;
   text-decoration: none;
 }
+.xbar .xbar__cta {
+  background: #ffffff;
+  color: #4042d2;
+}
+.xbar .xbar__cta:hover {
+  background: #eef2f5;
+}
 .xbar__cta:focus-visible {
-  outline: 2px solid var(--d-accent);
+  outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
 
@@ -81,16 +87,16 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--d-inset);
-  color: var(--d-text);
+  background: rgb(255 255 255 / 16%);
+  color: var(--xbar-ink);
   cursor: pointer;
   transition: background-color 160ms ease;
 }
 .xbar__close:hover {
-  background: var(--d-track);
+  background: rgb(255 255 255 / 26%);
 }
 .xbar__close:focus-visible {
-  outline: 2px solid var(--d-accent);
+  outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
 .xbar__close svg {

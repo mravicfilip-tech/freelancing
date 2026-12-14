@@ -117,7 +117,7 @@ Task format
   - [x] Before and after shots, sharpness 117 to 330 at 1440 on 2x, layout unchanged
   - [ ] Filip's go live line for the preview
 
-- remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Live from bf503880 on https://remittix-dashboard-ivory.vercel.app/dashboard, freelancing claude/rtx-dash-ama-popup, was 1e9391f8. Not pushed to the client repo
+- remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Live from bf503880 on https://remittix-dashboard-ivory.vercel.app/dashboard, freelancing claude/rtx-dash-ama-popup, was 1e9391f8. Client repo dashboard 6dab384
   - [x] Kickoff answers, the event card enlarged, each sign-in until closed, popup only and no slider card (Filip 10:46)
   - [x] Popup on the dashboard, closes only on its X, a click on the card adds the event to the calendar, a new invite apart from the 12 Dec one
   - [x] Stops by itself after the AMA ends, 5pm UTC on 20 Dec
@@ -139,7 +139,7 @@ Task format
 
 ## Done
 
-- remittix-20 Remove the whole wallet popup on /wallet. Filip on 14 Dec ("remove full popup from walelt"). Live from 7d982b7 on https://remittix-gamma.vercel.app/wallet, website main 7d982b7, was 4dec0f7. Not pushed to the client repo
+- remittix-20 Remove the whole wallet popup on /wallet. Filip on 14 Dec ("remove full popup from walelt"). Live from 7d982b7 on https://remittix-gamma.vercel.app/wallet, website main 7d982b7, was 4dec0f7. Client repo website 38ea259
   - [x] WalletIntro and its CSS deleted, /wallet opens on the page on every visit and on ?intro
   - [x] Before and after shots at 1920, 1440 and 390, the new first visit matches the old page under the popup with 0 changed pixels
   - [x] The homepage popup still opens, the build passes, baselint clean

@@ -125,7 +125,9 @@ Task format
   - [x] Top banner once the popup is closed, text and Add to calendar, its own X, gone until the next sign-in (Filip 14 Dec)
   - [x] The banner in the brand indigo so it stands out, both themes (Filip 14 Dec)
   - [x] Filip's go live line, "push live dashboard" (14 Dec)
-  - [ ] The join link and the length from Leo, an hour until then
+  - [x] Leo's X Space link in the invite, the popup and the banner, preview https://remittix-dashboard-1vitk6dn8-filip-mravic-s-projects.vercel.app/dashboard?amapop from bf503880 (Leo via Filip 14 Dec)
+  - [ ] Filip's go live line for the X Space link preview
+  - [ ] The length from Leo, an hour until then
 
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn
   - [x] Kickoff answers from Filip

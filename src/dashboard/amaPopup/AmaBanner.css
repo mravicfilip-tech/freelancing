@@ -60,6 +60,31 @@
   color: var(--xbar-soft);
 }
 
+.xbar__acts {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Open on X: white words on the indigo with a white ring (5.76:1), a 10% white fill on hover (4.79:1) */
+.xbar__space {
+  white-space: nowrap;
+  text-decoration: none;
+}
+.xbar .xbar__space {
+  background: transparent;
+  color: var(--xbar-ink);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 55%);
+}
+.xbar .xbar__space:hover {
+  background: rgb(255 255 255 / 10%);
+}
+.xbar__space:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 /* Add to calendar: white on the indigo, its words in the light theme's indigo ink (7.17:1) */
 .xbar__cta {
   flex: none;
@@ -128,7 +153,7 @@
   }
 }
 
-/* phone: the kicker and the X on one line, the event under, Add to calendar across the card */
+/* phone: the kicker and the X on one line, the event under, Open on X and Add to calendar across the card */
 @media (max-width: 560px) {
   .xbar {
     display: grid;
@@ -149,8 +174,13 @@
     flex-direction: column;
     gap: 4px;
   }
-  .xbar__cta {
+  .xbar__acts {
     grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .xbar__space,
+  .xbar__cta {
     justify-content: center;
   }
 }

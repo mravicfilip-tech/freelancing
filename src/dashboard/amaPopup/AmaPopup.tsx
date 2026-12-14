@@ -13,7 +13,8 @@ import './AmaPopup.css';
  * player with the date, the hour and where it is, its electric wire, on the slider card's stage.
  *
  * The whole card is one link that adds the event to a calendar (Google Calendar in a new tab, or the
- * invite file on an Apple device), and it stays up after. Only its X closes it, or Escape, the X's
+ * invite file on an Apple device), and it stays up after. Under it, Open the Space on X goes to the
+ * X Space (Leo, 14 Dec), where it can be set as a reminder or joined. Only its X closes it, or Escape, the X's
  * keyboard twin; a click on the dim behind does nothing. It shows each time a wallet enters the
  * dashboard: closed, it stays closed for that visit (sessionStorage), and signing out clears that, so
  * the next sign-in brings it back. It stops by itself when the AMA ends. `?amapop` shows it any time.
@@ -113,7 +114,7 @@ function Ad({ onClosed }: { onClosed: () => void }) {
       if (e.key === 'Tab') {
         const el = root.current;
         if (!el) return;
-        const items = ['.xama__ad', '.xama__close'].map((s) => el.querySelector<HTMLElement>(s)).filter((x): x is HTMLElement => !!x);
+        const items = ['.xama__ad', '.xama__space', '.xama__close'].map((s) => el.querySelector<HTMLElement>(s)).filter((x): x is HTMLElement => !!x);
         e.preventDefault();
         const i = items.indexOf(document.activeElement as HTMLElement);
         const next = i < 0 ? (e.shiftKey ? items.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + items.length) % items.length;
@@ -159,6 +160,15 @@ function Ad({ onClosed }: { onClosed: () => void }) {
             </span>
           </span>
         </a>
+        {/* the X Space itself, Leo's link (14 Dec): its own link under the card, which stays the calendar's */}
+        <div className="xama__more">
+          <a className="copy xama__space" href={X_AMA.join} target="_blank" rel="noopener noreferrer">
+            Open the Space on X
+            <svg viewBox="0 0 16 16" className="icon-16" aria-hidden="true">
+              <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        </div>
         <button type="button" className="xama__close" aria-label="Close" onClick={close}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M4 4l8 8M12 4l-8 8" />

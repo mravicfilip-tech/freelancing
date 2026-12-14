@@ -8,7 +8,8 @@ import './AmaBanner.css';
  * top banner on top that needs closing too with text + button". It comes once the popup is closed:
  * as the popup leaves, the banner takes its place in the page under the dim, so the page settles
  * before the dim has gone, and fades down into view. It keeps the event in sight with the date,
- * the hour and Add to calendar, the popup's own link.
+ * the hour and Add to calendar, the popup's own link, with Open on X beside it for the X Space
+ * (Leo, 14 Dec).
  *
  * Only its X closes it. Closed, it stays closed for the visit (sessionStorage); signing out clears
  * that with the popup's flag (forgetAmaPopup), so the next sign-in brings the popup and then the
@@ -87,17 +88,25 @@ function Bar({ arriving, onClosed }: { arriving: boolean; onClosed: () => void }
         <strong id="xbar-title">RTX AMA On X</strong>
         <span>Sun 20 Dec, 4pm UTC</span>
       </p>
-      <a
-        className="copy xbar__cta"
-        href={cta.href}
-        target={cta.newTab ? '_blank' : undefined}
-        rel={cta.newTab ? 'noopener noreferrer' : undefined}
-      >
-        Add to calendar
-        <svg viewBox="0 0 16 16" className="icon-16" aria-hidden="true">
-          <path d="M3 8h9M8.5 4 12.5 8 8.5 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </a>
+      <div className="xbar__acts">
+        <a className="copy xbar__space" href={X_AMA.join} target="_blank" rel="noopener noreferrer">
+          Open on X
+          <svg viewBox="0 0 16 16" className="icon-16" aria-hidden="true">
+            <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </a>
+        <a
+          className="copy xbar__cta"
+          href={cta.href}
+          target={cta.newTab ? '_blank' : undefined}
+          rel={cta.newTab ? 'noopener noreferrer' : undefined}
+        >
+          Add to calendar
+          <svg viewBox="0 0 16 16" className="icon-16" aria-hidden="true">
+            <path d="M3 8h9M8.5 4 12.5 8 8.5 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </a>
+      </div>
       <button type="button" className="xbar__close" aria-label="Close the AMA banner" onClick={close}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M4 4l8 8M12 4l-8 8" />

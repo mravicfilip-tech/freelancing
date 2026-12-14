@@ -117,7 +117,7 @@ Task format
   - [x] Before and after shots, sharpness 117 to 330 at 1440 on 2x, layout unchanged
   - [ ] Filip's go live line for the preview
 
-- remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Live from 1e9391f8 on https://remittix-dashboard-ivory.vercel.app/dashboard, freelancing claude/rtx-dash-ama-popup, was 160d472. Not pushed to the client repo
+- remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Live from bf503880 on https://remittix-dashboard-ivory.vercel.app/dashboard, freelancing claude/rtx-dash-ama-popup, was 1e9391f8. Not pushed to the client repo
   - [x] Kickoff answers, the event card enlarged, each sign-in until closed, popup only and no slider card (Filip 10:46)
   - [x] Popup on the dashboard, closes only on its X, a click on the card adds the event to the calendar, a new invite apart from the 12 Dec one
   - [x] Stops by itself after the AMA ends, 5pm UTC on 20 Dec
@@ -126,7 +126,7 @@ Task format
   - [x] The banner in the brand indigo so it stands out, both themes (Filip 14 Dec)
   - [x] Filip's go live line, "push live dashboard" (14 Dec)
   - [x] Leo's X Space link in the invite, the popup and the banner, preview https://remittix-dashboard-1vitk6dn8-filip-mravic-s-projects.vercel.app/dashboard?amapop from bf503880 (Leo via Filip 14 Dec)
-  - [ ] Filip's go live line for the X Space link preview
+  - [x] Filip's go live line for the X Space link preview ("push live", 14 Dec), live as dpl_CqnkZnqKjeanyvTqdVysr7Spsrpb
   - [ ] The length from Leo, an hour until then
 
 - remittix-2 RTX Earn is live screen in the dashboard. Dashboard e6f110d on claude/rtx-earn-live, live https://remittix-dashboard-ivory.vercel.app/earn

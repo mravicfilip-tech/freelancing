@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { calendarLink } from '../tokenLaunch/ama';
 import type { Electric } from '../tokenLaunch/electric';
 import { OnAirArt, airDirection, type AirInfo } from '../tokenLaunch/OnAir';
-import { CLOSED_KEY as KEY, X_AMA, X_AMA_END } from './event';
+import { CLOSED_KEY as KEY, POPUP_CLOSED, X_AMA, X_AMA_END } from './event';
 import './AmaPopup.css';
 
 /**
@@ -17,6 +17,7 @@ import './AmaPopup.css';
  * keyboard twin; a click on the dim behind does nothing. It shows each time a wallet enters the
  * dashboard: closed, it stays closed for that visit (sessionStorage), and signing out clears that, so
  * the next sign-in brings it back. It stops by itself when the AMA ends. `?amapop` shows it any time.
+ * Closed, it leaves the AMA as a banner at the top of the page (AmaBanner.tsx), which has its own X.
  */
 
 const params = new URLSearchParams(window.location.search);
@@ -92,6 +93,8 @@ function Ad({ onClosed }: { onClosed: () => void }) {
     } catch {
       /* private mode */
     }
+    // the top banner takes its place in the page now, under the dim, and shows as the dim goes
+    window.dispatchEvent(new Event(POPUP_CLOSED));
     const gsap = gsapRef.current;
     const el = root.current;
     if (!gsap || !el || still()) {

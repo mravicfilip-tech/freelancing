@@ -8,6 +8,7 @@ import { StageLadder } from './panels/StageLadder';
 import { FlashSale } from './panels/FlashSale';
 import { PromoSlider } from './panels/PromoSlider';
 import { AmaPopup } from './amaPopup/AmaPopup';
+import { AmaBanner } from './amaPopup/AmaBanner';
 import { Referrals } from './panels/Referrals';
 import { LiveOrders } from './panels/LiveOrders';
 import { DashboardSkeleton } from './Skeleton';
@@ -39,6 +40,8 @@ export function Dashboard() {
       <Sidebar active="presale" />
 
       <main className="dash__main">
+        {/* the RTX AMA On X once its popup is closed, above everything, until its own X */}
+        <AmaBanner />
         <Topbar />
 
         {!data ? (

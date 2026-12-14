@@ -26,10 +26,17 @@ export const X_AMA_END = X_AMA.start + X_AMA.minutes * 60_000;
 /** The popup's closed-for-this-visit flag in sessionStorage (AmaPopup.tsx). */
 export const CLOSED_KEY = 'rtx-ama-x-closed';
 
-/** Signing out clears the closed flag, so the popup greets the next sign-in (auth/session.ts). */
+/** The top banner's own closed flag (AmaBanner.tsx): it comes once the popup is closed, and needs its own X. */
+export const BAR_KEY = 'rtx-ama-x-bar-closed';
+
+/** The popup tells the banner it has just closed, so the banner arrives as the popup leaves. */
+export const POPUP_CLOSED = 'rtx-ama-x-popup-closed';
+
+/** Signing out clears both closed flags, so the popup and then the banner greet the next sign-in (auth/session.ts). */
 export function forgetAmaPopup() {
   try {
     sessionStorage.removeItem(CLOSED_KEY);
+    sessionStorage.removeItem(BAR_KEY);
   } catch {
     /* private mode */
   }

@@ -8,6 +8,7 @@ file passes 8,000 characters.
 Entry format.
 
 ```
+- **2026-12-14 12:39, RTX AMA On X dashboard banner, the card fill killed for the brand indigo.** ACCEPTED (not yet seen). Said: "change color so its noticable thinking purple". Why: the banner in the card fill (--d-card, #171f29 dark and white light) read as one more dashboard card and did not stand out. Carry forward: an announcement banner on the dashboard is filled with indigo #4B4BF7 in both themes, white text, its action white with #4042d2 ink, never the card fill and never --d-pick, which stays for picked states.
 - **YYYY-MM-DD HH:MM, <thing>, <what happened>.** ACCEPTED | REJECTED. Said: "<Filip's words, under 20 words>". Why: <the reason>. Carry forward: <the rule a builder follows next time>.
 ```
 

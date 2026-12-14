@@ -38,8 +38,8 @@ Task format
   - [ ] Hero screens rebuilt on auto layout, dark and light
   - [ ] The sleigh in the scene, with its motion
   - [x] Filip's call on motion inside instances, Figma's export holds it at 2s, his answer unlinked Motion copies ("yes go", 14 Dec)
-  - [ ] Motion copies of the three popup screens, scene and title detached, the full 4.6s in the export
-  - [ ] The 14 gallop frames at 1280 on the Art page, for the devs
+  - [x] Motion copies of the three popup screens, scene, title and lights detached, the full 4.6s in the export (60:637, 59:2488, 60:2450)
+  - [x] The 14 gallop frames at 1280 on the Art page, for the devs (59:637)
 
 - remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6. Live from d8536d2 on https://remittix-gamma.vercel.app, website main d8536d2, two versions, standing Santa the default on ?xmas and the sleigh on ?xmas=sleigh, both with 12 Days of Remittix, fairy lights, goodies and the snow drift, the standing box reflecting Santa. Dashboard live on https://remittix-dashboard-ivory.vercel.app/dashboard from freelancing claude/rtx-dash-xmas 160d472. Client repo website 5780ebe, client repo dashboard 29f7239
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open

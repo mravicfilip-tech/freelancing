@@ -42,6 +42,9 @@ written by `/taste`.
 - A Figma file made by importing the built page. The import gives absolute layers with no auto
   layout and no components, and freezes any motion at one moment. Build the file with auto
   layout, components and variables, and keep the moving parts.
+- Figma art hanging past its frame. A component or frame either is sized to hold all its visible
+  art or clips it the way the live page clips it, so its bounds tell the truth. Only a drop shadow
+  renders past an edge. Something that travels across the whole screen lives on the screen.
 - A verdict with no fix. When Filip says what failed but not what good looks like, ask for one
   reference or one property before rebuilding, and log the answer with `/taste`.
 

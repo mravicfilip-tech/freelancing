@@ -111,12 +111,6 @@ Task format
 
 ## Review
 
-- remittix-20 Remove the whole wallet popup on /wallet. Filip on 14 Dec ("remove full popup from walelt"). Preview https://remittix-jicqt5yn2-filip-mravic-s-projects.vercel.app/wallet from website claude/rtx-wallet-nopopup 7d982b7, off main 4dec0f7. Not live
-  - [x] WalletIntro and its CSS deleted, /wallet opens on the page on every visit and on ?intro
-  - [x] Before and after shots at 1920, 1440 and 390, the new first visit matches the old page under the popup with 0 changed pixels
-  - [x] The homepage popup still opens, the build passes, baselint clean
-  - [ ] Filip's go live line for the preview
-
 - remittix-19 Sharper sleigh on 2x screens. Filip on 14 Dec ("yes go"). Preview https://remittix-dqkgjznyl-filip-mravic-s-projects.vercel.app/?xmas=sleigh from website claude/rtx-sleigh-2x 814e49f, off main 4dec0f7. Not live
   - [x] The same 14 gallop frames keyed again at 1280 wide, 1.17 MB, frame for frame with the live loop
   - [x] srcset picks it on 2x screens only, 1x screens keep the 640 file
@@ -144,6 +138,12 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-20 Remove the whole wallet popup on /wallet. Filip on 14 Dec ("remove full popup from walelt"). Live from 7d982b7 on https://remittix-gamma.vercel.app/wallet, website main 7d982b7, was 4dec0f7. Not pushed to the client repo
+  - [x] WalletIntro and its CSS deleted, /wallet opens on the page on every visit and on ?intro
+  - [x] Before and after shots at 1920, 1440 and 390, the new first visit matches the old page under the popup with 0 changed pixels
+  - [x] The homepage popup still opens, the build passes, baselint clean
+  - [x] Filip's go live line for the preview ("push live", 14 Dec), live as dpl_2zfgqaKdFRz7DJn5N34nKiYaqVRY
 
 - remittix-16 Remove the loading screen on /wallet. Filip on 14 Dec. Live from 4dec0f7 on https://remittix-gamma.vercel.app/wallet, website main 4dec0f7, was d8536d2. Client repo website 27af453
   - [x] The Opening RTX Wallet bar and its charge wait out, the opener lands on its finished state

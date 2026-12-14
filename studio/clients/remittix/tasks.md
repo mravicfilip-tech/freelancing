@@ -111,6 +111,12 @@ Task format
 
 ## Review
 
+- remittix-20 Remove the whole wallet popup on /wallet. Filip on 14 Dec ("remove full popup from walelt"). Preview https://remittix-jicqt5yn2-filip-mravic-s-projects.vercel.app/wallet from website claude/rtx-wallet-nopopup 7d982b7, off main 4dec0f7. Not live
+  - [x] WalletIntro and its CSS deleted, /wallet opens on the page on every visit and on ?intro
+  - [x] Before and after shots at 1920, 1440 and 390, the new first visit matches the old page under the popup with 0 changed pixels
+  - [x] The homepage popup still opens, the build passes, baselint clean
+  - [ ] Filip's go live line for the preview
+
 - remittix-19 Sharper sleigh on 2x screens. Filip on 14 Dec ("yes go"). Preview https://remittix-dqkgjznyl-filip-mravic-s-projects.vercel.app/?xmas=sleigh from website claude/rtx-sleigh-2x 814e49f, off main 4dec0f7. Not live
   - [x] The same 14 gallop frames keyed again at 1280 wide, 1.17 MB, frame for frame with the live loop
   - [x] srcset picks it on 2x screens only, 1x screens keep the 640 file

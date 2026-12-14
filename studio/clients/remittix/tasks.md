@@ -125,10 +125,11 @@ Task format
 
 ## Done
 
-- remittix-16 Remove the loading screen on /wallet. Filip on 14 Dec. Live from 4dec0f7 on https://remittix-gamma.vercel.app/wallet, website main 4dec0f7, was d8536d2. Not pushed to the client repo
+- remittix-16 Remove the loading screen on /wallet. Filip on 14 Dec. Live from 4dec0f7 on https://remittix-gamma.vercel.app/wallet, website main 4dec0f7, was d8536d2. Client repo website 27af453
   - [x] The Opening RTX Wallet bar and its charge wait out, the opener lands on its finished state
   - [x] Before and after shots and the preview
   - [x] Filip's go live line, "push it live" (14 Dec)
+  - [x] Client repo, "push repo" (14 Dec)
 
 - remittix-14 Do the AMA for the dashboard too. Ask on 10 Dec, baseline live dashboard 5809da7, built on claude/rtx-dash-ama c15eacf, live https://remittix-dashboard-ivory.vercel.app/dashboard from c15eacf, client repo dashboard 90dd6fe
   - [x] The Token Launch card of 26 Nov becomes the RTX Developer AMA, the same event card, Add to calendar with the same invite

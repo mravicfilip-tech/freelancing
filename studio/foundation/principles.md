@@ -39,6 +39,9 @@ written by `/taste`.
   alt text or view-source.
 - A review that checks quality against a scope list without ever checking the list itself.
 - A reference or storyboard frame traced one to one instead of read for the idea behind it.
+- A Figma file made by importing the built page. The import gives absolute layers with no auto
+  layout and no components, and freezes any motion at one moment. Build the file with auto
+  layout, components and variables, and keep the moving parts.
 - A verdict with no fix. When Filip says what failed but not what good looks like, ask for one
   reference or one property before rebuilding, and log the answer with `/taste`.
 

@@ -25,6 +25,16 @@ Task format
 
 ## In progress
 
+- remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8
+  - [x] Sleigh popup and hero slide at rest, dark and light, 1920, 1440 and 390, as an import
+  - [x] Sleigh, box and goodies as separate image layers
+  - [x] Filip's look at the file, the import rejected for no auto layout, no components and no sleigh (11:55)
+  - [ ] Kickoff answers for the rebuild
+  - [ ] Variables with dark and light modes, type styles
+  - [ ] Components for the popup and the hero slide
+  - [ ] Screens rebuilt on auto layout at 1920, 1440 and 390
+  - [ ] The sleigh in the scene, with its motion
+
 - remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6. Live from d8536d2 on https://remittix-gamma.vercel.app, website main d8536d2, two versions, standing Santa the default on ?xmas and the sleigh on ?xmas=sleigh, both with 12 Days of Remittix, fairy lights, goodies and the snow drift, the standing box reflecting Santa. Dashboard live on https://remittix-dashboard-ivory.vercel.app/dashboard from freelancing claude/rtx-dash-xmas 160d472. Client repo website 5780ebe, client repo dashboard 29f7239
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
   - [x] Website popup v2 with Santa, he pulls up over the moon and throws a box, rejected 11 Dec and removed in 6867600
@@ -98,10 +108,6 @@ Task format
   - [x] The Opening RTX Wallet bar and its charge wait out, the opener lands on its finished state
   - [x] Before and after shots and the preview
   - [ ] Filip's go live line
-- remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8
-  - [x] Sleigh popup and hero slide at rest, dark and light, 1920, 1440 and 390, editable layers with Onest and Doto
-  - [x] Sleigh, box and goodies as separate image layers
-  - [ ] Filip's look at the file
 - remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Baseline live dashboard 160d472. Preview https://remittix-dashboard-flq8kmsaq-filip-mravic-s-projects.vercel.app/dashboard from freelancing claude/rtx-dash-ama-popup 1cb4c859
   - [x] Kickoff answers, the event card enlarged, each sign-in until closed, popup only and no slider card (Filip 10:46)
   - [x] Popup on the dashboard, closes only on its X, a click on the card adds the event to the calendar, a new invite apart from the 12 Dec one

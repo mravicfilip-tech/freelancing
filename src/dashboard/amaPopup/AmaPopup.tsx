@@ -151,7 +151,7 @@ function Ad({ onClosed }: { onClosed: () => void }) {
             <span className="copy xama__cta">
               Add to calendar
               <svg viewBox="0 0 16 16" className="icon-16" aria-hidden="true">
-                <path d="M3 8h9M8.5 4 12.5 8 8.5 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M3 8h9M8.5 4 12.5 8 8.5 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
           </span>

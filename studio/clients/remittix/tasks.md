@@ -29,11 +29,13 @@ Task format
   - [x] Sleigh popup and hero slide at rest, dark and light, 1920, 1440 and 390, as an import
   - [x] Sleigh, box and goodies as separate image layers
   - [x] Filip's look at the file, the import rejected for no auto layout, no components and no sleigh (11:55)
-  - [ ] Kickoff answers for the rebuild
-  - [ ] Variables with dark and light modes, type styles
+  - [x] Kickoff answers for the rebuild, six defaults approved (Filip "Yes go")
+  - [x] Variables with dark and light modes, type styles
   - [ ] Components for the popup and the hero slide
-  - [ ] Screens rebuilt on auto layout at 1920, 1440 and 390
+  - [x] Popup screens rebuilt on auto layout at 1920, 1440 and 390
+  - [ ] Hero screens rebuilt on auto layout, dark and light
   - [ ] The sleigh in the scene, with its motion
+  - [ ] Filip's call on motion inside instances, Figma's export holds it at 2s
 
 - remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6. Live from d8536d2 on https://remittix-gamma.vercel.app, website main d8536d2, two versions, standing Santa the default on ?xmas and the sleigh on ?xmas=sleigh, both with 12 Days of Remittix, fairy lights, goodies and the snow drift, the standing box reflecting Santa. Dashboard live on https://remittix-dashboard-ivory.vercel.app/dashboard from freelancing claude/rtx-dash-xmas 160d472. Client repo website 5780ebe, client repo dashboard 29f7239
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open

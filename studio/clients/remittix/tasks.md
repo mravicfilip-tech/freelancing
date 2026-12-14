@@ -37,7 +37,9 @@ Task format
   - [x] Popup screen frames on auto layout, the three popup imports deleted, version saved before (Filip 14 Dec)
   - [ ] Hero screens rebuilt on auto layout, dark and light
   - [ ] The sleigh in the scene, with its motion
-  - [ ] Filip's call on motion inside instances, Figma's export holds it at 2s
+  - [x] Filip's call on motion inside instances, Figma's export holds it at 2s, his answer unlinked Motion copies ("yes go", 14 Dec)
+  - [ ] Motion copies of the three popup screens, scene and title detached, the full 4.6s in the export
+  - [ ] The 14 gallop frames at 1280 on the Art page, for the devs
 
 - remittix-15 Christmas bonus, a Mystery Box as a gift with every purchase, with a Santa animation. Leo via Filip on 11 Dec, needed by Sat 12 Dec 12:00 UTC. Baseline live b8f59c6. Live from d8536d2 on https://remittix-gamma.vercel.app, website main d8536d2, two versions, standing Santa the default on ?xmas and the sleigh on ?xmas=sleigh, both with 12 Days of Remittix, fairy lights, goodies and the snow drift, the standing box reflecting Santa. Dashboard live on https://remittix-dashboard-ivory.vercel.app/dashboard from freelancing claude/rtx-dash-xmas 160d472. Client repo website 5780ebe, client repo dashboard 29f7239
   - [x] Website popup v1, the sleigh crosses the moon and drops three boxes, the big one bursts open
@@ -107,6 +109,12 @@ Task format
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review
+
+- remittix-19 Sharper sleigh on 2x screens. Filip on 14 Dec ("yes go"). Preview https://remittix-dqkgjznyl-filip-mravic-s-projects.vercel.app/?xmas=sleigh from website claude/rtx-sleigh-2x 814e49f, off main 4dec0f7. Not live
+  - [x] The same 14 gallop frames keyed again at 1280 wide, 1.17 MB, frame for frame with the live loop
+  - [x] srcset picks it on 2x screens only, 1x screens keep the 640 file
+  - [x] Before and after shots, sharpness 117 to 330 at 1440 on 2x, layout unchanged
+  - [ ] Filip's go live line for the preview
 
 - remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Live from 1e9391f8 on https://remittix-dashboard-ivory.vercel.app/dashboard, freelancing claude/rtx-dash-ama-popup, was 160d472. Not pushed to the client repo
   - [x] Kickoff answers, the event card enlarged, each sign-in until closed, popup only and no slider card (Filip 10:46)

@@ -1,0 +1,225 @@
+/* The RTX AMA On X ad (AmaPopup.tsx): the slider card's AMA stage and On Air player as one card over
+   the dimmed dashboard, the words above and the date with Add to calendar below. Colours are the
+   dashboard's (--d-*) and the AMA card's own stage values, in both themes. */
+.xama {
+  --xama-ink: #d9f24e;
+  --xama-ring: rgba(143, 145, 255, 0.42);
+  --xama-dot: rgba(200, 202, 255, 0.09);
+  --xama-halo: rgba(143, 145, 255, 0.16);
+  --xama-dim: rgb(5 8 13 / 72%);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  outline: none;
+}
+.dash[data-theme='light'] .xama {
+  --xama-ink: #4042d2;
+  --xama-ring: rgba(75, 75, 247, 0.32);
+  --xama-dot: rgba(18, 36, 51, 0.08);
+  --xama-halo: rgba(75, 75, 247, 0.16);
+  --xama-dim: rgb(18 36 51 / 48%);
+}
+.xama__dim {
+  position: absolute;
+  inset: 0;
+  background: var(--xama-dim);
+}
+.xama__panel {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border-radius: var(--r-card);
+  background: var(--d-card);
+  color: var(--d-text);
+  box-shadow: 0 0 0 1px var(--d-rule), 0 24px 48px -20px rgb(0 0 0 / 55%);
+}
+
+/* the whole card is the link to the calendar */
+.xama__ad {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 20px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-card);
+  outline: none;
+}
+.xama__ad:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--d-accent);
+}
+.xama__ad:hover .xama__cta {
+  background: var(--d-pick-hover);
+}
+
+.xama__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--d-pixel);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xama-ink);
+}
+.xama__kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d9f24e;
+  box-shadow: 0 0 0 3px rgba(217, 242, 78, 0.22);
+  animation: xama-blink 1.6s ease-in-out infinite;
+}
+.dash[data-theme='light'] .xama__kicker i {
+  background: #4b4bf7;
+  box-shadow: 0 0 0 3px rgba(75, 75, 247, 0.18);
+}
+@keyframes xama-blink {
+  50% { opacity: 0.3; }
+}
+.xama__title {
+  display: block;
+  margin-top: 10px;
+  padding-right: 44px;
+  font-family: var(--d-display);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.xama__title em {
+  font-style: normal;
+  color: var(--d-accent);
+}
+
+/* the stage: the slider card's dot grid and halo ring, the player as wide as the card allows */
+.xama__field {
+  position: relative;
+  display: block;
+  margin-top: 18px;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 100 / 86;
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(55% 60% at 50% 55%, rgba(75, 75, 247, 0.22), transparent 70%),
+    var(--d-field);
+  box-shadow: inset 0 0 0 1px var(--xama-ring);
+}
+.xama__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at center, var(--xama-dot) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(70% 70% at 50% 52%, #000, transparent);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 52%, #000, transparent);
+}
+.xama__halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--xama-halo);
+}
+/* On Air's stage is 1000 wide and the lone player 560 of it, so 160cqw puts the player at 90% of
+   the field, centred */
+.xama__spot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160cqw;
+  aspect-ratio: 1000 / 560;
+  translate: -50% -50%;
+}
+.xama .lo__chip {
+  display: none;
+}
+
+.xama__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+.xama__when {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.xama__when small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--d-text-2);
+}
+.xama__cta {
+  flex: none;
+  white-space: nowrap;
+}
+
+.xama__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--d-inset);
+  color: var(--d-text);
+  box-shadow: inset 0 0 0 1px var(--d-rule);
+  cursor: pointer;
+}
+.xama__close:hover {
+  background: var(--d-track);
+}
+.xama__close:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 2px;
+}
+.xama__close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+@media (max-width: 560px) {
+  .xama__ad {
+    padding: 18px 16px 16px;
+  }
+  .xama__title {
+    font-size: 30px;
+  }
+  .xama__close {
+    top: 10px;
+    right: 10px;
+  }
+  .xama__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .xama__cta {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xama__kicker i {
+    animation: none;
+  }
+}

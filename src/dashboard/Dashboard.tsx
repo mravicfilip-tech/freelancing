@@ -7,6 +7,7 @@ import { BuyPanel } from './panels/BuyPanel';
 import { StageLadder } from './panels/StageLadder';
 import { FlashSale } from './panels/FlashSale';
 import { PromoSlider } from './panels/PromoSlider';
+import { AmaPopup } from './amaPopup/AmaPopup';
 import { Referrals } from './panels/Referrals';
 import { LiveOrders } from './panels/LiveOrders';
 import { DashboardSkeleton } from './Skeleton';
@@ -62,6 +63,9 @@ export function Dashboard() {
             </div>
 
             <LiveOrders orders={data.orders} />
+
+            {/* the RTX AMA On X as a sticky ad, once the wallet is in and the page has loaded */}
+            <AmaPopup />
           </>
         )}
       </main>

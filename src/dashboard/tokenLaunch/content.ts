@@ -42,8 +42,8 @@ export const AMA_LIVE = params.get('ama') === 'live' || (!!AMA.join && now >= AM
 export const AMA_ON = params.has('ama') || now < (AMA.join ? AMA_END : AMA.start);
 
 /** Days, hours, minutes and seconds to the session, as two-digit strings. */
-export function untilSession(now = Date.now()) {
-  const left = Math.max(0, LAUNCH.at - now);
+export function untilSession(now = Date.now(), at: number = LAUNCH.at) {
+  const left = Math.max(0, at - now);
   const pad = (n: number) => String(n).padStart(2, '0');
   return {
     d: pad(Math.floor(left / 86_400_000)),

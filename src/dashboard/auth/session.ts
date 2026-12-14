@@ -1,3 +1,5 @@
+import { forgetAmaPopup } from '../amaPopup/event';
+
 /**
  * No backend yet: one demo account, and a session flag in localStorage so the
  * sign-in and log-out moves can be tried end to end.
@@ -20,4 +22,6 @@ export function register(email: string) {
 
 export function signOut() {
   try { localStorage.removeItem(KEY); } catch { /* private mode */ }
+  // the RTX AMA On X popup greets the next sign-in again (amaPopup/AmaPopup.tsx)
+  forgetAmaPopup();
 }

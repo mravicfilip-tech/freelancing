@@ -25,6 +25,11 @@ const VOICES = ['#aeb0ff', '#d9f24e', '#7fd6ff'].slice(0, LAUNCH.voices);
 /** no questions to show: the player stands on its own, centred */
 const SOLO = LAUNCH.questions.length === 0;
 const BARS = 40;
+
+/** What the player's bar and facts say. The slider card's session by default; the dashboard's
+ *  AMA popup (amaPopup/) passes its own. */
+export type AirInfo = { badge: string; at: number; day: string; dateShort: string; time: string; format: string; live: boolean };
+const CARD_INFO: AirInfo = { badge: LAUNCH.badge, at: LAUNCH.at, day: LAUNCH.day, dateShort: LAUNCH.dateShort, time: LAUNCH.time, format: LAUNCH.format, live: AMA_LIVE };
 /** who has the floor, bar by bar: [from, to, voice] */
 const TURNS: [number, number, number][] = [
   [0, 9, 0],
@@ -72,14 +77,14 @@ export function rounded(w: number, h: number, r: number): [number, number][] {
 }
 
 /** the time to the session, ticking: days, hours, minutes and seconds, and Live now once it is on */
-function Countdown() {
+function Countdown({ info }: { info: AirInfo }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
-  if (AMA_LIVE || now >= LAUNCH.at) return <span className="lo__clock lo__clock--live">Live now</span>;
-  const { d, h, m, s } = untilSession(now);
+  if (info.live || now >= info.at) return <span className="lo__clock lo__clock--live">Live now</span>;
+  const { d, h, m, s } = untilSession(now, info.at);
   return (
     <span className="lo__clock">
       <small>Starts in</small>
@@ -91,19 +96,19 @@ function Countdown() {
 
 /** the session's facts under the recording: the day, the hour in UTC and the visitor's own hour
  *  (or the format, where their own hour is UTC anyway) */
-function facts() {
-  const local = localStart();
+function facts(info: AirInfo) {
+  const local = localStart(info.at);
   return [
-    { label: 'Date', value: `${LAUNCH.day} ${LAUNCH.dateShort}` },
-    { label: 'Time', value: LAUNCH.time },
-    local ? { label: 'Your time', value: local } : { label: 'Format', value: LAUNCH.format },
+    { label: 'Date', value: `${info.day} ${info.dateShort}` },
+    { label: 'Time', value: info.time },
+    local ? { label: 'Your time', value: local } : { label: 'Format', value: info.format },
   ];
 }
 
 /** each recording's own wire, for the idle surges */
 const zaps = new WeakMap<Element, Electric>();
 
-export function OnAirArt({ ctl, running, drawn = true }: ArtProps) {
+export function OnAirArt({ ctl, running, drawn = true, info = CARD_INFO }: ArtProps & { info?: AirInfo }) {
   const host = useRef<HTMLDivElement>(null);
   const fx = useRef<HTMLCanvasElement>(null);
   const own = useRef<Electric | null>(null);
@@ -188,13 +193,13 @@ export function OnAirArt({ ctl, running, drawn = true }: ArtProps) {
         <div ref={host} className="lo__player">
           <div className="lo__art">
             <div className="lo__bar">
-              <span className="lo__live">{LAUNCH.badge}</span>
+              <span className="lo__live">{info.badge}</span>
               <span className="lo__voices" aria-hidden="true">
                 {VOICES.map((c) => (
                   <i key={c} style={{ '--c': c } as React.CSSProperties} />
                 ))}
               </span>
-              <Countdown />
+              <Countdown info={info} />
             </div>
             {/* the recording: each founder's voice in their colour, played up to the playhead */}
             <div ref={recRef} className="lo__rec" aria-hidden="true">
@@ -220,7 +225,7 @@ export function OnAirArt({ ctl, running, drawn = true }: ArtProps) {
             </div>
             {/* when it is, read at a glance, where the transport was */}
             <div className="lo__facts">
-              {facts().map((f) => (
+              {facts(info).map((f) => (
                 <div key={f.label} className="lo__fact">
                   <span>{f.label}</span>
                   <b>{f.value}</b>

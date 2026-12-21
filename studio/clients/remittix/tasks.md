@@ -25,13 +25,15 @@ Task format
 
 ## In progress
 
-- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md
+- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Preview https://remittix-rayutby41-filip-mravic-s-projects.vercel.app from website claude/rtx-airdrop-pass ecf3438, off main 7d982b7. Not live
   - [x] Leo's mock and words saved to the brief
   - [x] Filip's answers to the kickoff, the hardened eight defaults, taking over now ("yes go, take over now", 21 Dec)
-  - [ ] Parachute and gold RTX box art in Leo's look
-  - [ ] The popup in the Santa's beats, opening the homepage ahead of the Christmas one
-  - [ ] Shots at 1920, 1440 and 390, reduced motion, baselint
-  - [ ] Preview link for Filip
+  - [x] Parachute and lime RTX box art in Leo's look, render A of two (16 Weave credits, Filip approved)
+  - [x] The popup in the Santa's beats, opening the homepage ahead of the Christmas one
+  - [x] Shots at 1920, 1440 and 390, reduced motion, baselint, the page under it unchanged with 0 changed pixels
+  - [x] Preview link for Filip
+  - [ ] /uireview, no open sev 1
+  - [ ] Filip's go live line for the preview
   - [ ] The real dashboard address for the button, Filip to add
 
 - remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8

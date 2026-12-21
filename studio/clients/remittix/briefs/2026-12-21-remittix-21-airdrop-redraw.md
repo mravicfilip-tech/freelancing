@@ -77,3 +77,25 @@ ground band under the box, and the hot air balloon reading of "baloon".
 Starts fresh from this file, tasks.md and the client rules, on claude/rtx-airdrop-pass. The
 /uireview ledger for remittix-21 needs Filip's "drop remittix-21" line before the redraw gets its
 own round 1.
+
+## Built, 21 Dec
+
+Website 3fb79b1 on claude/rtx-airdrop-pass.
+
+- Art. Filip asked for Nano Banana 2 and the robot Santa's finish after the GPT Image 2.6 and Nano
+  Banana Pro pairs read cartoonish (taste.md 13:25). The hero is Nano Banana 2 run
+  5009a4db, the clouds run 30ab0e22, with Santa and the Mystery Box from the live site as the finish
+  reference. The hero came on flat cyan and was keyed out. Its crate carried an invented glyph,
+  painted out and replaced with the real Remittix mark pressed into the lacquer. The suspension lines
+  were shortened to 35% so the hero fits the ticket. It ships as two layers, `hero-rig.webp` and
+  `hero-crate.webp`. The distant drops are the same hero, small and softened, not render B, which
+  reads cartoonish beside it. Render A (`parachute.webp`) is removed.
+- Size. The hero is 440 units wide, not the planned 560. Its crown crosses the rim by 40, clears the
+  title by about 31, and the crate lands 23 above the ticket's floor. At 560 this render would end
+  about 120 units below the ticket, over the button.
+- Ticket at 880 wide and top 375, button at 896, small print at 982. On a phone the ticket sits at
+  404.
+- F3 fixed, the button is inert until its rise ends.
+- The page under the popup, session seen, reduced motion, images loaded, matches 7d982b7 at 1920,
+  1440 and 390, except one small moving spot that differs by the same amount between two shots of
+  7d982b7 itself.

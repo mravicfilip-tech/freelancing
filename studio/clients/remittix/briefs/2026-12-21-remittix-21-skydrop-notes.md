@@ -62,7 +62,12 @@ neon tube chevrons 56 apart. Not yet on a preview.
 
 - Note 5. The backdrop glow becomes a wider oval that eases out over many stops to nothing at its
   rim, with no straight falloff, so no contour shows anywhere on the night.
-- Note 6. The README keeps lime `#D9F24E` to corner marks and the countdown dot, and the crate is
+- Note 6, Filip's answer, "I want the lime to be on the stroke/electric border that kinda overflows
+  on the clouds as shadow barely". So a second electric wire in lime on the same outline, shown
+  only round the two lower corners by a soft mask and fading into the violet wire along the bottom
+  and the sides, surging with it. Its light reaches the lapping clouds at 10 to 15% at most and
+  fades to nothing. No lime on the clouds themselves. Taste entry 14:30. Superseded below.
+- Note 6, first proposal (superseded). The README keeps lime `#D9F24E` to corner marks and the countdown dot, and the crate is
   the one exception, from Leo's art. Lime in the clouds is Filip's ruling to make. Proposed as the
   crate's own light, a soft lime underglow on the cloud bottoms nearest the crate, strongest beside
   it and gone by the ticket's corners, rising with the crate's landing light at 2.4s. Logged as a

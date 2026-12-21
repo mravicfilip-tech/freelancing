@@ -44,3 +44,26 @@ Filip "and go execute all". Website a34a9ce, preview remittix-5xzpg8v0i. Clouds 
 masks past the frame, drops in a full screen night layer floating in from 0.6s, chevrons on
 `?chev=1|2|3` with 3 as the default until a pick. Also hidden the hero until its 0.8s drop, it
 peeked in at the top of a short window before. The page under the popup matches 7d982b7.
+
+## Round 2 notes, 21 Dec, on the chevron pick
+
+Built first, Filip's pick "bring the chevrons closer together, use option 1", website 8d1473d, the
+neon tube chevrons 56 apart. Not yet on a preview.
+
+5. "this glow here needs to be better executed". Boxed, three patches of night left of the title,
+   right of the title and far left of the ticket, at 2000 by 1019. All three sit on the edge of the
+   backdrop's violet oval (`.ai .lsi__backdrop`, `radial-gradient(46% 38% at 50% 60%, rgb(106 76
+   255 / 24%), transparent 72%)`). It falls in a straight line from 24% to nothing, so where it
+   reaches zero it reads as a faint contour.
+6. "can we make this part have lime green part?". Boxed, the clouds lapping over the ticket's lower
+   left and lower right corners, either side of the crate.
+
+## Proposed fix, notes 5 and 6, waiting on Filip's go
+
+- Note 5. The backdrop glow becomes a wider oval that eases out over many stops to nothing at its
+  rim, with no straight falloff, so no contour shows anywhere on the night.
+- Note 6. The README keeps lime `#D9F24E` to corner marks and the countdown dot, and the crate is
+  the one exception, from Leo's art. Lime in the clouds is Filip's ruling to make. Proposed as the
+  crate's own light, a soft lime underglow on the cloud bottoms nearest the crate, strongest beside
+  it and gone by the ticket's corners, rising with the crate's landing light at 2.4s. Logged as a
+  taste ruling once Filip says go.

@@ -1,0 +1,10 @@
+{
+  "name": "Open the dashboard from the Airdrop Pass popup",
+  "job": "A visitor presses View in dashboard and reaches the same place the site's Login goes",
+  "start": "/?airdrop",
+  "maxClicks": 1,
+  "steps": [
+    { "click": "View in dashboard" },
+    { "expect": "Login" }
+  ]
+}

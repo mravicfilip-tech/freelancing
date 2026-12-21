@@ -1,0 +1,11 @@
+{
+  "name": "Close the Airdrop Pass popup and land on the page",
+  "job": "A visitor closes the RTX Airdrop Pass popup and lands on the hero with its words and nav back",
+  "start": "/?airdrop",
+  "maxClicks": 1,
+  "steps": [
+    { "click": "Close the RTX Airdrop Pass" },
+    { "expect": "With Every Buy." },
+    { "expect": "Buy $RTX" }
+  ]
+}

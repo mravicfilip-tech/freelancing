@@ -23,6 +23,10 @@ Task format
 
 ## Backlog
 
+- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md
+  - [x] Leo's mock and words saved to the brief
+  - [ ] Filip's answers to the kickoff
+
 ## In progress
 
 - remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8

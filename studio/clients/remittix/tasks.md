@@ -25,14 +25,6 @@ Task format
 
 ## In progress
 
-- remittix-23 Airdrop Pass, the load flicker and a more exciting drop. Filip on 21 Dec after go live, "the site flickers on load", "make this part when parachute drops more EXCITING". Website claude/rtx-airdrop-pass off live 90ded3b
-  - [x] Flicker reproduced, two light flashes on a throttled load, the bare page while the script loads and the popup's night faded from 0
-  - [x] Flicker fixed, website 2b980a6, preview https://remittix-ld58z2lk4-filip-mravic-s-projects.vercel.app
-  - [x] Filip's go live line for the flicker fix ("Push live", 21 Dec). Live from 2b980a6 on remittix-gamma, dpl_CFFuknXa9y1iAiUyKBUMB1zyBYBf, website main fast-forwarded 90ded3b to 2b980a6. The three drops stay off main
-  - [x] Three drops on ?drop=1|2|3, website 3e49f3b, preview https://remittix-l4k91yivk-filip-mravic-s-projects.vercel.app, board in briefs/refs/2026-12-21-remittix-21-drop-board.jpg
-  - [x] Filip's pick of the drop, 3 Through the camera ("Go with 3 please"), the default in website 35b2ac8, preview https://remittix-d37xgit1k-filip-mravic-s-projects.vercel.app
-  - [ ] Filip's go live line for that preview (his "Push to live" came before the link)
-
 - remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8
   - [x] Sleigh popup and hero slide at rest, dark and light, 1920, 1440 and 390, as an import
   - [x] Sleigh, box and goodies as separate image layers
@@ -148,6 +140,14 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-23 Airdrop Pass, the load flicker and a more exciting drop. Filip on 21 Dec after go live, "the site flickers on load", "make this part when parachute drops more EXCITING". Website claude/rtx-airdrop-pass off live 90ded3b
+  - [x] Flicker reproduced, two light flashes on a throttled load, the bare page while the script loads and the popup's night faded from 0
+  - [x] Flicker fixed, website 2b980a6, preview https://remittix-ld58z2lk4-filip-mravic-s-projects.vercel.app
+  - [x] Filip's go live line for the flicker fix ("Push live", 21 Dec). Live from 2b980a6 on remittix-gamma, dpl_CFFuknXa9y1iAiUyKBUMB1zyBYBf, website main fast-forwarded 90ded3b to 2b980a6. The three drops stay off main
+  - [x] Three drops on ?drop=1|2|3, website 3e49f3b, preview https://remittix-l4k91yivk-filip-mravic-s-projects.vercel.app, board in briefs/refs/2026-12-21-remittix-21-drop-board.jpg
+  - [x] Filip's pick of the drop, 3 Through the camera ("Go with 3 please"), the default in website 35b2ac8, preview https://remittix-d37xgit1k-filip-mravic-s-projects.vercel.app
+  - [x] Filip's go live line for that preview ("push drop 3 live", 21 Dec). Live from 35b2ac8 on remittix-gamma, dpl_9oYoFmXxvFWxRSVovUDohG477Pk2, website main fast-forwarded 2b980a6 to 35b2ac8. Client repo not touched
 
 - remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Live from website main 90ded3b on https://remittix-gamma.vercel.app (Sky drop, its hero slide in place of the Christmas one), shipped from preview hkksrchfd
   - [x] Leo's mock and words saved to the brief

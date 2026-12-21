@@ -30,7 +30,8 @@ Task format
   - [x] Flicker fixed, website 2b980a6, preview https://remittix-ld58z2lk4-filip-mravic-s-projects.vercel.app
   - [x] Filip's go live line for the flicker fix ("Push live", 21 Dec). Live from 2b980a6 on remittix-gamma, dpl_CFFuknXa9y1iAiUyKBUMB1zyBYBf, website main fast-forwarded 90ded3b to 2b980a6. The three drops stay off main
   - [x] Three drops on ?drop=1|2|3, website 3e49f3b, preview https://remittix-l4k91yivk-filip-mravic-s-projects.vercel.app, board in briefs/refs/2026-12-21-remittix-21-drop-board.jpg
-  - [ ] Filip's pick of the drop
+  - [x] Filip's pick of the drop, 3 Through the camera ("Go with 3 please"), the default in website 35b2ac8, preview https://remittix-d37xgit1k-filip-mravic-s-projects.vercel.app
+  - [ ] Filip's go live line for that preview (his "Push to live" came before the link)
 
 - remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8
   - [x] Sleigh popup and hero slide at rest, dark and light, 1920, 1440 and 390, as an import

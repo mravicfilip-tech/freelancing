@@ -25,6 +25,10 @@ so the lesson outlives the context window.
   copy's `node_modules/puppeteer-core`. Cost a retry on 21 Dec.
 - `walk.mjs` clicks about 5ms after load, so a popup button that rises in late reads as a dead end.
   Shoot the click by hand after the rise in before calling it a defect. Seen on 21 Dec.
+- remittix-website's home at 1920 has a scroll driven payout scene (`.ec-run`, y about 4100) that
+  lands in one of two states from run to run, the Payout run card or a blank panel, a 1.27% diff
+  (294,250 pixels) even between two shots of the same commit. Shoot the baseline and the branch back
+  to back before calling it a regression. Cost three reshoots on 21 Dec.
 
 ## Network
 

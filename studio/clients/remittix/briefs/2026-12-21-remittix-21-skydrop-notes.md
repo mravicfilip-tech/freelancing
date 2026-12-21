@@ -72,3 +72,11 @@ neon tube chevrons 56 apart. Not yet on a preview.
   crate's own light, a soft lime underglow on the cloud bottoms nearest the crate, strongest beside
   it and gone by the ticket's corners, rising with the crate's landing light at 2.4s. Logged as a
   taste ruling once Filip says go.
+
+## Round 2 built, 21 Dec
+
+Filip "Go on both". Website 24891a8, preview remittix-grh1my2id. A second electric wire in lime on
+the ticket's outline, masked to its two lower corners, its light on the lapping clouds at 13% at
+most from 0.9s. The backdrop's violet oval widened to 72% by 64% and eased over eight stops to
+nothing. Baselint clean. The page under the popup matches 7d982b7, once the payout scene's two
+state flake was ruled out (env.md).

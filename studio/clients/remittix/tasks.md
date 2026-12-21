@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Website claude/rtx-airdrop-pass 24891a8 (Sky drop), off main 7d982b7. Preview https://remittix-grh1my2id-filip-mravic-s-projects.vercel.app shows Sky drop with both notes rounds. Not live
+- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Website claude/rtx-airdrop-pass c600181 (Sky drop), off main 7d982b7. Preview https://remittix-qfoxpqiu1-filip-mravic-s-projects.vercel.app shows Sky drop with every note so far. Not live
   - [x] Leo's mock and words saved to the brief
   - [x] Filip's answers to the kickoff, the hardened eight defaults, taking over now ("yes go, take over now", 21 Dec)
   - [x] Parachute and lime RTX box art in Leo's look, render A of two (16 Weave credits, Filip approved)
@@ -41,6 +41,7 @@ Task format
   - [x] Notes round, cloud edges, drop blur, drops floating in, website a34a9ce, preview https://remittix-5xzpg8v0i-filip-mravic-s-projects.vercel.app
   - [x] Filip's pick of the chevron finish, 1 the neon tube, set 56 apart (website 8d1473d)
   - [x] Notes round 2, lime on the wire's lower corners and the softer backdrop glow, website 24891a8, preview https://remittix-grh1my2id-filip-mravic-s-projects.vercel.app
+  - [x] The lime wire over the clouds, stronger and glowing, website c600181, preview https://remittix-qfoxpqiu1-filip-mravic-s-projects.vercel.app
   - [ ] Filip's answer, does the client see chevron finishes 2 and 3 (?chev=2|3)
   - [ ] /uireview on the redraw, no open sev 1
   - [ ] Filip's go live line for the preview

@@ -83,7 +83,7 @@ state flake was ruled out (env.md).
 
 ## Round 3 notes, 21 Dec, on preview inlr827zd (website 4162e96)
 
-7. "they should be more blurred when entering the clouds". Built at website 2c1f1d0 or later, a fog
+7. "they should be more blurred when entering the clouds". Built at website 1eac70a, a fog
    oval under each side bank with a 9px backdrop blur.
 8. "use diff colors for the boxes". The green, indigo and orange of the wallet cards read as dark
    and alike. A board of three sets in `refs/2026-12-21-remittix-21-crate-colours-board.png`, 1

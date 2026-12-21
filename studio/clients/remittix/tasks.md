@@ -25,33 +25,6 @@ Task format
 
 ## In progress
 
-- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Website claude/rtx-airdrop-pass 90ded3b (Sky drop and its hero slide), off main 7d982b7. Preview https://remittix-hkksrchfd-filip-mravic-s-projects.vercel.app shows Sky drop with every note so far. Not live
-  - [x] Leo's mock and words saved to the brief
-  - [x] Filip's answers to the kickoff, the hardened eight defaults, taking over now ("yes go, take over now", 21 Dec)
-  - [x] Parachute and lime RTX box art in Leo's look, render A of two (16 Weave credits, Filip approved)
-  - [x] The popup in the Santa's beats, opening the homepage ahead of the Christmas one
-  - [x] Shots at 1920, 1440 and 390, reduced motion, baselint, the page under it unchanged with 0 changed pixels
-  - [x] Preview link for Filip
-  - [x] /uireview round 1 on the first scene, the halo rings and the 11px phone fee fixed in 2a20c4f
-  - [x] Filip's look, the first scene rejected as too thin, another round (12:58)
-  - [x] Filip's yes on the round 2 plan, and his answer on the canopy crossing the rim ("Build Sky drop", 13:02)
-  - [x] Renders, three pairs approved (GPT Image 2.6 16 credits and Nano Banana Pro 22, both called cartoonish; Nano Banana 2 18, used)
-  - [x] The redrawn scene built, website 3fb79b1, shots at 1920, 1440 and 390, baselint, the page under it unchanged
-  - [x] Preview link for Filip, https://remittix-qsjeg0501-filip-mravic-s-projects.vercel.app (3fb79b1)
-  - [x] Notes round, cloud edges, drop blur, drops floating in, website a34a9ce, preview https://remittix-5xzpg8v0i-filip-mravic-s-projects.vercel.app
-  - [x] Filip's pick of the chevron finish, 1 the neon tube, set 56 apart (website 8d1473d)
-  - [x] Notes round 2, lime on the wire's lower corners and the softer backdrop glow, website 24891a8, preview https://remittix-grh1my2id-filip-mravic-s-projects.vercel.app
-  - [x] The lime wire over the clouds, stronger and glowing, website c600181, preview https://remittix-qfoxpqiu1-filip-mravic-s-projects.vercel.app
-  - [x] RTX coins falling in the night and a colour per distant crate, website 4162e96, preview https://remittix-inlr827zd-filip-mravic-s-projects.vercel.app
-  - [x] Round 3, fog behind the side banks, token colour crates, random falls, electricity in the clouds, website 4f1473b, preview https://remittix-bko63x65a-filip-mravic-s-projects.vercel.app
-  - [x] Bare falling coins, a smooth lime glow, website d3414ac
-  - [x] The Airdrop hero slide in place of the Christmas one, the popup flying into it, website 09ffccf, preview https://remittix-mphluguri-filip-mravic-s-projects.vercel.app
-  - [x] Falls dealt evenly across both sides, the button reads Get Airdrop Pass, website 90ded3b, preview https://remittix-hkksrchfd-filip-mravic-s-projects.vercel.app
-  - [ ] Filip's answer, does the client see chevron finishes 2 and 3 (?chev=2|3)
-  - [ ] /uireview on the redraw, no open sev 1
-  - [ ] Filip's go live line for the preview
-  - [ ] The real dashboard address for the button, Filip to add
-
 - remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8
   - [x] Sleigh popup and hero slide at rest, dark and light, 1920, 1440 and 390, as an import
   - [x] Sleigh, box and goodies as separate image layers
@@ -142,7 +115,9 @@ Task format
   - [x] The same 14 gallop frames keyed again at 1280 wide, 1.17 MB, frame for frame with the live loop
   - [x] srcset picks it on 2x screens only, 1x screens keep the 640 file
   - [x] Before and after shots, sharpness 117 to 330 at 1440 on 2x, layout unchanged
-  - [ ] Filip's go live line for the preview
+  - [x] Filip's go live line for the preview, "publish live" on hkksrchfd (21 Dec)
+  - [x] Live, website main 90ded3b, https://remittix-gamma.vercel.app
+  - [x] Golden screen airdrop-pass-popup
 
 - remittix-18 RTX AMA On X popup on the dashboard, Sun 20 Dec 4pm UTC. Leo via Filip on 14 Dec. Live from bf503880 on https://remittix-dashboard-ivory.vercel.app/dashboard, freelancing claude/rtx-dash-ama-popup, was 1e9391f8. Client repo dashboard 6dab384
   - [x] Kickoff answers, the event card enlarged, each sign-in until closed, popup only and no slider card (Filip 10:46)
@@ -165,6 +140,35 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Live from website main 90ded3b on https://remittix-gamma.vercel.app (Sky drop, its hero slide in place of the Christmas one), shipped from preview hkksrchfd
+  - [x] Leo's mock and words saved to the brief
+  - [x] Filip's answers to the kickoff, the hardened eight defaults, taking over now ("yes go, take over now", 21 Dec)
+  - [x] Parachute and lime RTX box art in Leo's look, render A of two (16 Weave credits, Filip approved)
+  - [x] The popup in the Santa's beats, opening the homepage ahead of the Christmas one
+  - [x] Shots at 1920, 1440 and 390, reduced motion, baselint, the page under it unchanged with 0 changed pixels
+  - [x] Preview link for Filip
+  - [x] /uireview round 1 on the first scene, the halo rings and the 11px phone fee fixed in 2a20c4f
+  - [x] Filip's look, the first scene rejected as too thin, another round (12:58)
+  - [x] Filip's yes on the round 2 plan, and his answer on the canopy crossing the rim ("Build Sky drop", 13:02)
+  - [x] Renders, three pairs approved (GPT Image 2.6 16 credits and Nano Banana Pro 22, both called cartoonish; Nano Banana 2 18, used)
+  - [x] The redrawn scene built, website 3fb79b1, shots at 1920, 1440 and 390, baselint, the page under it unchanged
+  - [x] Preview link for Filip, https://remittix-qsjeg0501-filip-mravic-s-projects.vercel.app (3fb79b1)
+  - [x] Notes round, cloud edges, drop blur, drops floating in, website a34a9ce, preview https://remittix-5xzpg8v0i-filip-mravic-s-projects.vercel.app
+  - [x] Filip's pick of the chevron finish, 1 the neon tube, set 56 apart (website 8d1473d)
+  - [x] Notes round 2, lime on the wire's lower corners and the softer backdrop glow, website 24891a8, preview https://remittix-grh1my2id-filip-mravic-s-projects.vercel.app
+  - [x] The lime wire over the clouds, stronger and glowing, website c600181, preview https://remittix-qfoxpqiu1-filip-mravic-s-projects.vercel.app
+  - [x] RTX coins falling in the night and a colour per distant crate, website 4162e96, preview https://remittix-inlr827zd-filip-mravic-s-projects.vercel.app
+  - [x] Round 3, fog behind the side banks, token colour crates, random falls, electricity in the clouds, website 4f1473b, preview https://remittix-bko63x65a-filip-mravic-s-projects.vercel.app
+  - [x] Bare falling coins, a smooth lime glow, website d3414ac
+  - [x] The Airdrop hero slide in place of the Christmas one, the popup flying into it, website 09ffccf, preview https://remittix-mphluguri-filip-mravic-s-projects.vercel.app
+  - [x] Falls dealt evenly across both sides, the button reads Get Airdrop Pass, website 90ded3b, preview https://remittix-hkksrchfd-filip-mravic-s-projects.vercel.app
+  - [ ] Filip's answer, does the client see chevron finishes 2 and 3 (?chev=2|3)
+  - [ ] /uireview on the redraw, no open sev 1 (skipped, Filip's go live line came first)
+  - [x] Filip's go live line for the preview, "publish live" on hkksrchfd (21 Dec)
+  - [x] Live, website main 90ded3b, https://remittix-gamma.vercel.app
+  - [x] Golden screen airdrop-pass-popup
+  - [ ] The real dashboard address for the button, Filip to add
 
 - remittix-22 The Airdrop Pass popup in the dashboard too. Withdrawn by Filip, "nevermind this was my mistake keep it on website" (21 Dec). Filip on 21 Dec, "needs to be a popup also on the dasboard", website keeps it. Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Live dashboard bf50388 on claude/rtx-dash-ama-popup
   - [x] Where the dashboard stands, what the popup needs from the website

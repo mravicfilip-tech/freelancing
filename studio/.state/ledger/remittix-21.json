@@ -1,0 +1,75 @@
+{
+  "task": "remittix-21",
+  "repo": "/home/user/remittix-website-airdrop",
+  "client": "remittix",
+  "trigger": "auto",
+  "openedAt": "2026-12-21T12:46:11.245Z",
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "c8a063216428c2625fd8f79ed96d6c47eaaf06b0",
+      "at": "2026-12-21T12:54:27.237Z",
+      "score": 4.8
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 1,
+      "where": "src/components/FigmaHero/airdrop/AirdropIntro.css:157-169 (.ai__halo)",
+      "what": "Halo is a flat disc with a 1px inset ring and two solid box-shadow rings, each ending on a hard edge. Repeats the REJECTED 2026-12-11 11:30 entry and breaks the accepted rule that light never has a visible end. Seen in code only. Expected a radial fade to 0, as .aat__aura does.",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 2,
+      "where": "airdrop@390 .lsi__kicker (LaunchIntro.css:399, used by AirdropIntro.tsx:196)",
+      "what": "On a phone the Delivery fee $29.99 line is 11px, under the 12px floor, and it is the one commercial fact before the button. Expected 12px or more. Size shared with the Christmas popup.",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 3,
+      "where": "src/components/FigmaHero/airdrop/AirdropIntro.tsx:93 and 211",
+      "what": "The button rises in at 3.3s and rests at about 3.9s. Before that it is opacity 0 but still focusable and clickable, so Tab plus Enter can press an invisible View in dashboard. Also why the walker dead ends.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F4",
+      "sev": 3,
+      "where": "src/components/FigmaHero/ticketVariant.ts:19-38",
+      "what": "airdropIntroWanted uses seen(), true when the shared remittix.opener flag is set or sessionStorage is blocked, so a private mode visitor or one who met another popup this session never sees it. home@1440 and home@390 after shots show no popup.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F5",
+      "sev": 3,
+      "where": "src/components/FigmaHero/airdrop/AirdropIntro.css:12,15,60",
+      "what": "baselint z-index 1, 4 and 1 are off the 0 to 60 by tens scale.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F6",
+      "sev": 3,
+      "where": "src/components/FigmaHero/airdrop/AirdropTicket.css:93",
+      "what": "baselint z-index 2 on .aat__drop is off the 0 to 60 by tens scale.",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F7",
+      "sev": 3,
+      "where": "src/components/FigmaHero/airdrop/AirdropTicket.css:40",
+      "what": "baselint .aat__brand font-size 34 is off the 32 or 40 scale. It is SVG user units that scale with the ticket, polish only.",
+      "status": "open",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-21T12:55:55.043Z"
+}

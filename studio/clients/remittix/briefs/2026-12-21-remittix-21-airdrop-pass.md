@@ -31,4 +31,18 @@ Forwarded by Filip on 21 Dec, from Leo at 12.40. Screenshot in `refs/2026-12-21-
 
 ## Kickoff
 
-Sent 21 Dec, waiting on Filip.
+Hardened and approved on 21 Dec, "yes go, take over now".
+
+1. The Airdrop Pass opens the homepage now, ahead of the Christmas popup. Christmas keeps its hero
+   slide until 1 Jan.
+2. Motion in the Santa's beats. Leo's ticket traces in with the electric wire, the parachute drops
+   in swaying with the gold RTX box, the box lands in the ticket with a flash and the chevrons pulse
+   down, then the title, price and button rise. About as long as the Santa's. Reduced motion goes
+   straight to the end.
+3. No Airdrop hero slide, so closing fades the popup out to the page.
+4. Parachute and box as 3D art in Leo's look, the way the sleigh was made.
+5. Leo's words only, Optional kept, plus his line "Prefer to claim your RTX yourself? No pass is
+   required." Every visitor sees it.
+6. "View in dashboard" in the site's indigo primary button, not Leo's yellow.
+7. Until Filip adds the real dashboard address, the button goes where the site's Login goes.
+8. Baseline website main 7d982b7. Done is a preview at 1920, 1440 and 390, no open sev 1.

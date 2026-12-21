@@ -20,6 +20,11 @@ so the lesson outlives the context window.
   once, at round end.
 - Several 3D builders shooting at once pushed the load to 18 on 4 cores. A heavy 3D slice goes to its
   own cloud session on a `<branch>-<slice>` branch rather than a fourth builder in the same container.
+- `shoot.mjs` and `walk.mjs` stop with "puppeteer-core was not found" in a fresh container. Install
+  it once in the scratchpad (`npm i puppeteer-core`) and export `PUPPETEER_CORE_PATH` to that
+  copy's `node_modules/puppeteer-core`. Cost a retry on 21 Dec.
+- `walk.mjs` clicks about 5ms after load, so a popup button that rises in late reads as a dead end.
+  Shoot the click by hand after the rise in before calling it a defect. Seen on 21 Dec.
 
 ## Network
 

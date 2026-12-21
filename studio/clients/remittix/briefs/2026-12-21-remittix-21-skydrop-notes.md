@@ -11,13 +11,19 @@ Filip on 21 Dec, over 1920 shots of the preview, one after another.
 3. "execute these lines better". Boxed, the three chevrons on the stub (`.aat__chev`, flat
    `#cdc3ff` strokes 9 units wide with round caps). Leo's three down chevrons stay, only their
    execution changes. Beside the photoreal crate and clouds they read as flat clip art (inferred).
+4. "these kinda float in randomly". Boxed, the empty night above the left distant drop, at 1920 on
+   a tall window. Each drop falls in a column as tall as the popup frame (`.ai__fall`, translateY
+   -22% to 104%), so it appears out of nothing at the frame's top edge, mid screen, instead of
+   falling in from the top of the sky.
 
-## Proposed fix, all three notes, waiting on Filip's go
+## Proposed fix, all four notes, waiting on Filip's go
 
 - The side banks and laps run past the frame into the night and each fades to nothing on its own
   oval mask, so no cloud ends on a straight line. The frame clips nothing on the sides.
-- The distant drops blur to about 3px, the farthest to about 4px, a little dimmer, and sit inside
-  the frame clear of any side fade.
+- The distant drops (notes 2 and 4) move out of the frame into the full screen night. Each falls
+  from above the top of the window to below its bottom, so it is already falling when it comes into
+  view and never appears or vanishes in the open. They stay beside the popup, blur to about 3px,
+  the farthest to about 4px, a little dimmer, with no side fade slicing them.
 - The chevrons are micro detail, so they go on one numbered board of three, built in the real
   popup, and Filip answers with a number.
   1. Neon tube. A white hot core with an indigo glow, like the crate's light strip, and a pulse

@@ -50,8 +50,8 @@ so the lesson outlives the context window.
   log and say its state is unconfirmed.
 - remittix-website has no `.vercel` folder in a fresh clone. It deploys to the project `remittix`,
   linked by writing `.vercel/project.json` from the API's project id and team id.
-- Remittix website production deploys from website main since the Christmas Bonus, last 90ded3b on
-  21 Dec (the Airdrop Pass), with `deploy.mjs --prod --alias remittix-gamma.vercel.app` from a clean
+- Remittix website production deploys from website main since the Christmas Bonus, last 2b980a6 on
+  21 Dec (the Airdrop Pass load flicker fix), with `deploy.mjs --prod --alias remittix-gamma.vercel.app` from a clean
   checkout of main. The remittix-website-earn-open worktree line (7 Dec) is retired.
 - Remittix production hosts. The website is `remittix-gamma.vercel.app` (project `remittix`), the
   dashboard is `remittix-dashboard-ivory.vercel.app` (project `remittix-dashboard`, deployed from

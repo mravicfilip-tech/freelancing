@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Website claude/rtx-airdrop-pass 09ffccf (Sky drop and its hero slide), off main 7d982b7. Preview https://remittix-mphluguri-filip-mravic-s-projects.vercel.app shows Sky drop with every note so far. Not live
+- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Website claude/rtx-airdrop-pass 90ded3b (Sky drop and its hero slide), off main 7d982b7. Preview https://remittix-hkksrchfd-filip-mravic-s-projects.vercel.app shows Sky drop with every note so far. Not live
   - [x] Leo's mock and words saved to the brief
   - [x] Filip's answers to the kickoff, the hardened eight defaults, taking over now ("yes go, take over now", 21 Dec)
   - [x] Parachute and lime RTX box art in Leo's look, render A of two (16 Weave credits, Filip approved)
@@ -46,6 +46,7 @@ Task format
   - [x] Round 3, fog behind the side banks, token colour crates, random falls, electricity in the clouds, website 4f1473b, preview https://remittix-bko63x65a-filip-mravic-s-projects.vercel.app
   - [x] Bare falling coins, a smooth lime glow, website d3414ac
   - [x] The Airdrop hero slide in place of the Christmas one, the popup flying into it, website 09ffccf, preview https://remittix-mphluguri-filip-mravic-s-projects.vercel.app
+  - [x] Falls dealt evenly across both sides, the button reads Get Airdrop Pass, website 90ded3b, preview https://remittix-hkksrchfd-filip-mravic-s-projects.vercel.app
   - [ ] Filip's answer, does the client see chevron finishes 2 and 3 (?chev=2|3)
   - [ ] /uireview on the redraw, no open sev 1
   - [ ] Filip's go live line for the preview

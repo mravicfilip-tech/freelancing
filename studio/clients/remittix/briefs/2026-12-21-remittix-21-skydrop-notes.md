@@ -80,3 +80,24 @@ the ticket's outline, masked to its two lower corners, its light on the lapping 
 most from 0.9s. The backdrop's violet oval widened to 72% by 64% and eased over eight stops to
 nothing. Baselint clean. The page under the popup matches 7d982b7, once the payout scene's two
 state flake was ruled out (env.md).
+
+## Round 3 notes, 21 Dec, on preview inlr827zd (website 4162e96)
+
+7. "they should be more blurred when entering the clouds". Built at website 2c1f1d0 or later, a fog
+   oval under each side bank with a 9px backdrop blur.
+8. "use diff colors for the boxes". The green, indigo and orange of the wallet cards read as dark
+   and alike. A board of three sets in `refs/2026-12-21-remittix-21-crate-colours-board.png`, 1
+   token colours (USDT green, ETH blue, BTC orange), 2 neon (hot pink, cyan, amber), 3 precious
+   metal (gold, silver, rose gold). Waiting on a number.
+9. "and randomize their dropping more". The drops and coins fall in fixed lanes on fixed loops.
+10. "clouds should have outburts of electricity". Boxed, the indigo glows already in the cloud art,
+    in the left bank and the right.
+
+## Proposed fix, notes 9 and 10, waiting on Filip's go
+
+- Note 9. Each pass of a drop or a coin picks a new lane on its side of the popup, a new speed,
+  size and sway, and waits a random 0 to 3s before it starts, so no two passes repeat.
+- Note 10. Every 1.5 to 4s, at random, one cloud flashes from inside, a white and indigo glow at one
+  of the electric spots in the art, with a short crackle of the wire's electricity on its edge,
+  gone in about 0.3s. Now and then a second flash follows it. Clouds in the ticket included. None
+  under reduced motion.

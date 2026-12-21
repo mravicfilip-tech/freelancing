@@ -37,3 +37,10 @@ Filip on 21 Dec, over 1920 shots of the preview, one after another.
   3. Light trail. Each chevron brightest at its point and fading to nothing at both tips, with a
      soft glow, per the 11 Dec rule that light never ends on an edge.
 - Nothing else moves. Shots at 1920, 1440 and 390 before and after.
+
+## Built, 21 Dec
+
+Filip "and go execute all". Website a34a9ce, preview remittix-5xzpg8v0i. Clouds on their own oval
+masks past the frame, drops in a full screen night layer floating in from 0.6s, chevrons on
+`?chev=1|2|3` with 3 as the default until a pick. Also hidden the hero until its 0.8s drop, it
+peeked in at the top of a short window before. The page under the popup matches 7d982b7.

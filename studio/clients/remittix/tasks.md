@@ -34,7 +34,7 @@ Task format
   - [x] Preview link for Filip
   - [x] /uireview round 1 on the first scene, the halo rings and the 11px phone fee fixed in 2a20c4f
   - [x] Filip's look, the first scene rejected as too thin, another round (12:58)
-  - [ ] Filip's yes on the round 2 plan, and his answer on the canopy crossing the rim
+  - [x] Filip's yes on the round 2 plan, and his answer on the canopy crossing the rim ("Build Sky drop", 13:02)
   - [ ] Two renders, the hero parachute and the cloud set, 16 Weave credits, Filip to approve
   - [ ] The redrawn scene built, shots, baselint, preview link
   - [ ] /uireview on the redraw, no open sev 1

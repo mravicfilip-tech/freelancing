@@ -22,7 +22,10 @@ completely". Logged as REJECTED in taste.md the same turn.
 - Weave model GPT Image 2.6, id 96f53e1c-465d-44d6-90fd-38bcb9fada66, 8 credits a run at
   1152x1536, high, transparent png. Quote every run and get Filip's Approve through a prompt first.
 
-## The direction, Sky drop (proposed, waiting for Filip's yes)
+## The direction, Sky drop (approved)
+
+Filip approved it at 13:02 with "Build Sky drop", the button that also answers line 1, so the canopy
+crosses the ticket's top rim. Build it as written.
 
 Leo's ticket stays, since it is the client's design, and becomes a window on a sky full of
 drops. The reference is our own Christmas popup, which Filip accepted. It has one big hero object

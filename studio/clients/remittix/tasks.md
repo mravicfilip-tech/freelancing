@@ -25,7 +25,7 @@ Task format
 
 ## In progress
 
-- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Website claude/rtx-airdrop-pass 3fb79b1 (Sky drop), off main 7d982b7. The preview https://remittix-rayutby41-filip-mravic-s-projects.vercel.app shows the first scene, rejected. Not live
+- remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Website claude/rtx-airdrop-pass 3fb79b1 (Sky drop), off main 7d982b7. Preview https://remittix-qsjeg0501-filip-mravic-s-projects.vercel.app shows Sky drop. Not live
   - [x] Leo's mock and words saved to the brief
   - [x] Filip's answers to the kickoff, the hardened eight defaults, taking over now ("yes go, take over now", 21 Dec)
   - [x] Parachute and lime RTX box art in Leo's look, render A of two (16 Weave credits, Filip approved)
@@ -37,7 +37,7 @@ Task format
   - [x] Filip's yes on the round 2 plan, and his answer on the canopy crossing the rim ("Build Sky drop", 13:02)
   - [x] Renders, three pairs approved (GPT Image 2.6 16 credits and Nano Banana Pro 22, both called cartoonish; Nano Banana 2 18, used)
   - [x] The redrawn scene built, website 3fb79b1, shots at 1920, 1440 and 390, baselint, the page under it unchanged
-  - [ ] Preview link for Filip
+  - [x] Preview link for Filip, https://remittix-qsjeg0501-filip-mravic-s-projects.vercel.app (3fb79b1)
   - [ ] /uireview on the redraw, no open sev 1
   - [ ] Filip's go live line for the preview
   - [ ] The real dashboard address for the button, Filip to add

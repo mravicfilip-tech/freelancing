@@ -111,16 +111,6 @@ Task format
 
 ## Review
 
-- remittix-22 The Airdrop Pass on the dashboard too. Filip on 22 Dec, "Do same for dashboard as we did before". Read as a card leading the promo slider, as Token Launch, the AMA and Christmas each went on it; the popup version stays withdrawn ("nevermind this was my mistake keep it on website", 21 Dec). Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Baseline live dashboard bf50388, built on claude/rtx-dash-airdrop
-  - [x] Where the dashboard stands, what the card needs from the website
-  - [x] The card, the website popup's scene on the Christmas card's shape, Leo's words, 5fcbc423
-  - [x] The Christmas Bonus moves to second and the Golden Ticket to third, both unchanged
-  - [x] Shots at 1920, 1440 and 390 in both themes, the rest of the dashboard unchanged against live
-  - [x] /uireview, no open sev 1, one sev 2 for Filip, the button's destination
-  - [x] Preview https://remittix-dashboard-hs3hn55pk-filip-mravic-s-projects.vercel.app/dashboard, from 5fcbc423
-  - [ ] Filip's go live line for that preview
-  - [ ] Where Get Airdrop Pass goes, Filip to add. It goes to the buy panel until the pass has a checkout
-
 - remittix-19 Sharper sleigh on 2x screens. Filip on 14 Dec ("yes go"). Preview https://remittix-dqkgjznyl-filip-mravic-s-projects.vercel.app/?xmas=sleigh from website claude/rtx-sleigh-2x 814e49f, off main 4dec0f7. Not live
   - [x] The same 14 gallop frames keyed again at 1280 wide, 1.17 MB, frame for frame with the live loop
   - [x] srcset picks it on 2x screens only, 1x screens keep the 640 file
@@ -150,6 +140,18 @@ Task format
   - [ ] Filip's review of the interactive hero
 
 ## Done
+
+- remittix-22 The Airdrop Pass on the dashboard too. Filip on 22 Dec, "Do same for dashboard as we did before". Read as a card leading the promo slider, as Token Launch, the AMA and Christmas each went on it; the popup version stays withdrawn ("nevermind this was my mistake keep it on website", 21 Dec). Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Live from 5fcbc423 on https://remittix-dashboard-ivory.vercel.app/dashboard, was bf50388, on claude/rtx-dash-airdrop. Client repo dashboard still 6dab384
+  - [x] Where the dashboard stands, what the card needs from the website
+  - [x] The card, the website popup's scene on the Christmas card's shape, Leo's words, 5fcbc423
+  - [x] The Christmas Bonus moves to second and the Golden Ticket to third, both unchanged
+  - [x] Shots at 1920, 1440 and 390 in both themes, the rest of the dashboard unchanged against live
+  - [x] /uireview, no open sev 1, one sev 2 for Filip, the button's destination
+  - [x] Preview https://remittix-dashboard-hs3hn55pk-filip-mravic-s-projects.vercel.app/dashboard, from 5fcbc423
+  - [x] Filip's go live line for that preview, "Push to live" (22 Dec), live as dpl_DCqMj3pwoGMXsQUVLMzKkYAnTxYQ
+  - [x] Golden screen dashboard-airdrop-pass, kit card airdrop-pass-card
+  - [ ] The review ledger's line, ship, fix or drop
+  - [ ] Where Get Airdrop Pass goes, Filip to add. It goes to the buy panel until the pass has a checkout
 
 - remittix-23 Airdrop Pass, the load flicker and a more exciting drop. Filip on 21 Dec after go live, "the site flickers on load", "make this part when parachute drops more EXCITING". Website claude/rtx-airdrop-pass off live 90ded3b
   - [x] Flicker reproduced, two light flashes on a throttled load, the bare page while the script loads and the popup's night faded from 0

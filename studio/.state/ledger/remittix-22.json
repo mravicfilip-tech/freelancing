@@ -4,7 +4,56 @@
   "client": "remittix",
   "trigger": "auto",
   "openedAt": "2026-12-22T12:52:29.878Z",
-  "rounds": [],
-  "findings": [],
-  "cards": []
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "b13d6710e364b2d2db7bdedbd2c4a3e6a43fbdfc",
+      "at": "2026-12-22T12:58:09.602Z",
+      "score": 8
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 2,
+      "where": "/dashboard 1920/1440/390, src/dashboard/airdropPass/content.ts:21, src/dashboard/panels/AirdropCard.tsx:153",
+      "what": "Get Airdrop Pass, beside a $29.99 delivery fee, goes to #buy, the Buy $RTX form, which never mentions the pass or the fee. A buyer could pay for $RTX thinking it is the pass",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 3,
+      "where": "src/dashboard/airdropPass/AirdropTicket.css:166,209,217,250",
+      "what": "z-index 2, 3, 1 and 3 are off the base scale of 0 to 60 by tens",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 3,
+      "where": "src/dashboard/dashboard.css:1789,1824,1827",
+      "what": "z-index 1, 3 and 4 are off the base scale of 0 to 60 by tens",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F4",
+      "sev": 3,
+      "where": "src/dashboard/dashboard.css:1766-1772 .apass__glyph, src/dashboard/panels/AirdropCard.tsx:156",
+      "what": "The kicker glyph is 13px with a 1.8 stroke and the button arrow has a 1.6 stroke, the base layout expects 16, 20, 24 or 32px at 1.5",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F5",
+      "sev": 3,
+      "where": "src/dashboard/airdropPass/AirdropTicket.css:242 .aat__spark",
+      "what": "margin -7px is off the spacing scale, it only centres a 14px spark",
+      "status": "open",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-22T12:58:09.645Z"
 }

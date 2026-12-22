@@ -25,16 +25,6 @@ Task format
 
 ## In progress
 
-- remittix-22 The Airdrop Pass on the dashboard too. Filip on 22 Dec, "Do same for dashboard as we did before". Read as a card leading the promo slider, as Token Launch, the AMA and Christmas each went on it; the popup version stays withdrawn ("nevermind this was my mistake keep it on website", 21 Dec). Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Baseline live dashboard bf50388, built on claude/rtx-dash-airdrop
-  - [x] Where the dashboard stands, what the card needs from the website
-  - [x] The card, the website popup's scene on the Christmas card's shape, Leo's words, 5fcbc423
-  - [x] The Christmas Bonus moves to second and the Golden Ticket to third, both unchanged
-  - [x] Shots at 1920, 1440 and 390 in both themes, the rest of the dashboard unchanged against live
-  - [ ] /uireview, no open sev 1
-  - [x] Preview https://remittix-dashboard-hs3hn55pk-filip-mravic-s-projects.vercel.app/dashboard, from 5fcbc423
-  - [ ] Filip's go live line for that preview
-  - [ ] Where Get Airdrop Pass goes, Filip to add. It goes to the buy panel until the pass has a checkout
-
 - remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8
   - [x] Sleigh popup and hero slide at rest, dark and light, 1920, 1440 and 390, as an import
   - [x] Sleigh, box and goodies as separate image layers
@@ -120,6 +110,16 @@ Task format
   - [ ] Filip's review of the wallet page and its app screen
 
 ## Review
+
+- remittix-22 The Airdrop Pass on the dashboard too. Filip on 22 Dec, "Do same for dashboard as we did before". Read as a card leading the promo slider, as Token Launch, the AMA and Christmas each went on it; the popup version stays withdrawn ("nevermind this was my mistake keep it on website", 21 Dec). Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Baseline live dashboard bf50388, built on claude/rtx-dash-airdrop
+  - [x] Where the dashboard stands, what the card needs from the website
+  - [x] The card, the website popup's scene on the Christmas card's shape, Leo's words, 5fcbc423
+  - [x] The Christmas Bonus moves to second and the Golden Ticket to third, both unchanged
+  - [x] Shots at 1920, 1440 and 390 in both themes, the rest of the dashboard unchanged against live
+  - [x] /uireview, no open sev 1, one sev 2 for Filip, the button's destination
+  - [x] Preview https://remittix-dashboard-hs3hn55pk-filip-mravic-s-projects.vercel.app/dashboard, from 5fcbc423
+  - [ ] Filip's go live line for that preview
+  - [ ] Where Get Airdrop Pass goes, Filip to add. It goes to the buy panel until the pass has a checkout
 
 - remittix-19 Sharper sleigh on 2x screens. Filip on 14 Dec ("yes go"). Preview https://remittix-dqkgjznyl-filip-mravic-s-projects.vercel.app/?xmas=sleigh from website claude/rtx-sleigh-2x 814e49f, off main 4dec0f7. Not live
   - [x] The same 14 gallop frames keyed again at 1280 wide, 1.17 MB, frame for frame with the live loop

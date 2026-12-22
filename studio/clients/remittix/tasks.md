@@ -141,7 +141,7 @@ Task format
 
 ## Done
 
-- remittix-22 The Airdrop Pass on the dashboard too. Filip on 22 Dec, "Do same for dashboard as we did before". Read as a card leading the promo slider, as Token Launch, the AMA and Christmas each went on it; the popup version stays withdrawn ("nevermind this was my mistake keep it on website", 21 Dec). Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Live from 5fcbc423 on https://remittix-dashboard-ivory.vercel.app/dashboard, was bf50388, on claude/rtx-dash-airdrop. Client repo dashboard still 6dab384
+- remittix-22 The Airdrop Pass on the dashboard too. Filip on 22 Dec, "Do same for dashboard as we did before". Read as a card leading the promo slider, as Token Launch, the AMA and Christmas each went on it; the popup version stays withdrawn ("nevermind this was my mistake keep it on website", 21 Dec). Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Live from 5fcbc423 on https://remittix-dashboard-ivory.vercel.app/dashboard, was bf50388, on claude/rtx-dash-airdrop. Client repo dashboard e350912
   - [x] Where the dashboard stands, what the card needs from the website
   - [x] The card, the website popup's scene on the Christmas card's shape, Leo's words, 5fcbc423
   - [x] The Christmas Bonus moves to second and the Golden Ticket to third, both unchanged
@@ -150,6 +150,7 @@ Task format
   - [x] Preview https://remittix-dashboard-hs3hn55pk-filip-mravic-s-projects.vercel.app/dashboard, from 5fcbc423
   - [x] Filip's go live line for that preview, "Push to live" (22 Dec), live as dpl_DCqMj3pwoGMXsQUVLMzKkYAnTxYQ
   - [x] Golden screen dashboard-airdrop-pass, kit card airdrop-pass-card
+  - [x] Client repo dashboard e350912, "push to repo" (22 Dec)
   - [ ] The review ledger's line, ship, fix or drop
   - [ ] Where Get Airdrop Pass goes, Filip to add. It goes to the buy panel until the pass has a checkout
 
@@ -160,6 +161,7 @@ Task format
   - [x] Three drops on ?drop=1|2|3, website 3e49f3b, preview https://remittix-l4k91yivk-filip-mravic-s-projects.vercel.app, board in briefs/refs/2026-12-21-remittix-21-drop-board.jpg
   - [x] Filip's pick of the drop, 3 Through the camera ("Go with 3 please"), the default in website 35b2ac8, preview https://remittix-d37xgit1k-filip-mravic-s-projects.vercel.app
   - [x] Filip's go live line for that preview ("push drop 3 live", 21 Dec). Live from 35b2ac8 on remittix-gamma, dpl_9oYoFmXxvFWxRSVovUDohG477Pk2, website main fast-forwarded 2b980a6 to 35b2ac8. Client repo not touched
+  - [x] Client repo website 221d3a7, "push to repo" (22 Dec), pushed with the lime dot still in it
 
 - remittix-21 RTX Airdrop Pass popup on the front page, animated like the Santa. Leo via Filip on 21 Dec. Brief in briefs/2026-12-21-remittix-21-airdrop-pass.md. Round 2 plan in briefs/2026-12-21-remittix-21-airdrop-redraw.md. Live from website main 90ded3b on https://remittix-gamma.vercel.app (Sky drop, its hero slide in place of the Christmas one), shipped from preview hkksrchfd
   - [x] Leo's mock and words saved to the brief

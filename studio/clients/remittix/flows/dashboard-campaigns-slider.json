@@ -1,0 +1,11 @@
+{
+  "name": "Turn the campaigns slider",
+  "job": "A buyer turns the slider from the Airdrop Pass to the Christmas Bonus, which still runs",
+  "start": "/dashboard",
+  "maxClicks": 1,
+  "steps": [
+    { "expect": "RTX Airdrop Pass" },
+    { "click": "Show Christmas Bonus" },
+    { "expect": "12 Days of Remittix" }
+  ]
+}

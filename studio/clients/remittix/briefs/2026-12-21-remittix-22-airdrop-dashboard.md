@@ -1,5 +1,11 @@
 # remittix-22, the RTX Airdrop Pass popup in the dashboard
 
+**22 Dec, reopened as a card.** Filip withdrew the popup on 21 Dec ("nevermind this was my mistake
+keep it on website"), then on 22 Dec asked "Do same for dashboard as we did before". Built as a card
+leading the promo slider, the way every campaign went on the dashboard, on claude/rtx-dash-airdrop off
+bf50388. The card reads Get Airdrop Pass, Filip's words on the website, and goes to the buy panel.
+The popup plan below is history.
+
 Filip on 21 Dec, during remittix-21 round 3, "This needs to be a popup also on the dasboard, not the
 website ok?". Asked back, he chose both: the website front page keeps it, and the dashboard gets the
 same popup. Its button reads Leo's "Buy Airdrop Pass" there, not "View in dashboard".

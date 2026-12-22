@@ -25,6 +25,16 @@ Task format
 
 ## In progress
 
+- remittix-22 The Airdrop Pass on the dashboard too. Filip on 22 Dec, "Do same for dashboard as we did before". Read as a card leading the promo slider, as Token Launch, the AMA and Christmas each went on it; the popup version stays withdrawn ("nevermind this was my mistake keep it on website", 21 Dec). Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Baseline live dashboard bf50388, built on claude/rtx-dash-airdrop
+  - [x] Where the dashboard stands, what the card needs from the website
+  - [x] The card, the website popup's scene on the Christmas card's shape, Leo's words, 5fcbc423
+  - [x] The Christmas Bonus moves to second and the Golden Ticket to third, both unchanged
+  - [x] Shots at 1920, 1440 and 390 in both themes, the rest of the dashboard unchanged against live
+  - [ ] /uireview, no open sev 1
+  - [x] Preview https://remittix-dashboard-hs3hn55pk-filip-mravic-s-projects.vercel.app/dashboard, from 5fcbc423
+  - [ ] Filip's go live line for that preview
+  - [ ] Where Get Airdrop Pass goes, Filip to add. It goes to the buy panel until the pass has a checkout
+
 - remittix-17 Sleigh version into Figma. Filip on 14 Dec. A new file, Remittix Christmas, screens and art (Filip 10:46). Figma https://www.figma.com/design/8bzZpMMmh7VdYRyvdEa9E8
   - [x] Sleigh popup and hero slide at rest, dark and light, 1920, 1440 and 390, as an import
   - [x] Sleigh, box and goodies as separate image layers
@@ -176,12 +186,8 @@ Task format
   - [x] Filip's go live line for the preview, "publish live" on hkksrchfd (21 Dec)
   - [x] Live, website main 90ded3b, https://remittix-gamma.vercel.app
   - [x] Golden screen airdrop-pass-popup
+  - [ ] A lime dot sits on the canopy from 0.85s to 1.95s in the live popup, the sparks showing before their burst (drops.ts, immediateRender). Found 22 Dec while porting it to the dashboard, not fixed on the website
   - [ ] The real dashboard address for the button, Filip to add
-
-- remittix-22 The Airdrop Pass popup in the dashboard too. Withdrawn by Filip, "nevermind this was my mistake keep it on website" (21 Dec). Filip on 21 Dec, "needs to be a popup also on the dasboard", website keeps it. Brief in briefs/2026-12-21-remittix-22-airdrop-dashboard.md. Live dashboard bf50388 on claude/rtx-dash-ama-popup
-  - [x] Where the dashboard stands, what the popup needs from the website
-  - [ ] Filip's answer, where Buy Airdrop Pass goes, and a branch for it
-  - [ ] The popup ported, shots, the dashboard under it unchanged, preview, /uireview
 
 - remittix-20 Remove the whole wallet popup on /wallet. Filip on 14 Dec ("remove full popup from walelt"). Live from 7d982b7 on https://remittix-gamma.vercel.app/wallet, website main 7d982b7, was 4dec0f7. Client repo website 38ea259
   - [x] WalletIntro and its CSS deleted, /wallet opens on the page on every visit and on ?intro

@@ -1,0 +1,12 @@
+{
+  "name": "Airdrop Pass card to the buy panel",
+  "job": "A buyer sees the RTX Airdrop Pass and its fee first in the campaigns slider, and its button takes them to the buy panel",
+  "start": "/dashboard",
+  "maxClicks": 1,
+  "steps": [
+    { "expect": "RTX Airdrop Pass" },
+    { "expect": "Delivery fee" },
+    { "click": "Get Airdrop Pass" },
+    { "expect": "Buy $RTX" }
+  ]
+}

@@ -1,0 +1,264 @@
+/* Leo's RTX Airdrop Pass ticket (AirdropTicket.tsx), sized by its width in its own 1000 × 540 units.
+   The parachute and its light are placed in shares of the card, so they travel and scale with it. */
+.aat {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 540;
+}
+.aat__aura {
+  position: absolute;
+  inset: -26% -12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(106 76 255 / 30%), rgb(106 76 255 / 8%) 55%, rgb(106 76 255 / 0%));
+  pointer-events: none;
+}
+.aat__card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--d-sans);
+}
+.aat__rays path {
+  fill: none;
+  stroke: rgb(190 180 255 / 7%);
+  stroke-width: 1.2;
+}
+/* the dotted line the stub tears along */
+.aat__tear {
+  fill: none;
+  stroke: rgb(214 208 255 / 55%);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 14;
+}
+.aat__brand {
+  fill: #fff;
+}
+.aat__brand text {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* the stub's chevrons, neon tubes (Filip, 21 Dec, "use option 1"): an indigo glow, a violet tube and
+   a white hot core */
+.aat__chevs path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.aat__chevGlow {
+  stroke: #6a5cff;
+  stroke-width: 16;
+  opacity: 0.9;
+}
+.aat__chevTube {
+  stroke: #9d8cff;
+  stroke-width: 9;
+}
+.aat__chevCore {
+  stroke: #fff;
+  stroke-width: 3.5;
+}
+.aat__rim {
+  fill: none;
+  stroke: #b9a8ff;
+  stroke-width: 3;
+}
+.aat__rimGlow {
+  fill: none;
+  stroke: #8f7bff;
+  stroke-width: 8;
+  opacity: 0.5;
+}
+.aat__fx {
+  position: absolute;
+  pointer-events: none;
+}
+/* The lime wire runs over the clouds (in the card's `.apass__rim`), full along the card's bottom and
+   up its lower sides, and fades out by the card's middle. Its canvas overhangs the card by 12% of
+   the card's width on every side, so the card spans 15.4% to 84.6% of its height. Only a tight glow
+   here; the wide, even glow on the clouds is `.aat__rimLight`. */
+.aat__rimLight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: linear-gradient(180deg, transparent 40%, #000 64%);
+}
+.aat__rimLight path {
+  fill: none;
+  stroke: rgb(217 242 78 / 55%);
+  stroke-width: 14;
+  filter: blur(12px);
+}
+.aat__fxLime {
+  mask-image: linear-gradient(180deg, transparent 46%, #000 66%);
+  filter: drop-shadow(0 0 4px rgb(217 242 78 / 70%));
+}
+
+/* the window's sky: star dust, two small clouds passing and the violet bank low in it */
+.aat__stars circle {
+  fill: #ddd6ff;
+}
+.aat__bank {
+  opacity: 0.7;
+}
+.aat__bank--r {
+  transform: scaleX(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.aat__wisp {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aat__wisp--a {
+    animation: aat-pass 46s linear infinite;
+  }
+  .aat__wisp--b {
+    animation: aat-pass 62s linear -24s infinite reverse;
+  }
+}
+@keyframes aat-pass {
+  0%,
+  100% {
+    transform: translateX(-70px);
+  }
+  50% {
+    transform: translateX(150px);
+  }
+}
+
+/* The hero is 50% of the card wide, its crown 8.4% of the card's height above the top rim, so the
+   crate comes down on the card's floor at 49% across and 93% down. */
+.aat__glow,
+.aat__wave {
+  position: absolute;
+  left: 49%;
+  top: 93%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.aat__glow {
+  width: 36%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(217 242 78 / 40%), rgb(217 242 78 / 12%) 55%, rgb(217 242 78 / 0%));
+}
+/* the ring the landing sends out: a soft band of light that thins to nothing on both sides */
+.aat__wave {
+  width: 34%;
+  aspect-ratio: 2.6;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(214 208 255 / 0%) 62%,
+    rgb(214 208 255 / 55%) 82%,
+    rgb(150 152 255 / 0%) 100%
+  );
+  opacity: 0;
+}
+.aat__drop {
+  position: absolute;
+  z-index: 2;
+  left: 24%;
+  top: -8.4%;
+  width: 50%;
+  pointer-events: none;
+}
+.aat__sway {
+  position: relative;
+  aspect-ratio: 820 / 916;
+  transform-origin: 50% 30%;
+}
+.aat__art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  filter: drop-shadow(0 12px 18px rgb(10 6 40 / 55%));
+}
+/* the canopy closes towards the harness links, 55% down the picture */
+.aat__rig {
+  transform-origin: 50% 55%;
+}
+/* the crate squashes on its own floor */
+.aat__crate {
+  transform-origin: 50% 98%;
+}
+/* the puff of light as the canopy snaps open, round the canopy's middle */
+.aat__puff {
+  position: absolute;
+  left: -10%;
+  top: -8%;
+  width: 120%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(236 232 255 / 70%), rgb(160 150 255 / 25%) 50%, rgb(160 150 255 / 0%));
+  opacity: 0;
+}
+
+/* the RTX coins, over the card and the hero, as the Christmas box's coin */
+.aat__coins {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.aat__coins--back {
+  z-index: 1;
+}
+.aat__coin {
+  opacity: 0;
+}
+.aat__coins .gx-coinRing {
+  fill: none;
+  stroke: #4b4bf7;
+  stroke-opacity: 0.35;
+  stroke-width: 1.4;
+}
+.aat__coins .gx-coinMark {
+  fill: #4b4bf7;
+}
+.aat__coins .gx-coinShine {
+  fill: #fff;
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------- the drop's effects (drop.ts) */
+/* the lime sparks as it settles */
+.aat__spark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fbffe0, rgb(217 242 78 / 85%) 45%, rgb(217 242 78 / 0%));
+  pointer-events: none;
+}
+/* the cloud on the top rim the parachute passes through, two halves that part round it */
+.aat__rimCloud {
+  position: absolute;
+  z-index: 3;
+  top: -22%;
+  width: 42%;
+  aspect-ratio: 600 / 464;
+  background: url('/airdrop/cloud-m.webp') center / contain no-repeat;
+  mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+.aat__rimCloud--l {
+  left: 14%;
+}
+.aat__rimCloud--r {
+  left: 44%;
+  scale: -1 1;
+}

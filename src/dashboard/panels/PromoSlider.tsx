@@ -1,14 +1,17 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AMA_ON } from '../tokenLaunch/content';
 import { XMAS_ON } from '../xmas/content';
+import { AirdropCard } from './AirdropCard';
 import { GoldenTicket } from './GoldenTicket';
 import { TokenLaunch } from './TokenLaunch';
 import { XmasCard } from './XmasCard';
 
-/** The campaigns showing, in order: the Christmas Bonus leads while it runs (xmas/content.ts), the
-    AMA's card follows until the session has run (tokenLaunch/content.ts), the Golden Ticket last. */
+/** The campaigns showing, in order: the RTX Airdrop Pass leads (airdropPass/content.ts), the Christmas
+    Bonus follows while it runs (xmas/content.ts), then the AMA's card until the session has run
+    (tokenLaunch/content.ts), the Golden Ticket last. */
 type Card = { label: string; card: (active: boolean, nav: ReactNode) => ReactNode };
 const CARDS: readonly Card[] = [
+  { label: 'RTX Airdrop Pass', card: (a: boolean, nav: ReactNode) => <AirdropCard active={a} nav={nav} /> },
   ...(XMAS_ON ? [{ label: 'Christmas Bonus', card: (a: boolean, nav: ReactNode) => <XmasCard active={a} nav={nav} /> }] : []),
   ...(AMA_ON ? [{ label: 'RTX Developer AMA', card: (a: boolean, nav: ReactNode) => <TokenLaunch active={a} nav={nav} /> }] : []),
   { label: 'Golden Ticket', card: (a: boolean, nav: ReactNode) => <GoldenTicket active={a} nav={nav} /> },
@@ -40,9 +43,9 @@ function PromoNav({ index, onGo }: { index: number; onGo: (i: number) => void })
 }
 
 /**
- * The campaigns as one slider across the page: the Christmas Bonus while it runs, the RTX
- * Developer AMA until it has run, the Golden Ticket, each its full card. Once the AMA has run the Golden Ticket stands alone, without controls. The controls sit in each card's kicker row; on touch a swipe turns
- * it. It moves on by itself every ten seconds while it is on screen and nobody is over it, and
+ * The campaigns as one slider across the page: the RTX Airdrop Pass, the Christmas Bonus while it
+ * runs, the RTX Developer AMA until it has run, the Golden Ticket, each its full card. The controls
+ * sit in each card's kicker row; on touch a swipe turns it. It moves on by itself every ten seconds while it is on screen and nobody is over it, and
  * stops for good once someone uses it (and never with reduced motion). Each card plays its
  * entrance the first time it slides into view, and only the one showing runs its electricity.
  *

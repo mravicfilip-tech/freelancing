@@ -130,7 +130,6 @@ function Popup({ onClosed }: { onClosed: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const [before, name, after] = AIRDROP_BUY.title;
   const get = () => {
     if (AIRDROP_BUY.checkout) window.location.assign(AIRDROP_BUY.checkout);
     else close(showPass);
@@ -172,14 +171,11 @@ function Popup({ onClosed }: { onClosed: () => void }) {
         </div>
         <div className="abuy__copy">
           <h2 className="abuy__title" id="abuy-title">
-            {before} <em>{name}</em> {after}
+            {AIRDROP_BUY.title}
           </h2>
           <div className="abuy__act">
             <button type="button" className="copy abuy__cta" onClick={get}>
               {AIRDROP_BUY.cta}
-              <svg viewBox="0 0 16 16" className="icon-16" aria-hidden="true">
-                <path d="M3 8h9M8.5 4 12.5 8 8.5 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
             </button>
           </div>
         </div>

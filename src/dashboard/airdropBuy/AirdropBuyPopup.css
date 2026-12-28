@@ -13,14 +13,16 @@
   place-items: center;
   /* the canopy stands about 110px over the card, so the two are centred together */
   padding: 120px 16px 16px;
-  overflow: hidden;
+  /* a short or zoomed window scrolls to the button */
+  overflow: hidden auto;
+  overscroll-behavior: contain;
   outline: none;
 }
 .abuy[data-phase='wait'] > * {
   opacity: 0;
 }
 .abuy__dim {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgb(5 8 13 / 72%);
 }
@@ -33,7 +35,7 @@
   --k: 1;
   --dw: 430px;
   --up: 84px;
-  --d-accent: #b9b5ff;
+  --d-accent: #b4b6ff;
   --d-pick: #eef2f5;
   --d-pick-hover: #fff;
   --d-on-pick: #0c1219;
@@ -163,7 +165,7 @@
   position: absolute;
   width: 13px;
   height: 13px;
-  margin: -6.5px;
+  translate: -50% -50%;
   border-radius: 50%;
   opacity: 0;
   background: radial-gradient(closest-side, #fbffe0, rgb(217 242 78 / 85%) 45%, rgb(217 242 78 / 0%));
@@ -220,13 +222,8 @@
   font-size: 40px;
   font-weight: 600;
   letter-spacing: -0.04em;
-  line-height: 1.05;
+  line-height: 1.1;
   text-wrap: balance;
-}
-.abuy__title em {
-  white-space: nowrap;
-  font-style: normal;
-  color: var(--d-accent);
 }
 /* the button moves by itself when pressed, so what arrives is the row it stands in */
 .abuy__act {

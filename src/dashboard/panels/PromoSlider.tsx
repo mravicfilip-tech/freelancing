@@ -99,6 +99,8 @@ export function PromoSlider() {
       go(SLIDES.indexOf('RTX Airdrop Pass'));
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       root.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      // once its slide is the one showing, the keyboard goes on from its button
+      requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('.apass .launch__reserve')?.focus({ preventScroll: true }));
     };
     window.addEventListener(SHOW_PASS, show);
     return () => window.removeEventListener(SHOW_PASS, show);

@@ -1,0 +1,11 @@
+{
+  "name": "Airdrop Pass popup to the pass's card",
+  "job": "A buyer whose purchase went through is offered the RTX Airdrop Pass, and its button takes them to the pass and its fee",
+  "start": "/dashboard?airdropbuy",
+  "maxClicks": 1,
+  "steps": [
+    { "expect": "Secure your Remittix Airdrop Pass today" },
+    { "click": "Get Airdrop Pass" },
+    { "expect": "Delivery fee" }
+  ]
+}

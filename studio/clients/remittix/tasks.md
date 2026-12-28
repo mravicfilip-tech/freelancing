@@ -111,6 +111,14 @@ Task format
 
 ## Review
 
+- remittix-24 Airdrop Pass popup after a purchase on the dashboard. Filip on 28 Dec, "a pop-up within the dashboard when a user buys tokens", "Make it like the airdrop is arriving on a bullseye field", button Get Airdrop Pass. Dashboard claude/rtx-dash-airdrop-buy 6d4b4306 off live 5fcbc423. Preview https://remittix-dashboard-90vv94nse-filip-mravic-s-projects.vercel.app/dashboard?airdropbuy
+  - [x] The field and bullseye as a real render, five light states, no credits spent
+  - [x] The popup in the dashboard, opened by a purchase
+  - [x] Review, round 1 and the re-check, one open sev 1, the pass has no checkout
+  - [x] Preview link for Filip
+  - [ ] Where the button goes, the pass needs a checkout link
+  - [ ] Filip's go live line
+
 - remittix-19 Sharper sleigh on 2x screens. Filip on 14 Dec ("yes go"). Preview https://remittix-dqkgjznyl-filip-mravic-s-projects.vercel.app/?xmas=sleigh from website claude/rtx-sleigh-2x 814e49f, off main 4dec0f7. Not live
   - [x] The same 14 gallop frames keyed again at 1280 wide, 1.17 MB, frame for frame with the live loop
   - [x] srcset picks it on 2x screens only, 1x screens keep the 640 file

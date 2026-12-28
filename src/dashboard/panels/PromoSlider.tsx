@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AMA_ON } from '../tokenLaunch/content';
 import { XMAS_ON } from '../xmas/content';
+import { SHOW_PASS } from '../airdropBuy/event';
 import { AirdropCard } from './AirdropCard';
 import { GoldenTicket } from './GoldenTicket';
 import { TokenLaunch } from './TokenLaunch';
@@ -91,6 +92,18 @@ export function PromoSlider() {
     setIndex(((i % n) + n) % n);
     if (byHand) setTouched(true);
   };
+
+  // the popup after a purchase sends the buyer to the pass's own card
+  useEffect(() => {
+    const show = () => {
+      go(SLIDES.indexOf('RTX Airdrop Pass'));
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    };
+    window.addEventListener(SHOW_PASS, show);
+    return () => window.removeEventListener(SHOW_PASS, show);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (n < 2 || !seen || held || touched || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

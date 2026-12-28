@@ -9,6 +9,7 @@ import { FlashSale } from './panels/FlashSale';
 import { PromoSlider } from './panels/PromoSlider';
 import { AmaPopup } from './amaPopup/AmaPopup';
 import { AmaBanner } from './amaPopup/AmaBanner';
+import { AirdropBuyPopup } from './airdropBuy/AirdropBuyPopup';
 import { Referrals } from './panels/Referrals';
 import { LiveOrders } from './panels/LiveOrders';
 import { DashboardSkeleton } from './Skeleton';
@@ -69,6 +70,8 @@ export function Dashboard() {
 
             {/* the RTX AMA On X as a sticky ad, once the wallet is in and the page has loaded */}
             <AmaPopup />
+            {/* the RTX Airdrop Pass, offered once a purchase goes through */}
+            <AirdropBuyPopup />
           </>
         )}
       </main>

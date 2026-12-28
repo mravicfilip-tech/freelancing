@@ -6,6 +6,7 @@ import { CheckIcon, CopyIcon, MastercardMark, PayMark, RocketIcon, VisaMark } fr
 import { Button } from '../Button';
 import { TokenSelect } from '../TokenSelect';
 import { useCopy } from '../useCopy';
+import { bought } from '../airdropBuy/event';
 
 type Method = 'crypto' | 'card';
 
@@ -262,7 +263,8 @@ export function BuyPanel({
         )}
       </div>
 
-      <Button block disabled={!known && typed}>
+      {/* nothing is charged yet, so pressing Buy with a sum in stands for the purchase going through */}
+      <Button block disabled={!known && typed} onClick={() => spend > 0 && bought()}>
         {spend > 0 ? `Buy ${money(total)} $RTX` : 'Buy $RTX'}
       </Button>
 

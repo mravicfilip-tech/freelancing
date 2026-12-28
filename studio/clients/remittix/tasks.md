@@ -111,11 +111,12 @@ Task format
 
 ## Review
 
-- remittix-24 Airdrop Pass popup after a purchase on the dashboard. Filip on 28 Dec, "a pop-up within the dashboard when a user buys tokens", "Make it like the airdrop is arriving on a bullseye field", button Get Airdrop Pass. Dashboard claude/rtx-dash-airdrop-buy 6d4b4306 off live 5fcbc423. Preview https://remittix-dashboard-90vv94nse-filip-mravic-s-projects.vercel.app/dashboard?airdropbuy
+- remittix-24 Airdrop Pass popup after a purchase on the dashboard. Filip on 28 Dec, "a pop-up within the dashboard when a user buys tokens", "Make it like the airdrop is arriving on a bullseye field", button Get Airdrop Pass. Dashboard claude/rtx-dash-airdrop-buy 5b2de74e off live 5fcbc423. Preview https://remittix-dashboard-ma1fqx9rp-filip-mravic-s-projects.vercel.app/dashboard?airdropbuy
   - [x] The field and bullseye as a real render, five light states, no credits spent
   - [x] The popup in the dashboard, opened by a purchase
   - [x] Review, round 1 and the re-check, one open sev 1, the pass has no checkout
   - [x] Preview link for Filip
+  - [x] The bullseye field in the ticket on the campaigns card too (Filip 28 Dec)
   - [ ] Where the button goes, the pass needs a checkout link
   - [ ] Filip's go live line
 

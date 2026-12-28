@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>Airdrop secured</title>
+<!-- The buybot loop: 1280 x 720, LOOP seconds. It opens on its finished frame, since that is what Telegram shows
+     before it plays, then a cloud passes the camera, the drop comes in and is locked onto the bullseye. -->
+<style>
+@font-face{font-family:NB;src:url(pub/fonts/NewBlackTypeface-Bold.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}html,body{width:1280px;height:720px;overflow:hidden;background:#05061a}
+#s{--bx:884px;--by:584px;--k:1.19;--dw:446px;--up:88px;position:relative;width:1280px;height:720px;overflow:hidden;isolation:isolate;
+background:radial-gradient(560px 400px at var(--bx) 380px,rgb(106 76 255/60%),rgb(106 76 255/18%) 55%,transparent),linear-gradient(180deg,#05061a 0,#0d0d38 250px,#251d6e 420px,#0b1016 432px)}
+#s>*,.f img,.d img{position:absolute;display:block}
+.st{inset:0 0 auto;width:1280px;height:420px;fill:#ddd6ff}
+.cl{opacity:.5;-webkit-mask-image:radial-gradient(closest-side,#000 42%,rgb(0 0 0/55%) 68%,transparent)}
+.f{left:calc(var(--bx) - 750px*var(--k));top:calc(var(--by) - 220px*var(--k));width:calc(1500px*var(--k));height:calc(560px*var(--k))}
+.f img{inset:0;width:100%;height:100%}.li{mix-blend-mode:plus-lighter}
+.mist{inset-inline:0;top:calc(var(--by) - 190px*var(--k));height:108px;background:radial-gradient(60% 50% at var(--bx) 50%,rgb(122 104 255/42%),rgb(122 104 255/0%))}
+.sh{inset:0;background:linear-gradient(90deg,rgb(5 6 22/70%) 0,rgb(5 6 22/46%) 38%,rgb(5 6 22/0%) 58%)}
+.wave{left:var(--bx);top:var(--by);width:640px;height:173px;margin:-86px 0 0 -320px;border-radius:50%;opacity:0;box-shadow:inset 0 0 0 3px rgb(217 242 78/90%),inset 0 0 40px 10px rgb(217 242 78/55%)}
+.beam{left:calc(var(--bx) - 136px);top:calc(var(--by) - var(--up) - 8px);width:272px;height:126px;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgb(217 242 78/42%),rgb(217 242 78/3%));-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 42%,#000 58%,transparent 96%);mix-blend-mode:plus-lighter}
+.d{left:calc(var(--bx) - var(--dw)*.507);top:calc(var(--by) - var(--up) - var(--dw)*1.117);width:var(--dw);height:calc(var(--dw)*1.117)}
+.sw{position:absolute;inset:0;transform-origin:50% 30%}.sw img{inset:0;width:100%;height:100%}
+.flash{left:calc(var(--bx) - 230px);top:200px;width:460px;height:460px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgb(240 255 170/75%),rgb(217 242 78/28%) 45%,transparent);mix-blend-mode:plus-lighter}
+/* the lime corner marks, locked round the crate */
+.lk{left:var(--bx);top:calc(var(--by) - var(--up) - 66px);width:0;height:0}
+.lk i{position:absolute;width:44px;height:44px;border:0 solid #d9f24e;filter:drop-shadow(0 0 7px rgb(217 242 78/75%))}
+.lk i:nth-child(1){left:-128px;top:-106px;border-width:7px 0 0 7px}.lk i:nth-child(2){left:84px;top:-106px;border-width:7px 7px 0 0}
+.lk i:nth-child(3){left:-128px;top:56px;border-width:0 0 7px 7px}.lk i:nth-child(4){left:84px;top:56px;border-width:0 7px 7px 0}
+.t{left:54px;top:226px;font:700 150px/.96 NB;letter-spacing:-.035em;color:#fff;text-shadow:0 4px 30px rgb(8 6 40/75%)}
+.t b{display:block;font-weight:700;transform-origin:0 60%;white-space:nowrap}
+.w{width:1500px;-webkit-mask-image:radial-gradient(closest-side,#000 55%,rgb(0 0 0/70%) 75%,transparent)}
+.v{inset:0;opacity:0;background:radial-gradient(760px 520px at 50% 46%,#8f86ee,#5a50c8 55%,#322a8c)}
+.sp{width:16px;height:16px;margin:-8px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#fbffe0,rgb(217 242 78/85%) 45%,rgb(217 242 78/0%))}
+</style>
+<div id="s">
+<svg class="st" viewBox="0 0 1280 420"></svg>
+<img class="cl" src="pub/airdrop/cloud-m.webp" style="left:330px;top:120px;width:330px"><img class="cl" src="pub/airdrop/cloud-l.webp" style="left:985px;top:150px;width:430px">
+<img class="far" src="pub/airdrop/drop-far-eth.webp" style="left:556px;top:96px;width:58px;opacity:.6;filter:blur(1.2px)"><img class="far" src="pub/airdrop/drop-far-usdt.webp" style="left:196px;top:92px;width:40px;opacity:.45;filter:blur(1.2px)">
+<div class="f"><img src="pub/airdrop/field.webp"><img class="li l1" src="pub/airdrop/field-1.webp"><img class="li l2" src="pub/airdrop/field-2.webp"><img class="li l3" src="pub/airdrop/field-3.webp"><img class="li l4" src="pub/airdrop/field-4.webp"></div>
+<span class="mist"></span><span class="wave"></span><span class="beam"></span><span class="sh"></span>
+<div class="d"><div class="sw"><img src="pub/airdrop/hero-rig.webp"><img src="pub/airdrop/hero-crate.webp"></div></div>
+<span class="flash"></span><div class="lk"><i></i><i></i><i></i><i></i></div>
+<div class="t"><b class="a">AIRDROP</b><b class="b">SECURED</b></div>
+<span class="v"></span><img class="w w1" src="pub/airdrop/cloud-l.webp" style="left:-1700px;top:-260px"><img class="w w2" src="pub/airdrop/cloud-m.webp" style="left:-1900px;top:-330px;width:1700px"><img class="w w3" src="pub/airdrop/cloud-l.webp" style="left:-2050px;top:-120px;width:1650px">
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const LOOP=4.6, r=(i,n)=>{const v=Math.sin(i*127.1+n*311.7)*43758.5453;return v-Math.floor(v)};
+document.querySelector('.st').innerHTML=Array.from({length:120},(_,i)=>`<circle cx="${r(i,1)*1280}" cy="${r(i,2)*390}" r="${.7+r(i,3)*1.2}" opacity="${.2+r(i,4)*.55}"/>`).join('');
+const s=document.querySelector('#s'), tl=gsap.timeline({paused:true});
+const CUT=.92, HERE=2.42, HIT=2.5;
+// a cloud passes the camera, and everything behind it is set back
+tl.fromTo('.w1',{x:0},{x:3400,duration:1.15,ease:'none',immediateRender:false},.38).fromTo('.w2',{x:0},{x:3700,duration:1.15,ease:'none',immediateRender:false},.42).fromTo('.w3',{x:0},{x:3950,duration:1.15,ease:'none',immediateRender:false},.44);
+// inside it there is only cloud, for the three frames the scene is set back in
+tl.fromTo('.v',{opacity:0},{opacity:1,duration:.24,ease:'sine.in',immediateRender:false},.62).to('.v',{opacity:0,duration:.34,ease:'sine.out'},.98);
+tl.set('.t,.lk,.d,.beam',{autoAlpha:0},CUT).set('.li',{opacity:0},CUT);
+// the rings light, the outside one first
+tl.to('.l1',{opacity:1,duration:.25,ease:'power2.out'},1.12).to('.l2',{opacity:1,duration:.25,ease:'power2.out'},1.3).to('.l3',{opacity:1,duration:.25,ease:'power2.out'},1.48);
+// the drop, through the camera
+tl.set('.d',{autoAlpha:1},1.15).fromTo('.d',{y:-330,scale:2.2,filter:'blur(14px)'},{y:0,scale:1,filter:'blur(0px)',duration:1.27,ease:'power3.out',immediateRender:false},1.15);
+tl.fromTo('.sw',{rotation:9},{rotation:0,duration:1.27,ease:'power3.out',immediateRender:false},1.15).to('.sw',{rotation:-1.6,duration:.4,ease:'sine.inOut'},HERE).to('.sw',{rotation:.8,duration:.45,ease:'sine.inOut'},HERE+.4).to('.sw',{rotation:0,duration:.45,ease:'sine.inOut'},HERE+.85);
+tl.to('.l4',{opacity:1,duration:.6,ease:'power2.in'},1.85).set('.beam',{autoAlpha:0},CUT).to('.beam',{autoAlpha:1,duration:.4},2.05);
+// locked: the corner marks close on the crate, its light flares, the air runs out over the grass
+tl.set('.lk',{autoAlpha:1},HIT-.32);
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([x,y],i)=>tl.fromTo(`.lk i:nth-child(${i+1})`,{x:x*150,y:y*105,opacity:0},{x:0,y:0,opacity:1,duration:.42,ease:'back.out(1.5)',immediateRender:false},HIT-.32));
+tl.fromTo('.flash',{opacity:0,scale:.5},{opacity:.9,scale:1,duration:.1,ease:'power2.out',immediateRender:false},HIT-.04).to('.flash',{opacity:0,scale:1.25,duration:.6,ease:'power2.out'},HIT+.06);
+tl.fromTo('.wave',{opacity:.9,scale:.2},{opacity:0,scale:1.6,duration:1,ease:'power1.out',immediateRender:false},HIT);
+for(let i=0;i<30;i++){const e=document.createElement('span');e.className='sp';e.style.left='var(--bx)';e.style.top='calc(var(--by) - 8px)';s.appendChild(e);const a=i/30*Math.PI*2+r(i,5)*.3,q=230+r(i,6)*190;
+ tl.fromTo(e,{x:Math.cos(a)*60,y:Math.sin(a)*18,scale:.8+r(i,7)*.7,opacity:1},{x:Math.cos(a)*q,y:Math.sin(a)*q*.27-10-r(i,8)*70,scale:.25,opacity:0,duration:.8+r(i,9)*.4,ease:'power3.out',immediateRender:false},HIT)}
+// the words land one after the other
+tl.set('.t',{autoAlpha:1},HIT).set('.t b',{opacity:0},HIT-.01);
+tl.fromTo('.t .a',{opacity:0,scale:1.32,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.3,ease:'power4.out',immediateRender:false},HIT+.02).fromTo('.t .b',{opacity:0,scale:1.32,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.3,ease:'power4.out',immediateRender:false},HIT+.2);
+tl.set({}, {}, LOOP);
+// what never stops, in whole turns of the loop so the last frame meets the first
+window.seek=t=>{tl.seek(t,false);const p=t/LOOP*Math.PI*2;
+ const hold=t<CUT?1:gsap.utils.clamp(0,1,(t-3)/.6), y=-5*Math.sin(p*2)*hold; gsap.set('.sw',{y});gsap.set('.lk',{y});
+ document.querySelectorAll('.far').forEach((e,i)=>e.style.transform=`translateY(${Math.sin(p+i)*7}px) rotate(${Math.sin(p+i*2)*3}deg)`);
+ document.querySelectorAll('.cl').forEach((e,i)=>e.style.transform=`translateX(${Math.sin(p+i*2)*9}px)`)};
+window.LOOP=LOOP; seek(0);
+if(!location.hash){let t0=performance.now();(function f(){seek(((performance.now()-t0)/1000)%LOOP);requestAnimationFrame(f)})()}
+</script>

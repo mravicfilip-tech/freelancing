@@ -111,6 +111,13 @@ Task format
 
 ## Review
 
+- remittix-25 Airdrop secured animation for the Telegram buybot. Filip on 28 Dec, "just like 'AIRDROP SECURED' little animation if possible". Files in `briefs/refs/airdrop-secured/`, MP4 1.08 MB and GIF 2.47 MB, 4.6 seconds. Not yet seen by Filip
+  - [x] Format settled from Telegram's own docs, a silent MP4, with a GIF as the spare
+  - [x] The loop, the drop locked on the bullseye and the two words
+  - [ ] Which event sends it, a pass purchase or every RTX buy
+  - [ ] Filip's yes on the loop
+  - [ ] Seen playing in the real bot
+
 - remittix-24 Airdrop Pass popup after a purchase on the dashboard. Filip on 28 Dec, "a pop-up within the dashboard when a user buys tokens", "Make it like the airdrop is arriving on a bullseye field", button Get Airdrop Pass. Dashboard claude/rtx-dash-airdrop-buy 5b2de74e off live 5fcbc423. Preview https://remittix-dashboard-ma1fqx9rp-filip-mravic-s-projects.vercel.app/dashboard?airdropbuy
   - [x] The field and bullseye as a real render, five light states, no credits spent
   - [x] The popup in the dashboard, opened by a purchase

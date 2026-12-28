@@ -5,8 +5,9 @@ import type { Gsap, Timeline } from '../xmas/motion';
  * The Airdrop Pass's beats on the dashboard card, the website popup's own, with its picked drop
  * (Filip, 21 Dec, "Go with 3 please"). The ticket rises and traces in on its wire. The parachute
  * comes in past the camera, large and out of focus, falls into its place through a puff of cloud on
- * the ticket's top rim and settles in lime sparks; the crate lands and squashes, a ring of light
- * runs out and the stub's chevrons light down. The coins (coins.ts) pop out at `POP`.
+ * the ticket's top rim and settles in lime sparks. Meanwhile the bullseye's rings light from the
+ * outside in; as it arrives over them the crate's light finds the middle, a ring of air runs out over
+ * the grass and the stub's chevrons light down. The coins (coins.ts) pop out at `POP`.
  *
  * It never shakes the card and never flashes.
  */
@@ -36,7 +37,10 @@ export function dropIn(tl: Timeline, el: HTMLElement, wire: () => Electric | nul
   const trace = { p: 0 };
   wire()?.setDraw(0);
   tl.to(trace, { p: 1, duration: 1.1, ease: 'power1.inOut', onUpdate: () => wire()?.setDraw(trace.p) }, 0.3);
-  tl.set('.aat__glow, .aat__wave, .aat__chev', { opacity: 0 }, 0);
+  tl.set('.aat__chev', { opacity: 0 }, 0);
+
+  // the bullseye's rings call it in, the outside one first
+  [1, 2, 3].forEach((n) => tl.from(`.bull__light--${n}`, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.45 + n * 0.25));
 
   // through the camera, the canopy already open
   tl.set('.aat__drop', { autoAlpha: 0 }, 0);
@@ -67,19 +71,24 @@ export function dropIn(tl: Timeline, el: HTMLElement, wire: () => Electric | nul
   tl.to('.aat__sway', { rotation: 1.5, duration: 0.45, ease: 'sine.inOut' }, 2.75);
   tl.to('.aat__sway', { rotation: 0, duration: 0.4, ease: 'sine.inOut' }, 3.2);
 
-  // the touchdown
-  tl.to('.aat__crate', { scaleY: 0.93, scaleX: 1.04, duration: 0.12, ease: 'power2.out' }, LAND);
-  tl.to('.aat__crate', { scaleY: 1, scaleX: 1, duration: 0.55, ease: 'elastic.out(1, 0.45)' }, LAND + 0.12);
-  tl.to('.aat__glow', { opacity: 1, duration: 0.5, ease: 'power2.out' }, LAND);
-  tl.fromTo('.aat__wave', { opacity: 0.95, scale: 0.25 }, { opacity: 0, scale: 2.6, duration: 1.1, ease: 'power2.out' }, LAND);
+  // it is over the target
+  tl.from('.bull__light--4', { opacity: 0, duration: 0.8, ease: 'power2.in' }, LAND - 0.8);
+  tl.from('.aat__beam', { opacity: 0, duration: 0.6, ease: 'power2.out' }, LAND - 0.5);
+  tl.fromTo('.aat__wave', { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 1.5, duration: 1.2, ease: 'power1.out', immediateRender: false }, LAND - 0.1);
   tl.add(() => wire()?.surge(2.4), LAND + 0.02);
   tl.fromTo('.aat__chev', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', stagger: 0.12 }, LAND + 0.1);
 }
 
-/** While it waits, from `at`: the parachute floats and sways a little, the chevrons pulse down every
-    few seconds and the wire surges. */
+/** While it waits, from `at`: the parachute floats and sways a little, its light brightening as it
+    dips, the rings run in towards the middle, the chevrons pulse down every few seconds and the wire
+    surges. */
 export function idle(gsap: Gsap, wire: () => Electric | null, at: number) {
   gsap.to('.aat__drop', { y: -6, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: at });
+  gsap.to('.bull__light--4, .aat__beam', { opacity: 0.64, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: at });
+  gsap
+    .timeline({ repeat: -1, repeatDelay: 1.6, delay: at + 0.4 })
+    .to('.bull__light--1, .bull__light--2, .bull__light--3', { opacity: 0.35, duration: 0.3, ease: 'power1.in', stagger: 0.22 }, 0)
+    .to('.bull__light--1, .bull__light--2, .bull__light--3', { opacity: 1, duration: 0.5, ease: 'power2.out', stagger: 0.22 }, 0.3);
   gsap.to('.aat__sway', { rotation: 2, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: at });
   gsap
     .timeline({ repeat: -1, repeatDelay: 1.8, delay: at + 0.4 })

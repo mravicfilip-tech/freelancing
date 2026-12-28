@@ -13,7 +13,7 @@ const art = (name: string) => `${import.meta.env.BASE_URL}airdrop/${name}`;
 /** the art the show waits for, never more than 1.6s */
 const artReady = (el: Element) =>
   Promise.race([
-    Promise.all(Array.from(el.querySelectorAll<HTMLImageElement>('.aat__art')).map((i) => i.decode().catch(() => undefined))),
+    Promise.all(Array.from(el.querySelectorAll<HTMLImageElement>('.aat__art, .bull img')).map((i) => i.decode().catch(() => undefined))),
     new Promise((r) => setTimeout(r, 1600)),
   ]);
 

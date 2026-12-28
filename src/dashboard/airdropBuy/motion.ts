@@ -19,9 +19,9 @@ export function arrive(tl: Timeline, el: HTMLElement) {
   tl.from('.abuy__close', { opacity: 0, scale: 0.8, duration: 0.35, ease: 'back.out(2)' }, 0.4);
 
   // the rings light, the outside one first
-  tl.from('.abuy__light--1', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.35);
-  tl.from('.abuy__light--2', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.6);
-  tl.from('.abuy__light--3', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.85);
+  tl.from('.bull__light--1', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.35);
+  tl.from('.bull__light--2', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.6);
+  tl.from('.bull__light--3', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.85);
 
   // the drop, through the camera
   tl.set('.abuy__drop', { autoAlpha: 0 }, 0);
@@ -33,7 +33,7 @@ export function arrive(tl: Timeline, el: HTMLElement) {
   tl.to('.abuy__sway', { rotation: 0, duration: 0.4, ease: 'sine.inOut' }, HERE + 0.85);
 
   // its light finds the target, and its air runs out over the grass
-  tl.from('.abuy__light--4', { opacity: 0, duration: 0.8, ease: 'power2.in' }, 1.1);
+  tl.from('.bull__light--4', { opacity: 0, duration: 0.8, ease: 'power2.in' }, 1.1);
   tl.from('.abuy__beam', { opacity: 0, duration: 0.6, ease: 'power2.out' }, 1.5);
   tl.fromTo('.abuy__wave', { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 1.5, duration: 1.2, ease: 'power1.out', immediateRender: false }, HERE - 0.25);
   const w = ground.offsetWidth;
@@ -58,11 +58,11 @@ export function arrive(tl: Timeline, el: HTMLElement) {
 export function hover(gsap: Gsap, at: number) {
   const float = { duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: at };
   gsap.to('.abuy__drop', { y: -8, ...float });
-  gsap.to('.abuy__light--4', { opacity: 0.66, ...float });
+  gsap.to('.bull__light--4', { opacity: 0.66, ...float });
   gsap.to('.abuy__beam', { opacity: 0.6, ...float });
   gsap.to('.abuy__sway', { rotation: 2, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: at });
   gsap
     .timeline({ repeat: -1, repeatDelay: 1.6, delay: at + 0.4 })
-    .to('.abuy__light--1, .abuy__light--2, .abuy__light--3', { opacity: 0.35, duration: 0.3, ease: 'power1.in', stagger: 0.22 }, 0)
-    .to('.abuy__light--1, .abuy__light--2, .abuy__light--3', { opacity: 1, duration: 0.5, ease: 'power2.out', stagger: 0.22 }, 0.3);
+    .to('.bull__light--1, .bull__light--2, .bull__light--3', { opacity: 0.35, duration: 0.3, ease: 'power1.in', stagger: 0.22 }, 0)
+    .to('.bull__light--1, .bull__light--2, .bull__light--3', { opacity: 1, duration: 0.5, ease: 'power2.out', stagger: 0.22 }, 0.3);
 }

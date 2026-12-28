@@ -94,16 +94,6 @@
   left: calc(var(--bx) - 750px * var(--k));
   top: calc(var(--by) - 220px * var(--k));
   width: calc(1500px * var(--k));
-  aspect-ratio: 1500 / 560;
-}
-.abuy__field img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.abuy__light {
-  mix-blend-mode: plus-lighter;
 }
 /* two more drops far off in the sky, going down slowly */
 .abuy__far {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { BullseyeField } from '../airdropPass/BullseyeField';
 import { AIRDROP_BUY } from './content';
 import { BOUGHT, showPass } from './event';
 import { HERE, arrive, hover } from './motion';
@@ -10,10 +11,8 @@ import './AirdropBuyPopup.css';
  * the parachute with the lime crate arriving over a bullseye painted on a field at night, one line
  * and one button.
  *
- * The field is a render of real grass (Blender, five light states of one picture, public/airdrop/
- * field-*.webp): the field unlit, then what each ring and the crate's own light add to it. The four
- * light layers are laid on with `plus-lighter`, so together they are exactly the lit render, and
- * each can be turned up and down by itself. The scene is night in both themes.
+ * The field is the one in the ticket on the campaigns card (airdropPass/BullseyeField.tsx). The scene
+ * is night in both themes.
  *
  * It opens on `BOUGHT` (event.ts), after every purchase. Its X, Escape and its button close it; a
  * click on the dim does nothing, as on the dashboard's other popup. `?airdropbuy` opens it with the
@@ -72,11 +71,12 @@ function Popup({ onClosed }: { onClosed: () => void }) {
     if (!el) return;
     el.focus({ preventScroll: true });
     const ready = () => void delete el.dataset.phase;
+    let cancelled = false;
     if (still()) {
-      ready();
+      // simply there, once its pictures are, so the field never shows unlit
+      artReady(el).then(ready);
       return;
     }
-    let cancelled = false;
     let ctx: gsap.Context | undefined;
     Promise.all([import('gsap'), artReady(el)]).then(([{ gsap }]) => {
       if (cancelled) return;
@@ -150,12 +150,7 @@ function Popup({ onClosed }: { onClosed: () => void }) {
           <img className="abuy__cloud abuy__cloud--r" src={art('cloud-l.webp')} alt="" draggable={false} />
           <img className="abuy__far abuy__far--a" src={art('drop-far-eth.webp')} alt="" draggable={false} />
           <img className="abuy__far abuy__far--b" src={art('drop-far-usdt.webp')} alt="" draggable={false} />
-          <div className="abuy__field">
-            <img src={art('field.webp')} alt="" draggable={false} />
-            {[1, 2, 3, 4].map((n) => (
-              <img key={n} className={`abuy__light abuy__light--${n}`} src={art(`field-${n}.webp`)} alt="" draggable={false} />
-            ))}
-          </div>
+          <BullseyeField className="abuy__field" sizes="(max-width: 820px) 990px, 1500px" />
           <span className="abuy__mist" />
           <div className="abuy__ground">
             <span className="abuy__wave" />

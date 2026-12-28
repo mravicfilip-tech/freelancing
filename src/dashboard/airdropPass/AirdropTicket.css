@@ -99,17 +99,9 @@
   filter: drop-shadow(0 0 4px rgb(217 242 78 / 70%));
 }
 
-/* the window's sky: star dust, two small clouds passing and the violet bank low in it */
+/* the window's sky: star dust and two small clouds passing */
 .aat__stars circle {
   fill: #ddd6ff;
-}
-.aat__bank {
-  opacity: 0.7;
-}
-.aat__bank--r {
-  transform: scaleX(-1);
-  transform-box: fill-box;
-  transform-origin: center;
 }
 .aat__wisp {
   opacity: 0.55;
@@ -132,41 +124,60 @@
   }
 }
 
-/* The hero is 50% of the card wide, its crown 8.4% of the card's height above the top rim, so the
-   crate comes down on the card's floor at 49% across and 93% down. */
-.aat__glow,
+/* The bullseye's middle is at 490, 460 of the card's 1000 × 540 and the field is drawn at 0.7 of its
+   1500 × 560, so its outer ring clears the card's floor and the tear. The hero is 43% of the card
+   wide, its crown 60 over the top rim, and hangs 40 over the bullseye. */
+.aat__window {
+  position: absolute;
+  inset: 0;
+}
+.aat__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.aat__field {
+  left: -3.5%;
+  top: 56.67%;
+  width: 105%;
+}
+/* the night's haze where the field meets the trees */
+.aat__mist {
+  position: absolute;
+  inset-inline: 0;
+  top: 60.6%;
+  height: 12.4%;
+  background: radial-gradient(60% 50% at 49% 50%, rgb(122 104 255 / 42%), rgb(122 104 255 / 0%));
+}
 .aat__wave {
   position: absolute;
   left: 49%;
-  top: 93%;
+  top: 85.2%;
+  width: 39.2%;
+  aspect-ratio: 100 / 27;
   translate: -50% -50%;
-  pointer-events: none;
-}
-.aat__glow {
-  width: 36%;
-  height: 22%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(217 242 78 / 40%), rgb(217 242 78 / 12%) 55%, rgb(217 242 78 / 0%));
-}
-/* the ring the landing sends out: a soft band of light that thins to nothing on both sides */
-.aat__wave {
-  width: 34%;
-  aspect-ratio: 2.6;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgb(214 208 255 / 0%) 62%,
-    rgb(214 208 255 / 55%) 82%,
-    rgb(150 152 255 / 0%) 100%
-  );
+  box-shadow: inset 0 0 0 1.5px rgb(217 242 78 / 90%), inset 0 0 16px 4px rgb(217 242 78 / 55%);
   opacity: 0;
+}
+.aat__beam {
+  position: absolute;
+  left: 40.6%;
+  top: 76.3%;
+  width: 16.8%;
+  height: 10.8%;
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgb(217 242 78 / 40%), rgb(217 242 78 / 3%));
+  mask-image: linear-gradient(90deg, transparent 4%, #000 42%, #000 58%, transparent 96%);
+  mix-blend-mode: plus-lighter;
 }
 .aat__drop {
   position: absolute;
   z-index: 2;
-  left: 24%;
-  top: -8.4%;
-  width: 50%;
+  left: 27.2%;
+  top: -11.1%;
+  width: 43%;
   pointer-events: none;
 }
 .aat__sway {
@@ -186,10 +197,6 @@
 /* the canopy closes towards the harness links, 55% down the picture */
 .aat__rig {
   transform-origin: 50% 55%;
-}
-/* the crate squashes on its own floor */
-.aat__crate {
-  transform-origin: 50% 98%;
 }
 /* the puff of light as the canopy snaps open, round the canopy's middle */
 .aat__puff {

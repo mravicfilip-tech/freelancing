@@ -2,20 +2,22 @@ import { useEffect, useId, useRef, type RefObject } from 'react';
 import { electric, fromPolyline, type Electric } from '../tokenLaunch/electric';
 import { INDIGO_WIRE } from '../tokenLaunch/motion';
 import { Coin } from '../xmas/GiftScene';
+import { BullseyeField } from './BullseyeField';
 import './AirdropTicket.css';
 
 /**
  * Leo's RTX Airdrop Pass ticket (his dashboard mock, 21 Dec), copied from the website's popup and
  * hero slide (FigmaHero/airdrop/AirdropTicket.tsx) so the two sites show one ticket: a deep indigo card with rounded
  * corners, a notch top and bottom where the stub tears off along a dotted line, the Remittix mark
- * and name top left, three chevrons pointing down on the stub. The card is one SVG in its own
- * 1000 × 540 units and is a window on a night sky (Sky drop, Filip 21 Dec): star dust, a violet
- * cloud bank low in the window and two small clouds passing.
+ * and name top left, three chevrons pointing down on the stub. The card is drawn in its own
+ * 1000 × 540 units and is a window on the drop's landing field (Filip 28 Dec, "this should be
+ * updated with bullseye too"): star dust, two small clouds passing, and low in it the field at night
+ * with the bullseye, the one in the popup after a purchase (BullseyeField.tsx).
  *
  * Over it hangs the hero, a tech cargo parachute with the lime RTX crate, rendered photoreal in the
  * robot Santa's finish (Weave, 21 Dec). It is two layers of one picture, the rig (canopy, lines and
  * harness) and the crate, so the canopy can open on its own; its crown crosses the card's top rim.
- * When the crate lands, RTX coins pop out of it and orbit. The dashboard's electric wire
+ * It hangs just over the bullseye, its light on the grass, and RTX coins pop out of it and orbit. The dashboard's electric wire
  * (electric.ts) runs on the card's outline in the wallet's violet.
  */
 
@@ -84,7 +86,9 @@ const STARS = Array.from({ length: 70 }, (_, i) => {
 /** the RTX coins that pop out of the crate, by their place on the orbit (radians) */
 export const COINS = [0.35, 1.9, 3.4, 4.9];
 /** the orbit round the crate, in card units */
-export const ORBIT = { cx: 490, cy: 432, rx: 236, ry: 50, r: 29 };
+export const ORBIT = { cx: 490, cy: 352, rx: 208, ry: 44, r: 26 };
+/** the crate's lid, where they pop out */
+export const LID = 284;
 
 /** the stub's three chevrons, top to bottom */
 const CX = (X + W) / 2;
@@ -165,11 +169,9 @@ export function AirdropTicket({ ctl, drawn = true, rim }: { ctl?: RefObject<Elec
   return (
     <div ref={host} className="aat">
       <span className="aat__aura" aria-hidden="true" />
-      <svg className="aat__card" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-        <defs>
-          <clipPath id={`${id}c`}>
-            <path d={OUTER} />
-          </clipPath>
+      <div className="aat__window" style={{ clipPath: `url(#${id}c)` }} aria-hidden="true">
+        <svg className="aat__sky" viewBox={`0 0 ${W} ${H}`}>
+          <defs>
           <linearGradient id={`${id}bg`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#1b1268" />
             <stop offset="0.55" stopColor="#0e0a3e" />
@@ -179,11 +181,7 @@ export function AirdropTicket({ ctl, drawn = true, rim }: { ctl?: RefObject<Elec
             <stop offset="0" stopColor="#6a4cff" stopOpacity="0.55" />
             <stop offset="1" stopColor="#6a4cff" stopOpacity="0" />
           </radialGradient>
-          <filter id={`${id}soft`} x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
-        </defs>
-        <g clipPath={`url(#${id}c)`}>
+          </defs>
           <rect width={W} height={H} fill={`url(#${id}bg)`} />
           <rect width={W} height={H} fill={`url(#${id}glow)`} />
           <g className="aat__rays">
@@ -196,12 +194,25 @@ export function AirdropTicket({ ctl, drawn = true, rim }: { ctl?: RefObject<Elec
               <circle key={`${x}-${y}`} cx={x} cy={y} r={s} opacity={o} />
             ))}
           </g>
-          {/* two small clouds passing high in the window, then the bank low in it */}
+          {/* two small clouds passing high in the window */}
           <image className="aat__wisp aat__wisp--a" href={art('cloud-s.webp')} x="90" y="96" width="190" height="150" />
           <image className="aat__wisp aat__wisp--b" href={art('cloud-m.webp')} x="560" y="176" width="150" height="129" />
-          <image className="aat__bank" href={art('cloud-l.webp')} x="-60" y="300" width="560" height="470" />
-          <image className="aat__bank aat__bank--r" href={art('cloud-l.webp')} x="420" y="318" width="600" height="504" />
-        </g>
+        </svg>
+        {/* the field, the ring of air the drop sends over it, and the crate's light on its way down */}
+        <BullseyeField className="aat__field" sizes="540px" />
+        <span className="aat__mist" />
+        <span className="aat__wave" />
+        <span className="aat__beam" />
+      </div>
+      <svg className="aat__card" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <defs>
+          <clipPath id={`${id}c`} clipPathUnits="objectBoundingBox">
+            <path d={OUTER} transform={`scale(${1 / W} ${1 / H})`} />
+          </clipPath>
+          <filter id={`${id}soft`} x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+        </defs>
         <path className="aat__tear" d={`M${X} ${N + 14}V${H - N - 14}`} />
         <g className="aat__brand" transform="translate(52 46)">
           <g transform="scale(1.7)">
@@ -230,9 +241,6 @@ export function AirdropTicket({ ctl, drawn = true, rim }: { ctl?: RefObject<Elec
         <path className="aat__rimGlow" d={OUTER} filter={`url(#${id}soft)`} />
         <path className="aat__rim" d={OUTER} />
       </svg>
-      {/* where the crate comes down: its light and the ring the landing sends out */}
-      <span className="aat__glow" aria-hidden="true" />
-      <span className="aat__wave" aria-hidden="true" />
       {/* each coin is drawn twice, behind and in front of the crate, and shows on the side of the
           orbit it is on */}
       <svg className="aat__coins aat__coins--back" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">

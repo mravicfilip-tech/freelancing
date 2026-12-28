@@ -1,0 +1,16 @@
+/* The landing field (BullseyeField.tsx), placed and sized by whoever shows it. */
+.bull {
+  position: absolute;
+  aspect-ratio: 1500 / 560;
+}
+.bull img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.bull__light {
+  mix-blend-mode: plus-lighter;
+}

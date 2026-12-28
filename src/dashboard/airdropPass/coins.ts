@@ -1,5 +1,5 @@
 import type { Gsap } from '../xmas/motion';
-import { COINS, ORBIT } from './AirdropTicket';
+import { COINS, LID, ORBIT } from './AirdropTicket';
 
 /**
  * The RTX coins round the crate (AirdropTicket's `.aat__coin`, drawn twice, behind and in front of
@@ -10,7 +10,7 @@ import { COINS, ORBIT } from './AirdropTicket';
 export function coinPlacer(el: HTMLElement) {
   const front = Array.from(el.querySelectorAll<SVGGElement>('.aat__coins--front .aat__coin'));
   const back = Array.from(el.querySelectorAll<SVGGElement>('.aat__coins--back .aat__coin'));
-  const crate = { x: ORBIT.cx, y: 352 };
+  const crate = { x: ORBIT.cx, y: LID };
   const onOrbit = (a: number) => {
     const s = Math.sin(a);
     // the far side of the orbit is behind the crate: smaller and dimmer
@@ -35,7 +35,7 @@ export function coinPlacer(el: HTMLElement) {
       }
       const e = 1 - Math.pow(1 - p, 3);
       const x = crate.x + (o.x - crate.x) * e;
-      const y = crate.y + (o.y - crate.y) * e - Math.sin(Math.PI * p) * 150;
+      const y = crate.y + (o.y - crate.y) * e - Math.sin(Math.PI * p) * 128;
       gsap.set(c, { x, y, scale: 0.4 + (o.scale - 0.4) * e, opacity: Math.min(1, p * 3) * (1 - e) + o.opacity * e, transformOrigin: '0 0' });
     });
   };

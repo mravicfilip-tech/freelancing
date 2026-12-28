@@ -1,0 +1,89 @@
+{
+  "task": "remittix-24",
+  "repo": "/home/user/rtxdash-airdrop-buy",
+  "client": "remittix",
+  "trigger": "auto",
+  "openedAt": "2026-12-28T11:05:44.932Z",
+  "rounds": [
+    {
+      "n": 1,
+      "tree": "8318a02e02fb18754ecb0ec12ced1da6138e8ee0",
+      "at": "2026-12-28T11:09:21.168Z",
+      "score": 1
+    },
+    {
+      "n": 2,
+      "tree": "0e2c9419dc7faaa8954ed16dfd6f223b66f5f602",
+      "at": "2026-12-28T11:12:14.340Z",
+      "score": 6.3
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "sev": 1,
+      "where": "airdropBuy/content.ts:7, checkout",
+      "what": "The pass cannot be bought yet. The button shows the pass card, whose own button goes to the buy panel. Needs Filip's decision on the destination",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F2",
+      "sev": 1,
+      "where": "AirdropBuyPopup.css:8 at 720x450",
+      "what": "On a short or zoomed window the button sits below the screen and cannot be scrolled to",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F3",
+      "sev": 2,
+      "where": "PromoSlider.tsx:96",
+      "what": "After Get Airdrop Pass the keyboard focus goes back to Buy, not to the pass card",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F4",
+      "sev": 2,
+      "where": "AirdropBuyPopup.css:36",
+      "what": "The violet #b9b5ff is not one of the dashboard's colours",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F5",
+      "sev": 3,
+      "where": "AirdropBuyPopup.tsx:175 and 179",
+      "what": "README says no arrow in buttons and no accented headline word. The button has an arrow and the title accents Airdrop Pass",
+      "status": "fixed",
+      "round": 1
+    },
+    {
+      "id": "F6",
+      "sev": 3,
+      "where": "airdropBuy/content.ts:3",
+      "what": "The popup does not say the pass is optional or costs 29.99 dollars. Words as asked, Filip's call",
+      "status": "open",
+      "round": 1
+    },
+    {
+      "id": "F7",
+      "sev": 3,
+      "where": "AirdropBuyPopup.css",
+      "what": "Off scale values, padding 120px, margin -6.5px, local z-index 1 to 3, a lime glow on the landing ring",
+      "status": "partly",
+      "round": 1
+    },
+    {
+      "id": "F8",
+      "sev": 3,
+      "where": "AirdropBuyPopup.css:223",
+      "what": "Title line height 1.05 gives 42px and 33.6px, off the 4px grid",
+      "status": "partly",
+      "round": 1
+    }
+  ],
+  "cards": [],
+  "cardAt": "2026-12-28T11:12:14.369Z"
+}
